@@ -1,3 +1,4 @@
+import {creditGainBonus} from './item-catalog.js';
 export const trumpetBaseGain = 3.125; // LV1 gain; LV2/LV3 scale from this value.
 /** Starting-weapon parts. Prices are base Credits at levels 1, 2 and 3. */
 export const tuningPartCatalog = [{
@@ -88,7 +89,7 @@ export const tuningPartCatalog = [{
 /** Cold damage is a single weapon-scaled hit when the freeze begins. */
 export const coldTuningSettings={safeSeconds:4,freezeSeconds:3,procChance:.4,damageMode:"on-freeze"};
 export const coldTuningDefinition={
-  id:'cold-tuning',name:'Cold Tuning',weight:3,icon:'../sprites/icons/Wooden Doll - Nagusa.png',sellCredits:[50,100,150],
+  id:'cold-tuning',name:'Cold Tuning',weight:3,icon:'../sprites/icons/Wooden Doll - Renge.png',sellCredits:[50,100,150],
   levels:[50,60,70].map(percent=>({description:`On hit, after 4 seconds without being attacked by this target, 40% chance to freeze it for 3 seconds and deal ${percent}% weapon damage as cold damage.`,coldDamagePercent:percent}))
 };
 
@@ -105,11 +106,11 @@ tuningPartCatalog.push(targetTuningDefinition);
 
 export const explosiveTuningSettings = {radius:48,damageMultiplier:.3};
 export const tuningPartSettings = {dropChance:1/780,slots:3,maxLevel:3,groundSize:64,lightOffsetY:8,pillarHeight:60};
-export function createTuningRun(){return {equipped:[null,null,null],excluded:new Set()};}
+export function createTuningRun(){return {equipped:[null,null,null],excluded:new Set(),droppedCount:0,soldCount:0};}
 export function eligibleTuningParts(run,catalog=tuningPartCatalog){return catalog.filter(p=>!run.excluded.has(p.id)&&!run.equipped.some(e=>e?.id===p.id));}
-export function rollTuningPart(run,enemy,random=Math.random,catalog=tuningPartCatalog,bonusChance=0){
+export function rollTuningPart(run,enemy,random=Math.random,catalog=tuningPartCatalog,bonusChance=0,dropMultiplier=1){
   const extra=Math.max(0,Math.min(1,bonusChance)),chance=extra?1-(1-tuningPartSettings.dropChance)*(1-extra):tuningPartSettings.dropChance;
-  if(enemy.type!=='yuuka'&&random()>=chance)return null;
+  if(enemy.type!=='yuuka'&&random()>=Math.min(1,chance*dropMultiplier))return null;
   const pool=eligibleTuningParts(run,catalog);if(!pool.length)return null;
   const weight=part=>Math.max(0,part.weight??1),total=pool.reduce((sum,part)=>sum+weight(part),0);
   if(!total)return null;
@@ -137,7 +138,7 @@ export function strengthenTuningPart(run,consumed,index){
 }
 export function tuningSellValue(part,player,catalog=tuningPartCatalog){
   const definition=catalog.find(p=>p.id===part.id),base=definition?.sellCredits?.[part.level-1];
-  return Number.isFinite(base)?Math.floor(base*(player.stageCoinMultiplier??1)*(1+(player.moneyUpBonus||0)/100)):null;
+  return Number.isFinite(base)?Math.floor(base*(player.stageCoinMultiplier??1)*(1+creditGainBonus(player)/100)):null;
 }
 /** Starting-weapon effects only; consumers request a perk explicitly, never alter character stats. */
 export function tuningPerk(run,key,catalog=tuningPartCatalog){return run.equipped.reduce((sum,part)=>sum+(Number(catalog.find(p=>p.id===part?.id)?.levels?.[(part?.level||1)-1]?.[key])||0),0);}

@@ -1,0 +1,16 @@
+Published **Alpha 1.18.0** with Supply Boxes.
+
+- Spawn every **10–20 seconds**, **500–1000 pixels** away, maximum **4**.
+- Break after **2–4 hits**; cannot move or damage the player.
+- Loot table and upgrade-lock conversions implemented, including guaranteed eligible **Tuning Parts**.
+- Added **Spawn Supply Box** to admin tools.
+
+Recharge Booster outcomes remain reserved for your next post. All **198 test files** pass.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Checked established item integration guidance]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

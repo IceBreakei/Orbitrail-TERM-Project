@@ -1,0 +1,16 @@
+Published **Alpha 1.19.0** with Suger Cubes.
+
+- Normal: **10/15/20% Haste**, **40/50/60% SPD**, and **20% pickup-time Max HP loss**.
+- Super: **30% Haste, 60% SPD**, no HP penalty.
+- Later Lemonade HP gains remain intact; MAX Special Pharmaceuticals negates the penalty.
+- Unlocks after **10 minutes as Plana**.
+
+All **199 test files** pass. Admin testing and Super File rewards included. Recharge Booster remains unpublished.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Established item integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

@@ -97,17 +97,18 @@ export function createHud(getFrameRectangle) {
     for (const entry of slots) {
       const item = items[entry.index];
       entry.slot.classList.toggle('weapon-awakened', Boolean(item?.awakened));
-      const ultimateReady=entry.type==='attack'&&item?.id==='decagrammaton'&&!(activeCharacter?.ultimateSkill?.skillCooldownRemaining>0);
+      const ultimateReady=entry.type==='attack'&&item?.id==='decagrammaton'&&(!(activeCharacter?.ultimateSkill?.skillCooldownRemaining>0)||activeCharacter?.ultimateSkill?.prophetExtraReady);
       entry.slot.classList.toggle('ultimate-ready',ultimateReady);
       entry.slot.setAttribute('data-ultimate-ready',String(ultimateReady));
       entry.slot.classList.toggle('weapon-synergy',entry.type==='attack'&&Boolean(item?.isSynergy));
       applyEnhancedWeaponGlow(entry.icon,item);
       const source = item?.icon || '';
       const remaining = item?.skillCooldownRemaining || 0;
-      entry.cooldown.hidden = remaining <= 0;
+      entry.cooldown.hidden = remaining <= 0||Boolean(item?.prophetExtraReady);
+      entry.slot.classList.toggle('prophet-extra-ready',entry.type==='attack'&&Boolean(item?.prophetExtraReady));
       const duration = Math.max(1, item?.skillCooldownDuration || 1);
       entry.cooldown.style.setProperty('--cooldown-sweep', `${Math.max(0, Math.min(1, 1 - remaining / duration)) * 360}deg`);
-      entry.slot.setAttribute('aria-description', remaining > 0 ? `Skill cooldown ${Math.ceil(remaining)} seconds` : '');
+      entry.slot.setAttribute('aria-description', item?.prophetExtraReady?`Extra EX use ready; recharging ${Math.ceil(remaining)} seconds`:remaining > 0 ? `Skill cooldown ${Math.ceil(remaining)} seconds` : '');
       const label = source ? item.name || `${entry.type} ${entry.index + 1}`
         : `Empty ${entry.type} slot ${entry.index + 1}`;
       const starterId=activeCharacter?.mainWeaponId??(activeCharacter?.label==='Plana'?'plana-umbrella':null);

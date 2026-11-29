@@ -1,3 +1,4 @@
+import {ninjaEarringsStats,recordTuningPartSale} from './item-catalog.js';
 import { createPickupReentryGuard } from './pickup-reentry.js';
 import {rateUpDropChance} from './rate-up-tuning.js';
 import {drawCrafterMarker} from './crafter-system.js';
@@ -30,8 +31,8 @@ export function createTuningSystem({canvas,getPlayer:getCharacter,onOpen=()=>{},
   function button(parent,text,action,disabled=false){const b=document.createElement('button');b.type='button';b.disabled=disabled;b.setAttribute('aria-label',text);label(b,text);b.onclick=action;parent.append(b);return b;}
   function icon(parent,part){const d=definition(part);if(d?.icon){const img=document.createElement('img');img.src=d.icon;img.alt=d.name;parent.append(img);}}
   function updateHud(){hud.replaceChildren();for(const part of run.equipped){if(!part)continue;const slot=document.createElement('div');icon(slot,part);slot.title=`${definition(part)?.name} ${tuningPartLevelLabel(part)}`;hud.append(slot);}}
-  function spawn(x,y,part){const point=safeDropLanding(x,y);if(!point)return false;const drop={...point,part:{...part}};drops.push(drop);return drop;}
-  function finish(){if(found){const p=getPlayer();const drop=spawn(p.x,p.y,found);if(!drop)return;reentry.block(drop);found=null;}active=false;root.hidden=true;onChange();canvas.focus({preventScroll:true});}
+  function spawn(x,y,part,{countDrop=true}={}){const point=safeDropLanding(x,y);if(!point)return false;const drop={...point,part:{...part}};drops.push(drop);if(countDrop)run.droppedCount=(run.droppedCount||0)+1;return drop;}
+  function finish(){if(found){const p=getPlayer();const drop=spawn(p.x,p.y,found,{countDrop:false});if(!drop)return;reentry.block(drop);found=null;}active=false;root.hidden=true;onChange();canvas.focus({preventScroll:true});}
   const statsRoot=document.createElement('aside');statsRoot.className='tuning-character pause-character-stats';
   const statsPanel=createCharacterStatsPanel({root:statsRoot});
   const workspace=document.createElement('div');workspace.className='tuning-workspace';
@@ -81,16 +82,18 @@ export function createTuningSystem({canvas,getPlayer:getCharacter,onOpen=()=>{},
       inspectFound=false;updateHud();onChange();render();
     },!found&&!target);
     const selling=shown,sale=selling?tuningSellValue(selling,getPlayer()):null;
-    button(actions,'Sell',()=>{run.excluded.add(selling.id);gainCredits(sale);if(selling===found)found=null;else run.equipped[selected]=null;updateHud();onChange();render();},!selling||sale===null);
+    button(actions,'Sell',()=>{run.excluded.add(selling.id);gainCredits(sale);recordTuningPartSale(run);if(selling===found)found=null;else run.equipped[selected]=null;updateHud();onChange();render();},!selling||sale===null);
     const finishButton=button(diagram,'Finish',finish);finishButton.className='tuning-finish';
   }
-  function open(part=null){if(active)return;found=part;inspectFound=Boolean(part);const empty=run.equipped.findIndex(slot=>!slot);if(part&&empty>=0)selected=empty;active=true;onOpen();render();root.hidden=false;root.querySelector('button')?.focus({preventScroll:true});}
+  function open(part=null){if(active||getPlayer().shopUnlocks?.tuning===false)return;found=part;inspectFound=Boolean(part);const empty=run.equipped.findIndex(slot=>!slot);if(part&&empty>=0)selected=empty;active=true;onOpen();render();root.hidden=false;root.querySelector('button')?.focus({preventScroll:true});}
   root.addEventListener('contextmenu',e=>e.preventDefault());root.addEventListener('pointerdown',e=>{if(e.button===2){e.preventDefault();e.stopPropagation();finish();}});
   root.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();finish();}});
   return {run,get active(){return active;},open,spawn,
-    roll(enemy,random=Math.random){const part=rollTuningPart(run,enemy,random,tuningPartCatalog.filter(part=>!drops.some(drop=>drop.part.id===part.id)),rateUpDropChance(enemy));return part?spawn(enemy.x,enemy.y,part):false;},
+    dropGuaranteed(x,y,random=Math.random){if(getPlayer().shopUnlocks?.tuning===false)return false;const part=rollTuningPart(run,{type:'supply-box'},random,tuningPartCatalog.filter(p=>!drops.some(d=>d.part.id===p.id)),1);return part?spawn(x,y,part):false;},
+    roll(enemy,random=Math.random){if(getPlayer().shopUnlocks?.tuning===false)return false;const part=rollTuningPart(run,enemy,random,tuningPartCatalog.filter(part=>!drops.some(drop=>drop.part.id===part.id)),rateUpDropChance(enemy),ninjaEarringsStats(getPlayer()).dropMultiplier);return part?spawn(enemy.x,enemy.y,part):false;},
     clear(){drops.length=0;reentry.clear();},
     update(player,previous=player,delta=0){
+      if(player.shopUnlocks?.tuning===false){player.tuningParts=null;return;}
       player.tuningParts=run;if(active)return;
       const body=getCombatHitbox(player,false),from=getCombatHitbox({...player,x:previous.x,y:previous.y},false);
       for(let i=0;i<drops.length;i++){

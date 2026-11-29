@@ -1,0 +1,35 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+let credits=1000,notes=1,allowLanding=true,menuHandlers;
+const nodes=[];
+function element(tag){const node={tag,children:[],listeners:{},hidden:false,append(...items){this.children.push(...items)},replaceChildren(){this.children=[]},setAttribute(){},addEventListener(name,fn){this.listeners[name]=fn},showModal(){this.open=true},close(){this.open=false},focus(){},querySelector(){return this.children.find(x=>x.tag==='button'&&!x.disabled)||null}};nodes.push(node);return node;}
+const canvas={parentElement:element('div'),focus(){}};
+const c=vm.createContext({createCrafterMenu:options=>{menuHandlers=options;return {open(){},close(){},refresh(){}}},document:{createElement:element,body:element('body')},Image:class{constructor(){this.naturalWidth=2048}decode(){return Promise.resolve()}},setTimeout:()=>1,clearTimeout(){},safeDropLanding:(x,y)=>allowLanding?{x,y}:null,getLootTotals:()=>({credits,secretTechNotes:notes}),spendCredits:n=>{if(credits<n)return false;credits-=n;return true},spendSecretTechNotes:n=>{if(notes<n)return false;notes-=n;return true},canvas});
+for(const n of ['game-config','combat-hitboxes','synergy-recipes','golden-crafter-rules','weapon-max-order','item-catalog','crafter-rules','pickup-reentry','crafter-system'])vm.runInContext(fs.readFileSync('Development/'+n+'.js','utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ',''),c);
+const run=s=>vm.runInContext(s,c);
+
+run("var player={label:'Plana',x:0,y:0,equipmentSlots:[],attackSlots:[{id:'aris-laser',level:7,maxLevel:7}]};var savedUnlocks=new Map();var unlockStorage={getItem:k=>savedUnlocks.get(k),setItem:(k,v)=>savedUnlocks.set(k,v)};configureItemUnlocks(unlockStorage,'normal');var system=createCrafterSystem({getPlayer:()=>player,canvas,random:()=>0})");
+assert(!run("isContentUnlocked('receipt-bundle')"));allowLanding=false;assert.equal(run('system.spawn(80,0)'),false);assert(!run("isContentUnlocked('receipt-bundle')"));allowLanding=true;run('system.spawn(80,0)');assert(run("isContentUnlocked('receipt-bundle')"),'Appearance unlocks without touching/using');run("configureItemUnlocks(unlockStorage,'normal')");assert(run("isContentUnlocked('receipt-bundle')"),'Unlock persists into later runs');
+assert(run("itemUpgradeChoices(player).some(c=>c.id==='receipt-new')"));run("applyItemUpgrade(player,'receipt-new')");assert.equal(run('createReceiptBundle().weight'),3);assert.equal(run('createReceiptBundle().maxLevel'),5);
+for(const [level,discount,denominator,min,max]of [[1,20,1067,120,240],[2,25,937,105,210],[3,30,807,90,180],[4,35,716,75,150],[5,40,651,60,120]]){
+ run(`player.equipmentSlots[0].level=${level}`);assert.equal(run('receiptBundleBonuses(player).discount'),discount);assert.equal(run('receiptCrafterDropChance(player)'),1/denominator);assert.equal(run('receiptBundleBonuses(player).minSeconds'),min);assert.equal(run('receiptBundleBonuses(player).maxSeconds'),max);assert.equal(run('crafterCreditCost(player,250)'),Math.floor(250*(1-discount/100)));
+}
+run('system.clear();player.equipmentSlots[0].level=1');assert.equal(run('system.roll({x:200,y:0},()=>1/1067+.000001)'),false);assert(run('system.roll({x:200,y:0},()=>1/1067-.000001)'));
+run('system.clear();system.update(player,player,119.9)');assert.equal(run('system.count'),0);run('system.update(player,player,.1)');assert.equal(run('system.count'),1);
+run('system.update(player,player,30);system.clear();system.update(player,player,89.9)');assert.equal(run('system.count'),0);run('system.update(player,player,.1)');assert.equal(run('system.count'),1,'Timer survives map clear');
+run('system.clear();player.equipmentSlots=[];system.update(player,player,1000)');assert.equal(run('system.count'),0);assert.equal(run('receiptCrafterDropChance(player)'),1/1301);assert.equal(run('crafterCreditCost(player,50)'),50);
+run('player.equipmentSlots=[createReceiptBundle(true)];system.update(player,player,59.9)');assert.equal(run('system.count'),0);run('system.update(player,player,.1)');assert.equal(run('system.count'),1);assert.equal(run('crafterCreditCost(player,50)'),25);
+run('system.update(player,player,60)');assert.equal(run('system.count'),2);run('system.clear();for(let i=0;i<20;i++)system.spawn(500+i,0);system.update(player,player,60)');assert.equal(run('system.count'),20);run('system.clear();system.update(player,player,0)');assert.equal(run('system.count'),1,'Pending timed spawn retries after cap clears');
+run('var gold=createCrafterSystem({getPlayer:()=>player,canvas,golden:true,random:()=>0});gold.update(player,player,1000)');assert.equal(run('gold.count'),0,'Receipt never grants timed Golden Crafters');
+assert.equal(run('crafterChoices(player).find(c=>c.id==="weapon:0:enhance").cost'),25);const before=credits;assert(run('applyCrafterChoice(player,"weapon:0:enhance",()=>0).success'));assert.equal(credits,before-25);
+run('player.equipmentSlots=[createReceiptBundle()];player.equipmentSlots[0].level=2');assert.equal(run('crafterCreditCost(player,50)'),37,'Fractional Credit cost rounds down');assert.equal(run('crafterCreditCost(player,0)'),0);
+assert(run('applyCrafterChoice(player,"item:0:level").success'));assert.equal(run('player.equipmentSlots[0].level'),3);
+assert(fs.existsSync('sprites/items/Receipt Bundle.png'));
+console.log('PASS Receipt unlock on appearance, all five discounts/drop denominators/intervals, timed spawns/map continuity/removal/Super/cap retry, Golden exclusion and actual enhancement charges');
+
+run('player.equipmentSlots=[createReceiptBundle()];var upper=createCrafterSystem({getPlayer:()=>player,canvas,random:()=>1});upper.update(player,player,239.9)');assert.equal(run('upper.count'),0);run('upper.update(player,player,.1)');assert.equal(run('upper.count'),1,'Random upper bound is 240s');
+run('upper.clear();upper.update(player,player,120);player.equipmentSlots[0].level=5;upper.update(player,player,59.9)');assert.equal(run('upper.count'),0);run('upper.update(player,player,.1)');assert.equal(run('upper.count'),1,'Upgrade preserves proportional timer progress');
+
+c.rollLevelUpgrades=()=>[];vm.runInContext(fs.readFileSync('Development/gacha-file-rules.js','utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ',''),c);
+run("var reward=rollFileRewards(player,{forceType:'super',superItems:[createReceiptBundle(true)],random:()=>0})");assert.equal(run('reward.type'),'super');assert(run('acceptFileProduct(player,reward.products[0])'));assert(run('player.equipmentSlots[0].isSuper'));assert(run('reward.products[0].description.includes("50%")'));
+run("player.equipmentSlots=[];configureItemUnlocks(null,'new-account')");assert(!run("itemUpgradeChoices(player).some(c=>c.id==='receipt-new')"));assert.equal(run("rollFileRewards(player,{forceType:'super',superItems:[createReceiptBundle(true)],random:()=>0}).type"),'normal');
+run("unlockContent('receipt-bundle');player.disabledItemIds=['receipt-bundle']");assert(!run("itemUpgradeChoices(player).some(c=>c.id==='receipt-new')"));assert.equal(run("rollFileRewards(player,{forceType:'super',superItems:[createReceiptBundle(true)],random:()=>0}).type"),'normal');

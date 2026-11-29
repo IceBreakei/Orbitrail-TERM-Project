@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const c=vm.createContext({});
-for(const name of ['game-config','skill-drawing','skill-accuracy','admin-skills','skill-cast-state']) {
+for(const name of ['game-config','item-catalog','skill-drawing','skill-accuracy','admin-skills','skill-cast-state']) {
  const source=fs.readFileSync(`Development/${name}.js`,'utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ','');
  vm.runInContext(source,c);
 }

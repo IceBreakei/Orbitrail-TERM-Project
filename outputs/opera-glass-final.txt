@@ -1,0 +1,16 @@
+Published **Alpha 1.21.0** with Opera Glass.
+
+- **10/15/20/25/30% EXP**, or **40%** for Super.
+- **+0.3% additive weapon damage** per character level gained while equipped, with no retroactive bonus.
+- Bottom-left level counter, displayed up to **999**.
+- **Decked Out** unlock at **LV 50**, retained across runs.
+
+All **201 test files** pass. Admin testing and Super Files included. The Super Rainbow-drop bonus remains reserved until Rainbow EXP drops are defined.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Established item integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const nodes=[];function node(tag){const n={tag,children:[],listeners:{},append(...items){this.children.push(...items)},replaceChildren(){this.children=[]},setAttribute(k,v){this[k]=v},addEventListener(k,v){this.listeners[k]=v},focus(){},querySelector(){return this.children.find(n=>n.tag==='button')||this.children.map(n=>n.querySelector()).find(Boolean)}};nodes.push(n);return n;}
 const parent=node('div'),canvas={parentElement:parent,focus(){}};const player={label:'Plana',attackSlots:[]};let statUpdates=0,credits=0;
 const c=vm.createContext({document:{querySelector:()=>null,createElement:node,createElementNS:(_,tag)=>node(tag)},Image:class{},createBitmapText:el=>({setText:t=>el.text=t}),createCharacterStatsPanel:()=>({update(){statUpdates++}}),safeDropLanding:(x,y)=>({x,y}),gainCredits:n=>credits+=n,canvas,getPlayer:()=>player});
-for(const name of ['game-config','combat-hitboxes','tuning-parts','pickup-reentry','tuning-system'])vm.runInContext(fs.readFileSync('Development/'+name+'.js','utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ',''),c);
+for(const name of ['game-config','item-catalog','combat-hitboxes','tuning-parts','pickup-reentry','tuning-system'])vm.runInContext(fs.readFileSync('Development/'+name+'.js','utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ',''),c);
 const run=s=>vm.runInContext(s,c);run('var system=createTuningSystem({canvas,getPlayer});system.open({id:"power-tuning",level:2})');
 const root=nodes.find(n=>n.className==='tuning-menu');const find=(condition,n=root)=>condition(n)?n:n.children.map(child=>find(condition,child)).find(Boolean);
 const action=text=>find(n=>n.tag==='button'&&n['aria-label']===text);
@@ -68,3 +68,7 @@ run('player.x=150;system.update(player,{x:0,y:0},0);system.update(player,player,
 action('Equip').onclick();action('Finish').onclick();run('system.update(player,player,0)');assert.equal(run('system.active'),false);
 run('system.spawn(0,0,{id:"critical-tuning",level:1});system.update(player,player,0)');assert.equal(run('system.active'),true);
 console.log('PASS: Finish requires full-body clearance plus1.5s off-item; premature recontact resets it; consumed Found does not block another pickup.');
+const droppedBeforeFinish=run('system.run.droppedCount');action('Finish').onclick();assert.equal(run('system.run.droppedCount'),droppedBeforeFinish,'Finish returns the same part without creating a new counted drop');
+run('system.clear()');assert.equal(run('system.run.droppedCount'),droppedBeforeFinish,'Stage cleanup retains the run-wide count');
+for(let i=0;i<9;i++){run('system.open({id:"critical-tuning",level:1})');action('Sell').onclick();action('Finish').onclick();}
+assert.equal(run('system.run.soldCount'),10);assert(run("hasRecordedContentUnlock('ninja-earrings')"));console.log('PASS returned parts do not double count, stage cleanup preserves run history, real Sell actions unlock Part Hunter at ten');

@@ -406,3 +406,220 @@ Achievements hub labels: Fandoms renamed Club Goals; Fan Letters renamed Monotex
 Shop purchasing: removed Supports-only purchase restriction. All catalog entries now use current saved ranks for next cost, cap, pips and SOLD. Buy spends Credits; Refund reverses the last rank at its original price; Refund All reverses recorded ranks. shop-upgrade-change persists ranks and corresponding unlock flags immediately. This connects shop transactions; remaining unimplemented gameplay effects are still pending.
 
 Alpha 1.0.1: grouped account login, armoury, settings and shop fixes. Automatic release policy recorded in AGENTS.md; Development/release-version.json is the authoritative version used for build page titles and release manifest. Major for milestones, minor for significant content, patch for grouped small fixes; default rollover at 10 patches.
+
+Alpha 1.1.0 - Connect purchased shop upgrades to actual gameplay. Shared shop-effects reconciliation applies stat bonuses once and reverses them on refund; base Plana 10% Crit becomes 12% at Crit Up rank 1. Ability gating follows actual purchased ranks even for content-unlocked accounts. Added rank/cap/bans/spawn/currency/cooldown/regen consumers and checks. Pending chat/enchantment/council/food systems have Buy disabled. Runtime game-window badge is now regenerated from release-version.json with page titles/manifests. See UPGRADE_AUDIT.md for all 32 entries and validation limits.
+
+Alpha 1.2.0 - Animated Game Over screen. Death stops gameplay at 0 HP; dark backdrop fades in, GAME OVER drops down, then results/actions reveal after 1.2 seconds. Uses real score and earned-run Credits (not account balance/refunds). Retry, Character Select, Main Menu and View Scores load a fresh runtime through one-shot session navigation while retaining account progress/settings. Passive healing cannot revive defeated non-invincible actors. Keyboard/mouse actions are locked until results reveal and duplicate navigation is blocked. Tests: 176 files passed; game-over sequence/wiring, one-shot destinations and earned-Credits accounting covered.
+
+Alpha 1.2.1 - Fix upgrade selection border/arrow synchronization by styling the single selected card only; keyboard focus also updates selection. Pause Quit and pop-out closure now abandon the run and load a fresh home runtime. No active-run checkpoints are saved; navigation stores only a fresh destination/kit/support selection. Permanent account data remains. Abandonment freezes gameplay while account flushing/navigation completes; blocked navigation storage still reloads to discard the run.
+
+Hosting retention maintenance (game remains Alpha 1.2.1): user requested only the current deployed build remain stored. firebase.json postdeploy now runs tools/hosting-retention.cjs, removing superseded finalized versions only after successful deployment while protecting live/active preview versions and in-progress uploads. Current Hosting cleanup removed the remaining 2 old builds and retained 1 live build. Version/change history remains in the Memory Activity Log archive and these notes; no new gameplay release was created for this server-maintenance change.
+
+Alpha 1.2.2 - Clean public root URL. Hosted login/session restoration enters an internal /play rewrite, and production game HTML sets an explicit /Game/ asset base before cleaning visible history to /. Root reload restores only login/guest session and opens a fresh run/home flow; no active-run checkpoint added. Legacy Game/movement and project URLs redirect to root. Live pop-outs open / and use named-window state to hide duplicate pop-out controls. No Development URL rewriting. Root bootstrap, session/guest/admin behavior, pop-outs, relative assets and HTTP routes tested; 180 test files passed. Hosting retention hook removes superseded release artifacts after successful publication.
+
+Alpha 1.2.3 - Preserve original outlined Game Over button text on hover/selection; remove selected text darkening filter.
+
+Alpha 1.2.4 - Shop and Game Over music. shop.mp3 covers the shop and its nested upgrades/armory; leaving returns to main.mp3. gameover.mp3 replaces stage music on defeat. Both honor music volume, mute, gesture activation, crossfade and pop-out suspension.
+
+Alpha 1.2.5 - Updated default main.mp3; Secondary soundtrack now uses alt music/main.mp3 in the home menus. Shop and Game Over keep their dedicated tracks. Stage 4 - Drumbarka raid.mp3 remains unassigned for future use.
+
+Alpha 1.2.6 - Cache-bust streamed music URLs by release version and require audio HTTP revalidation, so replaced main.mp3 is not served from stale browser cache. Build synchronizes music version automatically.
+
+Alpha 1.2.7 - Shared button click sound uses SFX/SE_Appear_01a.ogg across login, shell and game menus, including dynamic buttons. Respects account/current volume, skips disabled/programmatic clicks, bounded reusable voices allow short overlaps without looping.
+
+Alpha 1.3.0 - Added Sensei's Umbrella basic melee weapon (weight 2), supplied Long Umbrella art, continuous aimed short slashes and fading blade afterimages. Seven levels, MAX double slash/golden icon glow, standard Haste with ten-frame floor, Racer area scaling and enhancement damage split. Level 1 uses 60 frames; Level 2 48 frames; unspecified MAX reduction provisionally 30%. Connected level-up/File reward pool, Crafters, armory/disabling, persistent content ID and admin equip/level button in both runtimes. Stage 5 boss reward registered; no Stage 5 or EX skill invented.
+
+Alpha 1.4.0 - Thread Spool Stat item (weight 4), Rena's Spool art fitted inside inventory corners. +100/200/300% pickup; Super +500% pickup and +15 percentage points EXP/Credits gain, additive with existing gain bonuses. Real pickup range and all shared stat panels agree. Unspooled achievement/content ID permanently unlocked at 600 active Plana seconds in a run. Added regular/Super File rewards, item upgrade pool, normal Crafter levels, armory disabling and repeat-click admin LV1-to-Super testing. No stale bonus remains after removal.
+
+Alpha 1.5.0 - Receipt Bundle Utility item, weight 3, five ranks and Super, supplied art fitted inside corners. Unlock on first successful normal Crafter appearance, no use/win required. Enhancement Credit discounts 20/25/30/35/40% (Super 50%), rounded down; shared helper prepared for future enchantments. Exact supplied drop denominators and extra active-play timed Crafters; Super every 60 active seconds. Timers preserve map/upgrade progress, reset on removal, defer at ground cap/blocked placement, and never produce Golden Crafters. Added reward/Super File pools, armory, save ID and repeat-click admin levels/Super.
+
+Alpha 1.6.0 - Certificate Scraps Stat item (weight 2), three levels +15/20/25 percentage points Crit only during starting-weapon EX cooldown (user-confirmed). Real combat, shared stat panel and conditional bottom-left buff icon agree; bonus ends on cooldown completion/removal. Too Good death hook and persistent unlock registered for future mastery-certificate item; living quits/invincible zero HP excluded. Mastery Certificate has art only, no item behavior invented. Added regular item rewards, armory/save/admin/Crafter integration, no unspecified Super form. Fixed shared level-up application to route every defined item choice, including previous Thread Spool/Receipt Bundle, instead of maintaining a stale prefix whitelist.
+
+Alpha 1.6.1 - Standardize all current Special Attack-facing copy as EX Skills: Unlock EX Skills shop ability, Growth description, EX Skill Cooldown Reduction stat upgrade and casting lock message. Remove obsolete X-button activation wording in favor of drawing patterns. Existing special-attack and special-cooldown-reduction save IDs retained for account compatibility. Physical charge-up/windup animations remain distinct from cooldown timers.
+
+Alpha 1.7.0 - Mastery Certificate Utility item (weight 3), five levels, permanent 5000-kill single-run unlock and live Too Good/Certificate Scraps death unlock. Adds 2 regular arrivals/sec per level with existing crowd limits; scheduled event/boss amounts unchanged. Actual strength 10/15/20/25/30% to HP/ATK/SPD, immediately on future spawns and untouched existing enemies, preserving prior buffs on already damaged enemies and developer 1HP underlying health. Intentionally incorrect supplied tooltips retained with red danger, green reward and yellow caution ink. Retroactive payout uses final rank and kills since first equip, stage multiplier only, once on death/confirmed Quit, not intermediate map transition. Added reward, Crafter, armory/save/admin paths; no unspecified Super form.
+
+Alpha 1.8.0 - Cool Glasses default-unlocked single-level Stat item, weight 1, supplied Buff16 art fitted to inventory corners. Independent x1.3 weapon/EX damage multiplier and derived +10% Haste across all Haste-responsive weapons and shared stat display; no mutation of saved base stats, shop ranks, attack minima or Haste immunity. +30% incoming damage reduced by Special Pharmaceuticals (fully removed at MAX); applied once before shield/Chise resolution, not again to debt or HP drain. Added reward pool, armory/save/admin paths, no invented Super form.
+
+Alpha 1.9.0 - Mysterious Health Goods default-unlocked Healing item (weight 3), 3 ranks and Super. 30% kill heal 2/4/6 HP; Super 8 HP +5% Max HP, both portions sharing the 12-frame proc cooldown as confirmed. Accepted enemy hits below15% HP AFTER resolution roll4% for20/25/30% Max HP heal (Super30%), independent of kill cooldown. Shields qualify, misses/negation/invulnerability/drain/debt do not; lethal hits and post-death kills never revive. Active-play per-player WeakMap timers avoid saved-stat contamination. Added real enemy-defeat and accepted-player-hit hooks, normal/Super File rewards, armory/save/Crafter/admin progression.
+
+Alpha 1.10.0 - Soul Food of All default-unlocked single-level Healing item (weight1), Tonkotsu Ramen icon fitted inside corners. Shared healing amplifier doubles applicable skill/weapon/item amounts before whole-HP rounding and MaxHP cap. Covered Phrenapates, Repair Tuning, Heal Potion, Mysterious Health Goods and previously direct Super Helmet/Jacket heals. Shop Regeneration, MaxHP gains and explicit admin HP tools unaffected. No proc-chance/cooldown changes or revival introduced. Added rewards, armory/save/admin integration; no undefined Super form.
+
+Alpha 1.11.0 - Subscriptions Stat item (weight3), Financial Statement art, three ranks. Live Credit balance>0 grants ATK30/40/50% and multiplicative DR10/18/25%; shared stat panel and conditional buff icon track the same live wallet. Active-play drain3 Credits/sec, no negative balance or unpaid catch-up. Pharmaceuticals mitigates loss at all ranks with accurate fractional carry; MAX negates it. Added normal reward/Crafter/armory/save/admin paths, no Super form. Normal unlock remains pending user's next prerequisite item; no Stage Mode objective invented.
+
+Alpha 1.12.0 - Red Packets Stat item (weight2), five ranks and Super, Gift Certificate art. Adds20/40/60/80/100% (Super150%) only to Credit pickups, additive with shop Credit Gain before stage multiplier. Uses normal magnet flight from anywhere for coins, not EXP/notes; Luxery Tuning coin drops benefit. Files/Mastery/raw rewards/sales unaffected. Super every10 coin objects grants1% run ATK, retained after removal with stack HUD and no account stat writes. Completed-run unlock checks final wallet>=5000 once (wallet already contains earnings), on death or actual Stage Mode clear, not partial Endless checkpoint or living Quit. Bound Subscriptions Stage Mode prerequisite to equipped Red Packets.
+
+Alpha 1.13.0 - Lemonade default Stat item (weight4), 3 ranks and Lemon Drink art. Flat MaxHP15/20/25 reconciles without drift or multiplicative shop-HP contamination; living current HP gains capacity delta only. +1% damage per complete6/5/4 actualMaxHP points for main weapon and every EX Skill, confirmed by user. Ordinary secondary weapons and passive Swipe excluded; main EX gets one bonus, stored/delayed EX helpers participate before original caps, nuclear poison inherits bonus. Shop/Racer/Hardcore/equip/removal and no-revival behavior tested; Racer's flat-HP hook also now honors Hardcore when clearing loadout. Added rewards, Crafter, armory/save/admin paths; no Super form invented.
+
+
+Alpha 1.14.0 - USB item: three ranks, Super File reward, Plana 10-minute unlock, admin progression and armory entry. Explicit revive prompt precedes Game Over; cumulative charge usage survives in-run item replacement. Super revive ATK/SPD bonuses appear in shared stats. USB kills non-bosses through existing reward accounting; bosses protected. Added charge, unlock, healing, stats and dialog tests.
+
+
+Alpha 1.15.0 - Analyzed Data: Type D-X item, weight 2, one rank. Exactly-three USB revive Stage Mode clear unlock. Added full-HP extra life behind USB priority, active-minute ATK growth/shared stat and buff displays, own-life-only ATK reset and one-time end-run earned-Credit penalty with Pharmaceuticals mitigation. Included admin equip, normal reward pool, armory, stable unlock registry and focused state/ledger tests. No Super defined.
+
+
+Alpha 1.16.0 - Food and Food Delivery: implemented Handmade Roll Cake ground drops and 20% Max HP healing. Added independent 1/200 enemy food rolls, five-rank timed nearby deliveries and exact additive Food Drops Up denominator formula. Integrates Sports Drink food proc, Soul Food healing, pickup physics/rendering, shop rank changes, default unlock/save registry, armory and admin levels. No unprovided Super or recipe added.
+
+
+Alpha 1.17.0 - Prophet Core: five ranks of all-EX cooldown reduction, Super45% plus one extra use during the first-use recharge (confirmed by user). Added personal-EX/Power of Skills persistent unlock, normal reward/admin/Crafter/armory integration and Super Files. Extra readiness is shared across drawing recognition, cast validation, HUD and admin tests. Timer continues unchanged after extra use; per-EX independent state, no banking, no failed-draw consumption, removal revokes extra. Multiplies with purchased shop EX cooldown reduction.
+
+
+Alpha 1.17.1 - Roll Cake pickup visibility: cached two-pixel solid green alpha-silhouette outline; food renderer always uses zero rotation, including airborne scatter. Preserved existing non-food rotations and food healing/drop mechanics. Outline generated once per loaded sprite and reused each frame. Focused Food Delivery/Red Packets pickup tests passed.
+
+
+Alpha 1.18.0 - Supply Boxes: weapon-targetable stationary breakables with cropped supplied sprite, 2-4-hit durability, 10-20s random500-1000px playable-area spawns, four-box cap and stage cleanup. Exact six-outcome loot table with EX/Tuning lock conversions; existing food/EXP/Credit pickups and guaranteed eligible Tuning drop. Recharge Booster outcomes remain reserved per user until next post. Added admin Spawn Supply Box control. Boxes bypass enemy AI/contact/1HP/Mastery/kill rewards and distance cleanup while retaining weapon hurtboxes.
+
+
+Alpha 1.19.0 - Suger Cubes: added three Haste/SPD ranks and Super form, Plana10-minute unlock, rewards/Crafter/admin/armory/save registry. Snapshot-based20% pickup HP loss preserves later Lemonade/Racer gains. Pharmaceuticals mitigation, reduced-base Shop MaxHP scaling, removal/Super capacity restoration without healing, and Hardcore reconciliation are covered by focused tests. Pending Recharge Booster draft isolated under outputs/recharge-booster-draft; not shipped without its missing settings.
+
+
+Alpha1.20.0 - Attache Case: Sensei defeat unlock, three movement-credit/SPD ranks, mitigated pickup loss, Super variant, catalog/registry/armory/Crafter/admin/Super Files. Distance hook records only resolved physical player movement and skips teleports/scene relocations; fractional distance/Credit carry preserves Credit Gain Up and stage bonuses without Red Packets. Pickup range and shared stats reflect penalty/Pharmaceuticals/Super. Added focused ledger/unlock/stat/pickup tests; updated two existing collision test harnesses to execute the movement recorder finally block. Pending Booster draft remains excluded.
+
+
+Alpha1.21.0 - Opera Glass: added five EXP ranks and40% Super, post-acquisition level counter/HUD and0.3% per-level additive weapon damage. Decked Out/LV50 permanent unlock, reward/Crafter/admin/armory/registry/Super Files. No retroactive levels; item upgrades preserve count.999 cap is on display. Rainbow EXP type is not implemented; proposed Super2x multiplier reserved, no existing report rarity altered while awaiting definition. Corrected tiny floating-point EXP floor errors.
+
+## Alpha 1.22.0 - Achievements list
+- Added General and Character Specific achievement pages based on 26 existing equipment unlock objectives, including temporary criteria.
+- Locked names/icons remain unknown while requirements and equipment rewards stay visible. Earned rows show titles and checkmarks; totals reflect recorded account progress, not the developer equipment bypass.
+- Added category arrows, keyboard navigation, scrolling, nested Back behavior and transparent bitmap text with yellow titles. No fabricated coin rewards or future achievements were added.
+- Reused armory icon crops and rotations. Reaching LV 50 now records Decked Out even on developer accounts.
+- Validation: 201 regression test files passed; both runtime module graphs linked (193 modules). Inspected a headless Chrome render of locked/completed rows.
+
+## Alpha 1.23.0 - Mustache Ointment
+- Healing item, weight 4, three ranks: +10/+20/+30 Max HP and recovery of 80%/90%/100% of enemy-hit HP damage. Recovery accumulates across hits; every three seconds it heals up to 10% Max HP, capped by remaining recovery (minimum one HP).
+- Shield-only hits, misses and passive drains do not start recovery. Uses shared healing amplification; no Super form was defined. Recovery resets with a fresh run.
+- Unlock: die strictly after 10:00 in Stage or Endless Mode. Added persistent account ID, rewards/upgrade eligibility, Crafter compatibility, admin equip/level button, armory and automatic achievement row.
+- Icon: Mustache Shampoo.png, explicitly approved by the user; tight transparent crop preserved.
+- Flat HP reconciles with item removal, shop HP ranks, Hardcore toggling and Sugar Cubes pickup-time snapshots.
+- Validation: 202 test files checked; updated admin count and rebuilt source/artifact version resolved both initial failures. Focused reruns passed. Both runtime graphs link (194 modules); all 3692 asset references validated. Recovery persists across stage transitions.
+
+## Alpha 1.24.0 - JTF Armband
+- Added Utility item (weight 2), three normal ranks and Super form, using JTF Armband.png with a tight transparent crop.
+- Normal: 25% damage reduction, -10% SPD, 50%/60%/70% retaliation for 200%/250%/300% of player ATK. Super: 30% damage reduction, no SPD penalty, 75% retaliation for 300% ATK against the attacker and targets within 60px of it.
+- Connected attacker identity through contact, boss projectiles and boss areas. Counter range is unrestricted; shared damage/kill handling applies normally.
+- Special Pharmaceuticals scales/removes the SPD penalty. Corrected negative SPD bonuses being clamped away in the movement multiplier.
+- Student Council Order! records 500 actual HP damage in one run, including delayed Chise damage; shields/passive drains excluded. Account unlock and achievement persist; damage total resets per run.
+- Integrated normal upgrades/Crafters, Super Files, admin equip progression, armory, bitmap descriptions and save schema.
+- Validation: 203 regression test files passed; dedicated real damage pipeline verifies ATK-based ranged retaliation, normal/Super reduction, SPD/Pharma and delayed HP loss tracking. Both runtime graphs link (195 modules).
+
+## Alpha 1.25.0 - Mint Choco Parfait
+- Added Stat item, weight 2, five normal ranks (+10/20/30/40/50 percentage points of critical damage) and Super (+50% critical damage, every tenth eligible successful hit guaranteed critical).
+- Normal form multiplies all EX cooldowns by 1.25. Special Pharmaceuticals scales/removes the penalty; Super has none. Cooldown changes retain seconds already recharged, including reopening an already-ready gauge for the extra required time.
+- Super counts accepted hits after miss resolution, preserves existing critical/supercritical damage, and excludes explicitly noncritical attacks and visual-only secondary copies. Counts reset with the run.
+- Very Minty unlock: clear a stage as Plana (temporary character condition), with permanent account flags and an achievement row.
+- Added normal upgrade/Crafter eligibility, Super Files, progressive admin equip, armory, save schema and transparent cropped icon.
+- Validation: all 204 regression test files passed; both runtime graphs linked (196 modules). Focused tests verify five crit ranks, Plana-only unlock, penalty reconciliation, Pharma/Super transitions, missed-hit exclusion, existing-crit preservation and run reset.
+
+## Alpha 1.26.0 - Bandana Devil Hat
+- Added Stat item (weight 2), three ranks, Event 46 - Bandana.png icon with a tight transparent crop.
+- Successful EX use starts/refreshes a 25/35/45-second buff: Ranged and Multishot weapon damage multiplies by 1.3. Melee and item-only damage excluded. Buff ticks with paused gameplay cooldowns and appears in the existing bottom-left buff HUD.
+- Completed missing Ranged/Multishot metadata on Supernova, Luminous Nova, The Princess and the Key and Protocol SUPERNOVA.
+- Unlocks permanently from a single hit displaying at least 1,000 damage; overkill counts, separate hits and targets do not combine.
+- Connected normal upgrades/Crafter eligibility, admin rank progression, armory, save schema and automatic achievement listing. No Super form was specified or added.
+- Validation: all 205 regression test files passed; both runtime graphs link (197 modules). Focused tests check non-aggregated single-hit unlock, overkill, all rank durations, eligible damage, exclusions, refresh/expiry, HUD and run reset.
+
+## Alpha 1.26.1 - Bandana name
+- Renamed visible Bandana Devil Hat text to Bandana in the item catalog, buff tooltip and admin equip button. Permanent item/unlock ID remains bandana-devil-hat to preserve account saves. Focused item and admin checks passed.
+
+## Alpha 1.27.0 - Crafter's Glass Panels
+- Added Utility item (weight 1), three ranks, using Glass Fragment.png with transparent cropped artwork.
+- Regular Crafters snapshot one/two uses at spawn; only drops spawned while the item is equipped gain the second use. Golden Crafters remain single-use. Existing drops are unchanged by acquisition/removal.
+- Each action consumes one use (including failed enhancements), closes to gameplay, and preserves the existing full-separation + 1.5-second reentry guard. Cancellation does not consume uses.
+- Enhancement flat damage becomes 2/2.5/3 per rank according to item level, retroactively recalculated for all existing weapon enhancements and split across primary projectile count after level/base bonuses. Crafter enhancement descriptions show the active value.
+- Please Don't Fail achievement unlocks the item on one successful weapon enhancement, not a failed attempt. Added normal upgrade/Crafter, admin, armory and persistent account/achievement integration.
+- Validation: 206 test files checked; one test-loader re-export stripping issue was corrected and that test rerun passed. All behavior/regression checks passed; both 197-module runtime graphs link.
+
+## Alpha 1.28.0 - Summer Sunglasses
+- Added Stat item, weight 2, three ranks: +10/+20/+30 critical chance to Ranged and Multishot weapons. Uses Summer Sunglasses.png with cropped transparent artwork.
+- Each qualifying critical hit independently applies 500% of that hit's noncritical weapon damage over five one-second ticks. User explicitly chose separate stacking. Ticks are noncritical secondary damage and cannot recursively proc crit effects; a next-tick heap avoids scanning all stacks each frame.
+- Preserved resolved noncritical damage metadata through eligible weapon hits, including own critical modifiers, and supplied missing weapon IDs on gun/Synnergy/beam damage paths so weapon-specific item bonuses classify them correctly.
+- Shades Galore unlocks during the run at ten active minutes as Plana, regardless of eventual win/loss. Added account/achievement flags, normal upgrades/Crafter eligibility, admin progression and armory.
+- Validation: all 207 test files passed, including exact stacked totals, distinct stack timing, crit thresholds, paused unlock timer and reset/exclusion cases. Both runtime graphs link at 198 modules.
+
+## Alpha 1.29.0 - Yuuka's Headband
+- Added Stat item, weight 3, three ranks, using Event 41 - Hairband.png with cropped transparent artwork.
+- Adds +20/+30/+40 percentage points of SPD; shared pause/Crafter/level-up stat displays include the bonus. Stacks additively with existing SPD bonuses and penalties without mutating base stats.
+- Melee weapon damage multiplies by 1.05/1.10/1.15. Ranged/Multishot weapons and item-only attacks excluded. Plana's starter umbrella is explicitly Melee, including legacy objects lacking type metadata.
+- Pajama Party unlocks during a run at ten active minutes as Plana (temporary character criterion), regardless of eventual win/loss.
+- Integrated normal upgrades/Crafters, admin equip progression, armory and persistent account/achievement flags. No Super form was specified.
+- Validation: all 208 regression test files passed. Focused tests cover three ranks, actual SPD/stat display, Melee damage and ranged/Multishot exclusions, JTF stacking/removal and Plana-only active-survival unlock. Both runtime graphs link (198 modules).
+
+## Alpha 1.30.0 - Golden Wristband
+- Added Stat item (weight 2), three ranks, using Water Park Wristband.png with transparent cropped artwork.
+- Grants 1% of current level's EXP requirement every two seconds. While at full HP, rate increases by one percentage point before granting EXP, capped at 2/3/4%; thus the first full-HP tick grants 2%.
+- Actual HP damage resets the rate to 1% without resetting the two-second tick cadence. Shield-only hits/misses and passive HP drains do not reset it. Timers stop with gameplay/death; removing/reacquiring restarts the item rate.
+- EXP grants use existing Shop/Opera Glass/Super Thread Spool bonuses. Added opt-in fractional EXP to avoid losing small early-level ticks, with threshold tolerance for mixed fractional progress and normal pickups.
+- No Touchy unlocks during a run after five continuous active minutes without HP damage, independently of owning the item. Damage resets that streak; fresh runs reset all state. Added account/achievement flags, normal upgrades/Crafters, admin progression and armory.
+- Validation: all 209 regression test files passed; focused tests include full-HP ramp/caps, HP/shield reset distinction, Opera multipliers, fractional grants/thresholds, removal/death and damage-free unlock. Both runtime graphs link (199 modules).
+
+## Alpha 1.31.0 - Mooncakes and Haste Stat Up
+- Added Stat item, weight 2, three ranks: +40/+50/+60 Haste, 0.75x outgoing attack damage, and 10% chance for a weapon hit to deal a second 33% resolved-damage hit. Uses Event 39 - Mooncake.png with cropped transparent art.
+- Special Pharmaceuticals scales/removes the damage penalty; Haste remains. Repeats preserve the original display style without another critical roll, penalty application or recursive repeat chain. Existing Haste immunity/minimum intervals remain effective.
+- User approved Haste Stat Up at +5% per pick. This run-only derived bonus occupies no inventory slot, leaves saved admin/shop baselines unchanged and is excluded from Gacha Files.
+- Yum~ unlocks on ten successful Haste Stat Up selections in one run. Shop ranks, manual edits and failed selections do not count. Run reset clears progress and run-only Haste; permanent unlocks remain.
+- Integrated Haste displays, normal item upgrades/Crafters, admin progression, armory and account/achievement flags. No Super form was specified.
+- Validation: all 210 regression test files passed; focused tests verify Haste ranks, penalty/Pharma, repeat chance/damage/no recursion and real level-up unlocks. Both runtime graphs link (200 modules).
+
+## Alpha 1.32.0 - Complete run Stat Up choices
+- Added all six weighted level-up Stat options: Max HP +10% (weight 2), ATK +8% (3), SPD +12% (4), CRIT +3% (3), Pick Up Range +20% (4), Haste +5% (2).
+- Stat choices have an orange side accent, consume no weapon/item slot and stay excluded from File rewards. The existing weighted selection/hold/eliminate behavior uses their exact weights.
+- Bonuses are separate run-only fields, applied to actual damage, crit chance, movement, pickup attraction, Haste and shared stat displays. They do not alter saved admin or purchased Shop baselines.
+- Max HP picks add 10% of character base HP each, without healing. HP reconciles with Shop ranks, Sugar Cubes pickup-time penalties, Pharma and Hardcore. Reset also clears HP capacity and Sugar snapshot contributions.
+- Haste picks retain their stat-haste ID and still count toward Mooncakes' Yum~ unlock. Bonuses persist through stage changes and reset with the run.
+- Validation: all 211 regression test files passed; focused tests verify amounts/weights, live effects/displays, exclusions, Shop stacking, Sugar/Pharma, Hardcore and reset. Both runtime graphs link (200 modules).
+
+## Alpha 1.32.1 - Buff HUD timers
+- Moved buff HUD to bottom-right. Timed effects show yellow transparent bitmap seconds beneath their icons; stack counters remain top-right and can coexist with duration text.
+- Connected Bandana, Phrenapates/Celestia, Luminous Nova/Synnergy EX buffs, Sports Drink food and support effect durations. Timers reuse artwork and update only when displayed seconds change.
+- Focused HUD and both EX effect tests passed.
+- Also exposed Squeeky Clean and Bad Cooking EX buff durations and Certificate Scraps' remaining qualifying cooldown. Their existing gameplay clocks remain authoritative.
+
+## Alpha 1.32.2 - Startup character registry fix
+- Corrected Mooncakes and Bandana reset callbacks in both runtimes to return Object.values(characters), matching iterable reset APIs. Passing the keyed object caused the loading-screen startup failure.
+- Added regression coverage executing the actual runtime callback expressions against keyed character registries, including HP/Haste/buff resets. Focused item/HUD tests passed.
+
+## Alpha 1.32.3 - Restore bottom-left buff layout
+- Restored bottom-left, left-to-right buff placement. Centered stack numbers horizontally over their icons; retained centered yellow timers beneath icons and newly supported item/skill buffs. No gameplay changes. HUD tests passed.
+
+## Alpha 1.32.4 - Retry without login/loading detour
+- Retry now replaces the document directly via /play on hosted builds (preview entry and seed selection preserved locally), avoiding the clean-root login/project routing detour. The game route still performs its normal authentication checks.
+- Captures a one-shot, tab-local last-frame handoff for Retry. The loading component retains this frame until initialization completes, without showing the initial login/progress screen. First launch keeps the normal loader; expired handoffs are ignored and initialization errors retain a visible Reload recovery.
+- Preserves the existing fresh document/run reset and new seed behavior rather than risking carryover of enemies, timers, inventory, buffs or score. Permanent account state still flushes before navigation, and the existing fresh-run destination selects the same kit/support.
+- Focused Game Over/warm retry/cold loader tests passed; both runtime graphs linked (200 modules).
+
+## Alpha 1.32.5 - Buff stack alignment
+- Restored stack counts to the top-right corner of buff icons. Timers remain centered beneath icons; bottom-left HUD placement is unchanged. Focused HUD checks passed.
+
+## Alpha 1.32.6 - Cold Tuning icon
+- Switched Cold Tuning from Wooden Doll - Nagusa.png to Wooden Doll - Renge.png in sprites/icons. Asset files and gameplay remain intact.
+
+## Alpha 1.33.0 - Magusa Figuring
+- Added weight-3, three-rank Magusa Figuring using Wooden Doll - Nagusa.png (now in sprites/items). Character Skill and EX damage gains 33/66/100% plus 1% per current player level; Celestia copies also gain the item bonus without recursive skill triggers.
+- Skill Issue unlock: clear any stage with no Character Skills. Added persistent IDs, achievement row, armory, level-up/Crafter rewards and admin equip progression.
+
+## Alpha 1.33.1 - Nagusa name correction
+- Corrected displayed item/admin name to Nagusa Figuring; preserved published save IDs.
+
+## Alpha 1.34.0 - Ninja Earrings
+- Added three-rank Stat item with Ninja Earrings.png. Weight 3, as confirmed by the user.
+- Tuning Part drop chance multiplied by 1.3; existing guaranteed drops remain guaranteed. Each newly spawned part counts once across the run, including drops before equipping; Finish re-drops do not count again.
+- Per drop: Crit +0.5/0.75/1%, Haste +1/1.5/2%. Shared combat/stats and bottom-left stack icon update with count and item level. Stage cleanup preserves run counters; fresh runs start at zero.
+- Part Hunter permanently unlocks the item after ten successful Tuning Part sales in one run. Added armory, persistent IDs, admin and upgrade/Crafter progression.
+- Validated 12 focused regression files including actual Sell/Finish flows.
+
+## Alpha 2.0.0 - Item lineup complete
+- User confirmed Ninja Earrings was the final item and requested the major 2.0.0 milestone release. Promoted the completed current build without gameplay changes.
+
+## Alpha 2.0.1 - Quit navigation handoff
+- Reused Retry direct-game route and frozen-frame handoff for quitting to home and other end-run destinations. Skips login/full loading screen while keeping fresh run teardown and permanent account-save flush. Applied to both movement runtimes.
+
+## Alpha 2.0.2 - Automatic revives and tooltip removal
+- Removed the bottom in-game EX status tooltip; developer-panel diagnostics remain.
+- Removed the revival confirmation menu. USB and Analyzed Data automatically consume a life on defeat, USB first, retaining their healing, enemy-clear, bonuses and penalties. Game Over appears only after lives are exhausted. Applied to both movement runtimes.
+- Automatic death-gate, USB, Analyzed Data, skill casting and Game Over regressions passed.
+
+## Alpha 2.1.0 - Corporation Pin
+- Added three-rank, weight-3 Corporation Pin using Hot Spring Towel.png; armory, admin equip, upgrades/Crafters and permanent IDs included.
+- Weapon size bonus = floor(max(0, displayed Pick Up Range bonus) / 40) * 2/2.5/3 percent. Additive with Racer Pass and the existing size bonus family; preserves other multiplicative area scaling.
+- Centralized pickup bonuses so weapon size, real pickup attraction and the stat panel agree, including Thread Spool, Racer Pass, shop/run stats and Attache Case/Pharmaceuticals penalties.
+- Big Hoarder unlocks permanently during an active run upon reaching +500% pickup range, regardless of eventual win/loss. Super Thread Spool can satisfy it immediately.

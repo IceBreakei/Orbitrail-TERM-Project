@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import { molotovSkillSettings, molotovSkillThrowCount } from './game-config.js';
 import { weaponSizeMultiplier, weaponKnockbackMultiplier } from './game-config.js';
 import { molotovSettings, molotovLevelStats, attackTimeFormula } from './game-config.js';
@@ -79,7 +80,7 @@ export function createMolotovAttack({random=Math.random}={}){
   let left=delta;
   while(left>1e-8){
    if(burst&&burst.timer<=1e-8){launch(player,burst.stats,burst.viewport||viewport);burst.remaining--;burst.timer=molotovSkillSettings.throwInterval;if(!burst.remaining)burst=null;}
-   if(enabled&&cooldown<=1e-8){launch(player,molotovLevelStats(weapon.level),viewport);cooldown=attackTimeFormula(molotovSettings.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),ensureCombatStats(player).hastePercent);}
+   if(enabled&&cooldown<=1e-8){launch(player,molotovLevelStats(weapon.level),viewport);cooldown=attackTimeFormula(molotovSettings.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player));}
    const step=Math.min(left,1/60,enabled&&cooldown>1e-8?cooldown:1/60,burst&&burst.timer>1e-8?burst.timer:Infinity);left-=step;time+=step;cooldown=Math.max(0,cooldown-step);if(burst)burst.timer=Math.max(0,burst.timer-step);
    for(let i=throws.length-1;i>=0;i--){const b=throws[i];b.age+=step;const progress=Math.min(1,b.age/b.flight);b.x=b.fromX+(b.toX-b.fromX)*progress;b.y=b.fromY+(b.toY-b.fromY)*progress;
     if(progress>=1){fires.push({...b,x:b.toX,y:b.toY,age:0,hits:new Map()});throws.splice(i,1);}}
@@ -91,7 +92,7 @@ export function createMolotovAttack({random=Math.random}={}){
      const t=getEnemyHurtbox(enemy),dx=t.x-zone.x,dy=t.y-zone.y,distance=Math.hypot(dx,dy),extent=distance?1/Math.hypot(dx/distance/t.rx,dy/distance/t.ry):0;
      if(distance>zone.radius+extent)continue;zone.hits.set(enemy.id,time);
      const hit=rollAttackDamage(player,totalWeaponDamage(player,'molotov-cocktail',molotovSettings.damage,zone.damageBonuses,{projectileCount:zone.count,hitCooldownFrames:45}),random,{target:enemy,weaponId:'molotov-cocktail',damageMod:zone.damageMultiplier,skillAttack:zone.exSkill});
-     damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,weaponId:'molotov-cocktail'});
+     damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,canMiss:true,weaponId:'molotov-cocktail'});
     }
    }
   }

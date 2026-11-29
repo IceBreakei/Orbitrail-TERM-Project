@@ -19,3 +19,5 @@ assert.equal(run('triple.products.length'),1);assert.equal(run('crowded.attackSl
 assert(run('triple.credits>=200'));
 run('var none=rollFileRewards(player,{forceType:"normal",random:()=>.5,getOptions:()=>[]})');assert.equal(run('none.products.length'),0);assert.equal(run('none.credits'),run('fileCredits("normal",()=>.5)+100'));
 console.log('PASS: exact Credit ranges, shadow inventory, triple slot restrictions, accepted vs dropped, super fallback and empty-pool Credits.');
+
+run('player.supersBan=true');assert.equal(run('rollFileRewards(player,{forceType:"super",random:()=>.5,superItems:[{id:"super-test",icon:"a"}]}).type'),'normal');run('player.supersBan=false;player.maxItemSlots=0');assert.equal(run('acceptFileProduct(player,{kind:"item",weapon:{id:"limit-test"}})'),false);console.log('PASS Supers Ban downgrades Super Files and item limit rejects new equipment');

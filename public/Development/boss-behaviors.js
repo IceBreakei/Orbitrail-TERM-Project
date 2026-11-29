@@ -81,7 +81,7 @@ export function createBossBehaviors({random=Math.random}={}) {
   let shakeRemaining=0,shakeElapsed=0;
   function hit(player,amount,attacker,projectile=false) {
     if(player.contactIFrames>0)return false;
-    if(damagePlayer(player,attacker?.weakRemaining>0?Math.floor(amount*weakenedAttackMultiplier(attacker)):amount,{projectile})){player.contactIFrames=contactSettings.iFrameDuration;if(attacker)attacker.secondsSincePlayerHit=0;return true;}
+    if(damagePlayer(player,attacker?.weakRemaining>0?Math.floor(amount*weakenedAttackMultiplier(attacker)):amount,{projectile,attacker})){player.contactIFrames=contactSettings.iFrameDuration;if(attacker)attacker.secondsSincePlayerHit=0;return true;}
     return false;
   }
   function fire(npc,angle,speed,radius=5,options={}) {

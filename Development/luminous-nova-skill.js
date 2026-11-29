@@ -33,7 +33,7 @@ export function createLuminousNovaSkill({random=Math.random}={}) {
   });
   function cast(player,angle,getAngle=()=>angle) {
     reset();player.combatBuffs??={};
-    player.combatBuffs[buffKey]={damageBonusMultiplier:skill.damageBonus,critPercent:skill.critBonus};
+    player.combatBuffs[buffKey]={damageBonusMultiplier:skill.damageBonus,critPercent:skill.critBonus,remaining:skill.duration};
     const turn=value=>player.tuningParts?startingWeaponAim(player,'luminous-nova',value):value;
     state={owner:player,phase:'aura',elapsed:0,damageDealt:0,angle:turn(angle),getAngle:()=>turn(getAngle()),hits:new Set()};
   }
@@ -46,6 +46,7 @@ export function createLuminousNovaSkill({random=Math.random}={}) {
       const duration=state.phase==='aura'?skill.duration:state.phase==='opening'?skill.openingSeconds:
         state.phase==='charge'?skill.chargeSeconds:skill.projectileSeconds;
       const step=Math.min(remaining,Math.max(0,duration-state.elapsed));state.elapsed+=step;remaining-=step;
+      if(state.phase==='aura'&&state.owner.combatBuffs?.[buffKey])state.owner.combatBuffs[buffKey].remaining=Math.max(0,skill.duration-state.elapsed);
       if(state.burst)state.burst.elapsed+=step;
       if(state.phase==='opening'||state.phase==='charge')state.angle=state.getAngle();
       if(state.phase==='firing') {
@@ -55,8 +56,8 @@ export function createLuminousNovaSkill({random=Math.random}={}) {
         for(const target of getAllEnemies()) {
           if(state.hits.has(target.id)||!luminousNovaHits(target,from,state,skill.projectileDiameter/2*luminousNovaSettings.bloomRadiusScale))continue;
           state.hits.add(target.id);
-          const hit=rollAttackDamage(state.owner,skill.finisherAttackMultiplier,random,{target,skillAttack:true});
-          damageEnemy(target.id,hit.damage,state.owner,hit.type);
+          const hit=rollAttackDamage(state.owner,skill.finisherAttackMultiplier,random,{target,weaponId:'luminous-nova',skillAttack:true});
+          damageEnemy(target.id,hit.damage,state.owner,hit.type,{weaponId:'luminous-nova',noncriticalDamage:hit.noncriticalDamage});
         }
       }
       if(state.elapsed<duration-1e-8)break;

@@ -1,0 +1,11 @@
+Published **Alpha 1.17.1**. Roll cakes now have a **solid green outline** and always remain **upright**, including during their drop animation.
+
+Pickup and release checks pass.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Checked established item integration guidance]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

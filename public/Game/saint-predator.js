@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import {drawArtilleryExplosion,artilleryExplosionDuration,artilleryExplosionReady} from './artillery-explosion.js';
 import { saintPredatorSettings, saintPredatorLevelStats, attackTimeFormula, weaponSizeMultiplier } from './game-config.js';
 import { ensureCombatStats, totalWeaponDamage, rollAttackDamage } from './combat-stats.js';
@@ -33,7 +34,7 @@ export function createSaintPredatorAttack({random=Math.random}={}){
  function explodeHoly(player,b){
   explosions.push({x:b.x,y:b.y,radius:b.blastRadius,age:0});
   for(const enemy of getAllEnemies()){if(!(enemy.hp>0))continue;const body=getEnemyHurtbox(enemy),dx=body.x-b.x,dy=body.y-b.y,distance=Math.hypot(dx,dy),extent=distance?1/Math.hypot(dx/distance/body.rx,dy/distance/body.ry):Math.max(body.rx,body.ry);if(distance>b.blastRadius+extent)continue;
-   const base=totalWeaponDamage(player,'saint-predator',s.damage,b.damageBonuses,{projectileCount:b.count,hitCooldownFrames:s.hitCooldown*60}),hit=rollAttackDamage(player,base,random,{target:enemy,weaponId:'saint-predator',damageMod:2,skillAttack:true});damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,weaponId:'saint-predator',skillAttack:true});
+   const base=totalWeaponDamage(player,'saint-predator',s.damage,b.damageBonuses,{projectileCount:b.count,hitCooldownFrames:s.hitCooldown*60}),hit=rollAttackDamage(player,base,random,{target:enemy,weaponId:'saint-predator',damageMod:2,skillAttack:true});damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,canMiss:true,weaponId:'saint-predator',skillAttack:true});
   }
  }
  function advance(delta,player){
@@ -47,7 +48,7 @@ export function createSaintPredatorAttack({random=Math.random}={}){
    candidates.sort((a,c)=>{const t=getEnemyHurtbox(a),u=getEnemyHurtbox(c);return Math.hypot(t.x-from.x,t.y-from.y)-Math.hypot(u.x-from.x,u.y-from.y);});
    if(candidates.length){if(b.exSkill){explodeHoly(player,b);missiles.splice(i,1);continue;}const target=candidates[0],hit=rollAttackDamage(player,totalWeaponDamage(player,'saint-predator',s.damage,b.damageBonuses,
      {projectileCount:b.count,hitCooldownFrames:s.hitCooldown*60}),random,{target,weaponId:'saint-predator'});
-    damageEnemy(target.id,hit.damage,player,hit.type,{canMiss:true});missiles.splice(i,1);
+    damageEnemy(target.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,weaponId:'saint-predator',canMiss:true});missiles.splice(i,1);
    }else if(b.age>=(b.duration??s.duration)-1e-8){if(b.exSkill)explodeHoly(player,b);missiles.splice(i,1);}
   }
  }
@@ -58,7 +59,7 @@ export function createSaintPredatorAttack({random=Math.random}={}){
   while(left>1e-8){
    if(burst&&burst.timer<=1e-8){launchHoly(player,weapon,viewport);burst.remaining--;burst.timer=.08;if(!burst.remaining)burst=null;}
    if(enabled&&cooldown<=1e-8){fire(player,weapon,viewport);const stats=saintPredatorLevelStats(weapon.level);
-    cooldown=attackTimeFormula(stats.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),ensureCombatStats(player).hastePercent);}
+    cooldown=attackTimeFormula(stats.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player));}
    const step=Math.min(left,1/60,enabled&&cooldown>1e-8?cooldown:1/60,burst&&burst.timer>1e-8?burst.timer:Infinity);advance(step,player);cooldown=Math.max(0,cooldown-step);if(burst)burst.timer=Math.max(0,burst.timer-step);left-=step;
   }
  }

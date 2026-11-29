@@ -1,0 +1,15 @@
+Published **Alpha 1.22.0** with the achievements page:
+
+- 26 objectives across **General** and **Character Specific**.
+- Locked names, visible requirements, reward icons and completion checkmarks.
+- Account completion totals, scrolling and keyboard navigation.
+
+All 201 regression test files passed; live files verified.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Established item integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

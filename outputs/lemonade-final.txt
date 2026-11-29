@@ -1,0 +1,15 @@
+Published **Alpha 1.13.0** with Lemonade.
+
+- Grants **15 / 20 / 25 Max HP**.
+- Boosts the starting weapon and **every equipped EX Skill**, based on total Max HP.
+- Available in upgrade rewards, Crafters, and admin testing.
+
+All 191 test files pass; live files verified.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Established equipment integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

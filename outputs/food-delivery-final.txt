@@ -1,0 +1,16 @@
+Published **Alpha 1.16.0** with food and Food Delivery.
+
+- **Handmade Roll Cake:** base **1/200** enemy drop chance; heals **20% Max HP**.
+- **Food Delivery:** nearby food every **10 / 9 / 8 / 7 / 6 seconds**.
+- Its drop bonus combines additively with **Food Drops Up** using your formula.
+- Works with **Soul Food of All** and **Sports Drink**.
+
+All **195 test files** pass. Admin equip/testing included.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Established item integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

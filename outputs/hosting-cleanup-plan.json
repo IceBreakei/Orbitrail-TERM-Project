@@ -1,0 +1,110 @@
+{
+  "project": "orbitrail-c6ff3",
+  "site": "orbitrail",
+  "keep": [
+    "sites/orbitrail/versions/08e2a2895688f0bd",
+    "sites/orbitrail/versions/c058273029aacc01"
+  ],
+  "delete": [
+    {
+      "name": "sites/orbitrail/versions/be5e6d22b3d7344e",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T16:50:38.548825Z",
+      "bytes": "420200127",
+      "fileCount": "3981"
+    },
+    {
+      "name": "sites/orbitrail/versions/aa10cca20fa3c7dd",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T16:48:11.886090Z",
+      "bytes": "420199975",
+      "fileCount": "3979"
+    },
+    {
+      "name": "sites/orbitrail/versions/6109e8e0f49a11cc",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T16:41:59.897570Z",
+      "bytes": "420199169",
+      "fileCount": "3979"
+    },
+    {
+      "name": "sites/orbitrail/versions/be583d2fac5241e6",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T16:38:48.370242Z",
+      "bytes": "420199140",
+      "fileCount": "3979"
+    },
+    {
+      "name": "sites/orbitrail/versions/246b3518f4e2b01d",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T16:32:46.337910Z",
+      "bytes": "420197142",
+      "fileCount": "3977"
+    },
+    {
+      "name": "sites/orbitrail/versions/af8cbdd63676102b",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T16:27:56.425763Z",
+      "bytes": "420196618",
+      "fileCount": "3977"
+    },
+    {
+      "name": "sites/orbitrail/versions/36f69b1dced32c94",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T16:19:51.805909Z",
+      "bytes": "420196238",
+      "fileCount": "3977"
+    },
+    {
+      "name": "sites/orbitrail/versions/7a366650596452d7",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T16:08:39.359390Z",
+      "bytes": "420194989",
+      "fileCount": "3976"
+    },
+    {
+      "name": "sites/orbitrail/versions/8fad9c2d9eae7852",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T15:55:54.755626Z",
+      "bytes": "420188519",
+      "fileCount": "3972"
+    },
+    {
+      "name": "sites/orbitrail/versions/ef4a5ab63f4e3ddd",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T15:48:50.933894Z",
+      "bytes": "420188577",
+      "fileCount": "3972"
+    },
+    {
+      "name": "sites/orbitrail/versions/b566d4d77eb7d1fd",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T14:34:20.248589Z",
+      "bytes": "420176945",
+      "fileCount": "3964"
+    },
+    {
+      "name": "sites/orbitrail/versions/1af2c0415859568e",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T14:13:38.752322Z",
+      "bytes": "420172075",
+      "fileCount": "3962"
+    },
+    {
+      "name": "sites/orbitrail/versions/1bf227b12eac0abf",
+      "status": "FINALIZED",
+      "createTime": "2026-11-26T14:06:22.438394Z",
+      "bytes": "327904031",
+      "fileCount": "575"
+    },
+    {
+      "name": "sites/orbitrail/versions/ee4d4a7408166e02",
+      "status": "FINALIZED",
+      "createTime": "2026-11-25T15:59:30.451944Z",
+      "bytes": "2740530034",
+      "fileCount": "3605"
+    }
+  ],
+  "reclaimBytes": 8110743579,
+  "requiresUserApproval": true
+}

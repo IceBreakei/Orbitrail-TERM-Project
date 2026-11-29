@@ -1,3 +1,4 @@
+import {applyShopEffects} from './shop-effects.js';
 import {initializeAccountSettings} from './account-settings.js';
 import {getFirebaseAuth} from '../firebase-client.js';
 import {isGuestSession} from '../guest-session.js';
@@ -23,8 +24,10 @@ export function bindAccountProgress(save,{players,runScore,getPlayer=()=>players
  const slider=document.querySelector('#music-volume'),toggle=document.querySelector('#music-soundtrack-toggle');
  function syncAudio(data){if(Number(slider.value)!==data.preferences.musicVolume){slider.value=data.preferences.musicVolume;slider.dispatchEvent(new Event('input',{bubbles:true}));}if((toggle.getAttribute('aria-pressed')==='true'?1:0)!==data.preferences.soundtrackSecondary)toggle.click();}
  const walletChanged=wallet=>{for(const [key,value]of Object.entries(wallet))save.set('wallet',key,value);},scoreChanged=scores=>save.replace('scores',scores);
- function apply(data){syncAudio(data);configureLootPersistence({initial:data.wallet,onChange:walletChanged});runScore.configurePersistence(data.scores,scoreChanged);for(const player of players){player.abilityUpgradeRanks=Object.fromEntries(Object.entries(data.ranks).map(([id,rank])=>[id.replace('upgrade:',''),rank]));for(const [type,field]of [['weapon','disabledWeaponIds'],['item','disabledItemIds']])player[field]=Object.keys(saveContentRegistry).filter(id=>saveContentRegistry[id]===type&&data.flags[contentFlag(id,true)]===1);}}
+ function apply(data){syncAudio(data);configureLootPersistence({initial:data.wallet,onChange:walletChanged});runScore.configurePersistence(data.scores,scoreChanged);for(const player of players){player.abilityUpgradeRanks=Object.fromEntries(Object.entries(data.ranks).map(([id,rank])=>[id.replace('upgrade:',''),rank]));applyShopEffects(player);for(const [type,field]of [['weapon','disabledWeaponIds'],['item','disabledItemIds']])player[field]=(player.shopUnlocks.customize?Object.keys(saveContentRegistry):[]).filter(id=>saveContentRegistry[id]===type&&data.flags[contentFlag(id,true)]===1);}}
  apply(save.snapshot);save.subscribe(apply);
+ const tuningButton=document.querySelector('#pause-tuning-open');
+ if(tuningButton){const syncTuning=data=>{tuningButton.hidden=!(data.ranks['upgrade:tuning']>0);};syncTuning(save.snapshot);save.subscribe(syncTuning);}
  slider.addEventListener('input',()=>save.set('preferences','musicVolume',Number(slider.value)));toggle.addEventListener('click',()=>save.set('preferences','soundtrackSecondary',toggle.getAttribute('aria-pressed')==='true'?1:0));
  window.addEventListener('shop-upgrade-change',event=>{
   const {id,rank}=event.detail||{};if(!Number.isInteger(rank)||rank<0)return;

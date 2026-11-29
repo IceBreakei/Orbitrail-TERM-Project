@@ -1,6 +1,10 @@
 /** Permanent IDs: never rename or recycle a published ID when display names change. */
 export const saveVersion=1;
 export const saveContentRegistry={
+  "ninja-earrings":"item",
+  "achievement:part-hunter":"achievement",
+  "magusa-figuring":"item",
+  "achievement:skill-issue":"achievement",
   "plana-umbrella": "weapon",
   "aris-laser": "weapon",
   "luminous-nova": "weapon",
@@ -18,6 +22,7 @@ export const saveContentRegistry={
   "maid-force": "weapon",
   "cheering-balloons": "weapon",
   "wakamo-bayonet": "weapon",
+  "sensei-umbrella": "weapon",
   "princess-key": "weapon",
   "decagrammaton": "weapon",
   "malkuth-hat": "item",
@@ -28,6 +33,41 @@ export const saveContentRegistry={
   "overheated-overclocking": "item",
   "special-pharmaceuticals": "item",
   "sports-drink": "item",
+  "thread-spool": "item",
+  "receipt-bundle": "item",
+  "certificate-scraps": "item",
+  "mastery-certificate": "item",
+  "cool-glasses": "item",
+  "mysterious-health-goods": "item",
+  "soul-food-of-all": "item",
+  "subscriptions": "item",
+  "red-packets": "item",
+  "lemonade": "item",
+  "usb": "item",
+  "analyzed-data": "item",
+  "food-delivery": "item",
+  "prophet-core": "item",
+  "sugar-cubes": "item",
+  "attache-case": "item",
+  "opera-glass": "item",
+  "mustache-ointment": "item",
+  "jtf-armband": "item",
+  "mint-choco-parfait": "item",
+  "bandana-devil-hat": "item",
+  "crafter-glass-panels": "item",
+  "summer-sunglasses": "item",
+  "yuuka-headband": "item",
+  "golden-wristband": "item",
+  "mooncakes": "item",
+  "achievement:yum": "achievement",
+  "achievement:no-touchy": "achievement",
+  "achievement:pajama-party": "achievement",
+  "achievement:shades-galore": "achievement",
+  "achievement:please-dont-fail": "achievement",
+  "achievement:very-minty": "achievement",
+  "achievement:student-council-order": "achievement",
+  "achievement:decked-out": "achievement",
+  "achievement:power-of-skills": "achievement",
   "power-tuning": "tuning",
   "explosive-tuning": "tuning",
   "critical-tuning": "tuning",
@@ -86,10 +126,12 @@ export const saveContentRegistry={
   "hardcore": "other-upgrade",
   "refund-all": "other-upgrade",
   "achievement:soaking": "achievement",
+  "achievement:too-good": "achievement",
+  "achievement:unspooled": "achievement",
   "achievement:its-safe-i-swear": "achievement"
 };
 export const saveUpgradeIds=["special-attack", "growth", "reroll", "eliminate", "tuning", "hold", "customize", "supports", "momo-chats", "enchantments", "student-council", "max-hp-up", "atk-up", "spd-up", "crit-up", "pick-up-range", "haste-up", "regeneration", "defense-up", "special-cooldown-reduction", "skill-up", "exp-gain-up", "food-drops-up", "credit-gain-up", "enhancement-rate-up", "customer-service", "weapon-limit", "item-limit", "synnergy-ban", "supers-ban", "hardcore", "refund-all"];
-export const defaultUnlockedContent=["plana", "arona", "plana-umbrella", "luminous-nova", "bad-cooking", "molotov-cocktail", "bean-bag-bomb", "throwing-cards", "student-handbook", "orbital-compass", "racer-pass", "safety-helmet", "life-jacket", "sports-drink", "power-tuning", "explosive-tuning", "critical-tuning", "luxery-tuning", "hasty-tuning", "knockback-tuning", "repair-tuning", "speed-tuning", "neutralization-tuning", "duel-trigger-tuning", "reverse-tuning", "rgb-tuning", "size-up-tuning", "solo-tuning", "trumpet-tuning", "weapon-tuning", "weak-tuning", "cold-tuning", "target-tuning", "slowdown-tuning", "rate-up-tuning", "stationary-tuning"];
+export const defaultUnlockedContent=["food-delivery","lemonade","soul-food-of-all","mysterious-health-goods","cool-glasses","plana", "arona", "plana-umbrella", "luminous-nova", "bad-cooking", "molotov-cocktail", "bean-bag-bomb", "throwing-cards", "student-handbook", "orbital-compass", "racer-pass", "safety-helmet", "life-jacket", "sports-drink", "power-tuning", "explosive-tuning", "critical-tuning", "luxery-tuning", "hasty-tuning", "knockback-tuning", "repair-tuning", "speed-tuning", "neutralization-tuning", "duel-trigger-tuning", "reverse-tuning", "rgb-tuning", "size-up-tuning", "solo-tuning", "trumpet-tuning", "weapon-tuning", "weak-tuning", "cold-tuning", "target-tuning", "slowdown-tuning", "rate-up-tuning", "stationary-tuning"];
 export function contentFlag(id,disabled=false){const type=saveContentRegistry[id];return type?`${disabled?'disabled':'unlock'}:${id.startsWith(type+':')?id:type+':'+id}`:null;}
 export function defaultAccountSave(){const flags={};for(const id of Object.keys(saveContentRegistry)){flags[contentFlag(id)]=defaultUnlockedContent.includes(id)?1:0;if(['weapon','item'].includes(saveContentRegistry[id]))flags[contentFlag(id,true)]=0;}flags['setting:shift-back']=1;flags['setting:pause-on-tab-leave']=1;flags['migration:local-unlocks-v1']=0;return {schemaVersion:1,flags,ranks:Object.fromEntries(saveUpgradeIds.map(id=>['upgrade:'+id,0])),wallet:{credits:0,secretTechNotes:0},preferences:{musicVolume:100,soundtrackSecondary:0,showScoreNames:1,useScoreUsername:1,scoreUsername:''},scores:[]};}
 export function normalizeAccountSave(raw={}){const result=defaultAccountSave();for(const section of ['flags','ranks','wallet','preferences'])for(const key of Object.keys(result[section])){const value=raw?.[section]?.[key];if(typeof result[section][key]==='string'){if(typeof value==='string')result[section][key]=value.slice(0,40);}else if(Number.isFinite(value)){const max=section==='flags'?1:section==='ranks'?10:section==='wallet'?2000000000:key==='musicVolume'?100:1;result[section][key]=Math.max(0,Math.min(max,Math.trunc(value)));}}if(Array.isArray(raw.scores))result.scores=raw.scores.slice(-100).filter(row=>row&&typeof row==='object').map(row=>Object.fromEntries(Object.entries(row).filter(([k,v])=>/^[a-zA-Z][a-zA-Z0-9]{0,40}$/.test(k)&&((typeof v==='number'&&Number.isFinite(v))||(typeof v==='string'&&v.length<100)))));return result;}

@@ -1,7 +1,7 @@
 import { recognizeAdminDigit, adminSkillResult } from './admin-skills.js';
 import { recognizeLoadoutPattern, closestDrawingSkill } from './skill-pattern-recognition.js';
 import { skillCastSettings } from './game-config.js';
-import { createSkillCastState, advanceSkillCooldowns, readySkill, equippedSkills, setSkillCooldown } from './skill-cast-state.js';
+import { createSkillCastState, advanceSkillCooldowns, readySkill, equippedSkills, applySuccessfulSkillCooldown, setSkillCooldown } from './skill-cast-state.js';
 import { createDrawingRecognizer } from './drawing-recognizer.js';
 import { drawSkillStrokes } from './skill-drawing.js';
 import { pointerToCanvas } from './aiming.js';
@@ -16,17 +16,8 @@ export function createSkillCasting({ canvas, aiming, getPlayer, getCharacters, i
   const bar = document.querySelector('#skill-cast-bar');
   const fill = document.querySelector('#skill-cast-fill');
   const status = document.querySelector('#skill-cast-status');
-  const feedback = document.querySelector('#skill-feedback');
-  let feedbackTimeout;
-
-  /** Surface recognition/cancellation feedback without requiring the admin panel to be open. */
-  function setStatus(text) {
-    status.textContent = text;
-    if (!feedback) return;
-    feedback.textContent = text; feedback.hidden = false;
-    clearTimeout(feedbackTimeout);
-    feedbackTimeout = setTimeout(() => { feedback.hidden = true; }, 6000);
-  }
+  /** Keep diagnostic messages in the developer panel without an in-game tooltip. */
+  function setStatus(text) { if(status)status.textContent=text; }
   let strokes = [], activeStroke = null, pointerId = null;
   let adminNumbersForCast = false;
   const numberMode = () => Boolean(document.querySelector('#admin-number-casting')?.checked);
@@ -59,7 +50,7 @@ export function createSkillCasting({ canvas, aiming, getPlayer, getCharacters, i
       if (accepted) {
         // Read restored targeting after recognition, rather than stale drawing-mode facing.
         const angle = getCastAngle();
-        setStatus(`${result.label}! Accuracy: ${Math.round(result.accuracy * 100)}% | ${result.damageMultiplier.toFixed(2)}x damage. Cooldown: ${Math.floor((result.weapon?.successCooldown??180)/60)}:00.`);
+        setStatus(`${result.label}! Accuracy: ${Math.round(result.accuracy * 100)}% | ${result.damageMultiplier.toFixed(2)}x damage. Cooldown: ${Math.ceil(result.weapon?.skillCooldownRemaining||0)}s.${result.weapon?.prophetExtraReady?' Extra EX use ready.':''}`);
         onRecognized({ player: request.owner, weapon: result.weapon, angle,
           skillId: result.skillId, accuracy: result.accuracy, damageMultiplier: result.damageMultiplier,
           clipPredictions: result.clipPredictions, predictions: [{ label: result.label, score: result.score }], components: result.components });
@@ -97,6 +88,7 @@ export function createSkillCasting({ canvas, aiming, getPlayer, getCharacters, i
     if (state.phase !== 'idle') { cancel('right'); return; }
     const player = getPlayer();
     adminNumbersForCast = numberMode();
+    if(player.shopUnlocks?.['special-attack']===false&&!adminNumbersForCast){setStatus('Purchase Unlock EX Skills in the shop to cast EX Skills.');return;}
     const weapon = adminNumbersForCast ? equippedSkills(player)[0] : readySkill(player);
     if (!weapon || !state.begin(player, weapon, adminNumbersForCast)) {
       const skills = equippedSkills(player);
@@ -112,7 +104,7 @@ export function createSkillCasting({ canvas, aiming, getPlayer, getCharacters, i
     updateDrawingAim(event);
     setStatus(adminNumbersForCast ? 'Admin: draw 1-6 to cast that attack-slot skill.' : 'Draw any ready EX skill pattern.');
     const hint = document.querySelector('#skill-pattern-hint');
-    if (hint) hint.textContent = adminNumbersForCast ? 'Admin: draw slot number 1-6 (bypasses cooldown)' : equippedSkills(player).filter(skill => !(skill.skillCooldownRemaining > 0)).length === 1 && weapon.id === 'plana-umbrella'
+    if (hint) hint.textContent = adminNumbersForCast ? 'Admin: draw slot number 1-6 (bypasses cooldown)' : equippedSkills(player).filter(skill => !(skill.skillCooldownRemaining > 0)||skill.prophetExtraReady).length === 1 && weapon.id === 'plana-umbrella'
       ? 'Circle enclosing an arrow above an X' : 'Draw your weapon pattern';
     updateTimer();
     // Start the download early; recognition retries after a temporary loading error.
@@ -194,7 +186,7 @@ export function createSkillCasting({ canvas, aiming, getPlayer, getCharacters, i
     resetCooldowns() {
       cancel('admin');
       for (const character of getCharacters()) for (const weapon of equippedSkills(character)) {
-        weapon.skillCooldownRemaining = 0;
+        weapon.skillCooldownRemaining = 0;weapon.prophetExtraReady=false;
       }
       setStatus('Admin: all skill cooldowns reset.');
     },
@@ -204,7 +196,7 @@ export function createSkillCasting({ canvas, aiming, getPlayer, getCharacters, i
       const result = adminSkillResult(getPlayer(), slot);
       if (!result.valid) { setStatus(result.reason); return; }
       cancel('admin');
-      setSkillCooldown(result.weapon, result.weapon.successCooldown??skillCastSettings.successCooldown);
+      applySuccessfulSkillCooldown(getPlayer(),result.weapon);
       onRecognized({ ...result, player: getPlayer(), angle: getCastAngle(), predictions: [] });
       setStatus(`Admin: cast slot ${slot + 1}.`);
     },

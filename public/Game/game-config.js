@@ -301,7 +301,7 @@ export const growthSettings = {
  */
 export function weaponDamageFormula(baseWeaponDamage, bonusesPercent = [], {
   growthRank = 0, playerLevel = 1, growthEligible = false,
-  projectileCount = 1, hitCooldownFrames = 60, enhancementRank = 0
+  projectileCount = 1, hitCooldownFrames = 60, enhancementRank = 0, enhancementDamagePerRank = crafterSettings.enhancementDamagePerRank
 } = {}) {
   const weapon = baseWeaponDamage * bonusesPercent.reduce((value, bonus) => value * (1 + bonus / 100), 1);
   const rank = Math.max(0, Math.min(growthSettings.maxRank, Math.floor(growthRank)));
@@ -310,7 +310,7 @@ export function weaponDamageFormula(baseWeaponDamage, bonusesPercent = [], {
   const growth = growthEligible ? growthSettings.damagePerLevelPerRank / damageRules.baseScale *
     rank * Math.max(1, playerLevel) / Math.max(1, projectileCount) * tickMultiplier : 0;
   // Enhancements add flat damage after level/enchantment bonuses, split over primary projectiles.
-  const enhancement=Math.max(0,Math.floor(enhancementRank))*crafterSettings.enhancementDamagePerRank/damageRules.baseScale/Math.max(1,projectileCount);
+  const enhancement=Math.max(0,Math.floor(enhancementRank))*enhancementDamagePerRank/damageRules.baseScale/Math.max(1,projectileCount);
   return weapon + growth + enhancement;
 }
 
@@ -790,3 +790,8 @@ export const skilledThrowSettings={initialCount:3,damageMultiplier:2,durationMul
 export const strictRulesSettings={duration:10,ringScales:[1,1.5,2],orbitScales:[1,1.9,3.2]};
 
 export const splashSkillSettings={duration:.8,sweepSeconds:.22,dropletCount:90,slowPercent:80,slowSeconds:5};
+
+export const senseiUmbrellaSettings={damage:1.2,interval:1,minimumFrames:10,hitCooldown:50/60,range:54,swingDuration:.075,arc:Math.PI*.7,maxLevel:7};
+export function createSenseiUmbrellaWeapon(){return {id:'sensei-umbrella',name:"Sensei's Umbrella",level:1,maxLevel:7,weight:2,attackType:'Melee',ranged:false,defaultUnlocked:false,unlockObjective:'Defeat the boss in Stage 5',icon:'../sprites/attacks/Mini Event - Long Umbrella.png',iconFit:true,iconCrop:{x:18,y:12,width:270,height:216},iconRotation:180};}
+export function senseiUmbrellaLevelStats(level=1){level=Math.max(1,Math.min(7,level));return {count:level>=7?2:1,interval:senseiUmbrellaSettings.interval*(level>=2?.8:1)*(level>=5?.7:1)*(level>=7?.7:1),size:level>=4?1.2:1,damageBonuses:[...(level>=3?[20]:[]),...(level>=6?[20]:[])]};}
+export const senseiUmbrellaDescriptions={1:'A very fast umbrella that slashes continuously in front.',2:'Reduce time between attacks by 20%.',3:'Increase damage by 20%.',4:'Increase attack area by 20%.',5:'Reduce time between attacks by 30%.',6:'Increase damage by 20%.',7:'Reduce time between attacks by another 30% and slash twice each time.'};

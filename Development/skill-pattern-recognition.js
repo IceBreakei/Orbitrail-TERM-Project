@@ -89,7 +89,7 @@ export async function recognizeLoadoutPattern(strokes, skills, recognizer, isCur
  if(!isCurrent())return {valid:false,cancelled:true};
  if(!decision.valid)return decision;
  const weapon=skills.find(w=>decision.ids.includes(w.id));
- if(!weapon||weapon.skillCooldownRemaining>0)return {valid:false,reason:'That skill is not equipped or is on cooldown. No other skill was selected.'};
+ if(!weapon||(weapon.skillCooldownRemaining>0&&!weapon.prophetExtraReady))return {valid:false,reason:'That skill is not equipped or is on cooldown. No other skill was selected.'};
  return {...decision,weapon};
 }
 
@@ -133,7 +133,7 @@ export async function recognizeSupernovaPattern(strokes, recognizer, isCurrent) 
 export function closestDrawingSkill(strokes, skills) {
  const decision=analyzeSkillDrawing(strokes);
  if(!decision.valid)return null;
- return skills.find(w=>decision.ids.includes(w.id)&&!(w.skillCooldownRemaining>0))||null;
+ return skills.find(w=>decision.ids.includes(w.id)&&(!(w.skillCooldownRemaining>0)||w.prophetExtraReady))||null;
 }
 
 

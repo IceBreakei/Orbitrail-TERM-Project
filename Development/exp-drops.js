@@ -1,4 +1,7 @@
-import { racerPassBonuses } from './game-config.js';
+import {attacheCaseStats,consumeSportsDrinkFood} from './item-catalog.js';
+import {healPlayer} from './player-stats.js';
+import {recordRedPacketsPickup,redPacketsBonuses,creditPickupGainBonus,threadSpoolBonuses,creditGainBonus} from './item-catalog.js';
+import { totalPickupBonus, racerPassBonuses } from './game-config.js';
 import { eliteExpTotalFormula } from './game-config.js';
 import { pickupSettings, pickupRangeFormula } from './game-config.js';
 import { mobExpFormula, reportSettings } from './game-config.js';
@@ -83,6 +86,8 @@ export function updateDropScatter(drop, delta) {
   return true;
 }
 
+let runCreditsGained=0;
+export function getRunCreditsGained(){return runCreditsGained;}
 let lootSaveChanged=()=>{};
 export function configureLootPersistence({initial,onChange=()=>{}}={}){if(initial){lootTotals.credits=Math.max(0,Math.trunc(initial.credits||0));lootTotals.secretTechNotes=Math.max(0,Math.trunc(initial.secretTechNotes||0));}lootSaveChanged=onChange;}
 function persistLoot(){lootSaveChanged({...lootTotals});}
@@ -92,9 +97,9 @@ export function getLootTotals() {
 }
 
 /** Award File Credits once when its opening completes. */
-export function gainCredits(amount) {
+export function gainCredits(amount,{earned=true}={}) {
   if(!Number.isFinite(amount)||amount<0)return false;
-  lootTotals.credits+=Math.floor(amount);persistLoot();return true;
+  lootTotals.credits+=Math.floor(amount);if(earned)runCreditsGained+=Math.floor(amount);persistLoot();return true;
 }
 
 /** Spend run Credits atomically; rejected purchases never modify the balance. */
@@ -121,21 +126,23 @@ export function clearGroundLoot() {
 }
 
 /** Spawn a specific ground pickup for repeatable admin testing. */
-export function spawnTestDrop(kind, value, x, y) {
+export function spawnTestDrop(kind, value, x, y, random=Math.random) {
   if (!['exp', 'credits', 'secretTechNotes'].includes(kind)) return;
   if (!Number.isFinite(value) || value < 1) return;
   const drop = { id: ++nextId, kind, value: Math.floor(value),
-    tier: reportTier(value), x, y, rotation: Math.random() * Math.PI * 2 };
+    tier: reportTier(value), x, y, rotation: random() * Math.PI * 2 };
   drops.set(drop.id, drop);
-  launchDrop(drop);
+  launchDrop(drop,random);
   return drop;
 }
 
 /** Apply one pickup's reward without coupling inventory to the controlled avatar. */
 function collectDrop(drop, player) {
-  drops.delete(drop.id);
-  if (drop.kind === 'exp') addPlayerExp(player, drop.value);
-  else {lootTotals[drop.kind] += drop.kind==='credits'?Math.floor(drop.value*(1+(player.moneyUpBonus||0)/100)*(player.stageCoinMultiplier??1)):drop.value;persistLoot();}
+  if(drop.kind==='food'&&!(player.hp>0))return;
+  if(!drops.delete(drop.id))return;
+  if (drop.kind === 'food'){healPlayer(player,player.maxHp*.2);consumeSportsDrinkFood(player);}
+  else if (drop.kind === 'exp') addPlayerExp(player, drop.value);
+  else {const amount=drop.kind==='credits'?Math.floor(drop.value*(1+creditPickupGainBonus(player)/100)*(player.stageCoinMultiplier??1)):drop.value;lootTotals[drop.kind]+=amount;if(drop.kind==='credits'){runCreditsGained+=amount;recordRedPacketsPickup(player);}persistLoot();}
 }
 
 /** Cast Net collects only reports and Credits, leaving notes and other pickups intact. */
@@ -338,9 +345,13 @@ export function createExpPickups(getPlayer, options = {}) {
   const noteIcon = new Image();
   noteIcon.src = '../sprites/icons/Ultimate_Skill_Book.png';
   const noteReady = noteIcon.decode();
+  const foodIcon=new Image();foodIcon.src='../sprites/food/Handmade Roll Cake.png';
+  let foodOutlined=null;
+  const foodReady=foodIcon.decode().then(()=>{foodOutlined=createFoodOutlinedSprite(foodIcon,iconWidth);});
 
   /** Sweep direct pickups, then accelerate attracted loot toward the active avatar. */
   function update(player, previous, delta = 0) {
+    const autoCredits=redPacketsBonuses(player).autoCollect;
     const footOffset = (player.spriteSize || normalSpriteSize) / 2 - spriteDisplayPadding;
     const start = { x: previous.x, y: previous.y + footOffset };
     const end = { x: player.x, y: player.y + footOffset };
@@ -361,8 +372,8 @@ export function createExpPickups(getPlayer, options = {}) {
       // Walking over loot begins the same center-bound flight as a magnet pickup.
       // Arona can finish these pickups without gaining any attraction radius.
       if (sweptDistance <= pickupRadius) drop.walkOverPickup = true;
-      const range = pickupRangeFormula(ensureCombatStats(player).pickupPercent+racerPassBonuses(player).pickup, player.pickupRange ?? 40);
-      if (!range && !drop.walkOverPickup) {
+      const range = pickupRangeFormula(totalPickupBonus(player), player.pickupRange ?? 40);
+      if (!range && !drop.walkOverPickup && !(autoCredits&&drop.kind==='credits')) {
         // Swapping to an avatar without attraction stops pending magnets immediately.
         drop.attracted = false;
         drop.pickupSpeed = 0;
@@ -373,7 +384,7 @@ export function createExpPickups(getPlayer, options = {}) {
         ((drop.x - previous.x) * dx + (drop.y - previous.y) * dy) / lengthSquared)) : 0;
       const centerDistance = Math.hypot(drop.x - previous.x - dx * centerFraction,
         drop.y - previous.y - dy * centerFraction);
-      if (drop.walkOverPickup || centerDistance <= range) drop.attracted = true;
+      if (drop.walkOverPickup || centerDistance <= range || (autoCredits&&drop.kind==='credits')) drop.attracted = true;
       if (drop.attracted) {
         const targetX = player.x - drop.x, targetY = player.y - drop.y;
         const distance = Math.hypot(targetX, targetY);
@@ -399,17 +410,44 @@ export function createExpPickups(getPlayer, options = {}) {
       const x = drop.x - camera.x, y = drop.y - camera.y - (drop.lift || 0);
       if (x < -iconWidth || y < -iconWidth || x > width + iconWidth || y > height + iconWidth) continue;
       const icon = drop.kind === 'exp' ? icons[drop.tier]
-        : drop.kind === 'credits' ? creditIcon : noteIcon;
+        : drop.kind === 'credits' ? creditIcon : drop.kind==='food'?foodIcon:noteIcon;
       const sourceWidth = icon.naturalWidth;
       const sourceHeight = icon.naturalHeight;
       if (!sourceWidth) continue;
       const iconHeight = iconWidth * sourceHeight / sourceWidth;
       context.save();
       context.translate(x, y);
-      context.rotate(drop.rotation);
-      context.drawImage(icon, -iconWidth / 2, -iconHeight / 2, iconWidth, iconHeight);
+      context.rotate(drop.kind==='food'?0:drop.rotation);
+      if(drop.kind==='food'&&foodOutlined)context.drawImage(foodOutlined,0,0,iconWidth+4,iconHeight+4,-iconWidth/2-2,-iconHeight/2-2,iconWidth+4,iconHeight+4);
+      else context.drawImage(icon, -iconWidth / 2, -iconHeight / 2, iconWidth, iconHeight);
       context.restore();
     }
   }
-  return { ready: Promise.all([ready, creditReady, noteReady]), update, draw, clear: clearGroundLoot };
+  return { ready: Promise.all([ready, creditReady, noteReady, foodReady]), update, draw, clear: clearGroundLoot };
+}
+
+/** End-of-run penalties touch earned Credits only, never produce debt or repeat settlement. */
+export function applyRunCreditPenalty(fraction){
+ if(!Number.isFinite(fraction)||fraction<=0)return 0;
+ const loss=Math.min(lootTotals.credits,Math.floor(runCreditsGained*Math.min(1,fraction)));
+ if(loss>0){lootTotals.credits-=loss;runCreditsGained-=loss;persistLoot();}
+ return loss;
+}
+
+/** Shared ground-food records use the same walk-over/magnet path as other pickups. */
+export function spawnFoodDrop(x,y,random=Math.random){
+ const drop={id:++nextId,kind:'food',value:20,x,y,rotation:0};
+ drops.set(drop.id,drop);launchDrop(drop,random);if(drop.scatter)drop.scatter.spin=0;
+ return drop;
+}
+
+/** Cache the solid green silhouette once; pickups reuse it without per-frame masks. */
+export function createFoodOutlinedSprite(image,width){
+ const height=width*image.naturalHeight/image.naturalWidth,pad=2;
+ const canvas=document.createElement('canvas');canvas.width=Math.ceil(width+pad*2);canvas.height=Math.ceil(height+pad*2);
+ const context=canvas.getContext('2d');
+ for(let i=0;i<24;i++){const angle=i*Math.PI/12;context.drawImage(image,pad+Math.cos(angle)*pad,pad+Math.sin(angle)*pad,width,height);}
+ context.globalCompositeOperation='source-in';context.fillStyle='#48f23e';context.fillRect(0,0,canvas.width,canvas.height);
+ context.globalCompositeOperation='source-over';context.drawImage(image,pad,pad,width,height);
+ return canvas;
 }

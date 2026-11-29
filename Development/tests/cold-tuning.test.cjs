@@ -12,5 +12,5 @@ for(const [level,damage] of [[1,50],[2,60],[3,70]]){
 run('target.frozenRemaining=0;target.secondsSincePlayerHit=0');assert.equal(run('tryColdTuningHit(args)'),false);
 run('target.secondsSincePlayerHit=4');assert.equal(run('tryColdTuningHit({...args,weaponId:"aris-laser"})'),false);
 run('target.hp=0');assert.equal(run('tryColdTuningHit(args)'),false);
-assert(fs.existsSync('sprites/icons/Wooden Doll - Nagusa.png'));assert.equal(run('tuningPartCatalog.find(p=>p.id==="cold-tuning").weight'),3);
+assert(fs.existsSync('sprites/icons/Wooden Doll - Renge.png'));assert.equal(run('tuningPartCatalog.find(p=>p.id==="cold-tuning").icon'),'../sprites/icons/Wooden Doll - Renge.png');assert.equal(run('tuningPartCatalog.find(p=>p.id==="cold-tuning").weight'),3);
 console.log('PASS:40percent boundary,4s safety,3s Frozen,50/60/70percent weapon damage once,no frozen retrigger,starting weapon only and icon/catalog.');

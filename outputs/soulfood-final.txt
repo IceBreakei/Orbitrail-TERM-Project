@@ -1,0 +1,11 @@
+Published **Alpha 1.10.0**. Soul Food of All is unlocked by default and doubles applicable healing, including Super item heals. **Shop Regeneration remains unchanged.**
+
+Added rewards, armory, and admin testing. **188 test files passed.**
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:84-84|note=[Established equipment integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

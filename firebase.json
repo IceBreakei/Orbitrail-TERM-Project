@@ -1,4 +1,3 @@
-
 {
   "hosting": {
     "site": "orbitrail",
@@ -22,6 +21,41 @@
             "value": "no-cache"
           }
         ]
+      },
+      {
+        "source": "**/*.@(mp3|ogg|wav)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ],
+    "postdeploy": [
+      "node tools/hosting-retention.cjs"
+    ],
+    "redirects": [
+      {
+        "regex": "^/Game/movement(\\.html)?$",
+        "destination": "/",
+        "type": 302
+      },
+      {
+        "regex": "^/Game/movement-optimized(\\.html)?$",
+        "destination": "/",
+        "type": 302
+      },
+      {
+        "regex": "^/project(\\.html)?$",
+        "destination": "/",
+        "type": 302
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/play",
+        "destination": "/Game/movement.html"
       }
     ]
   },

@@ -9,7 +9,7 @@ export function createCharacterSurvivalUnlocks(){
    if(String(character.label||'').toLowerCase()==='plana')planaSeconds+=delta;
    const mode=isUnlockSimulation();
    if(runSeconds>=600&&character.flat===true&&character.attackSlots?.some(w=>w?.id==='moustache-medal')&&balloonsGrantedMode!==mode){unlockContent('cheering-balloons');balloonsGrantedMode=mode;}
-   if(planaSeconds>=600&&planaGrantedMode!==mode){unlockContent('special-pharmaceuticals');unlockContent('moustache-medal');unlockContent('serve');unlockContent('time-to-surf');planaGrantedMode=mode;}
+   if(planaSeconds>=600&&planaGrantedMode!==mode){unlockContent('yuuka-headband');unlockContent('achievement:pajama-party');unlockContent('summer-sunglasses');unlockContent('achievement:shades-galore');unlockContent('sugar-cubes');unlockContent('usb');unlockContent('thread-spool');unlockContent('achievement:unspooled');unlockContent('special-pharmaceuticals');unlockContent('moustache-medal');unlockContent('serve');unlockContent('time-to-surf');planaGrantedMode=mode;}
    if(aronaSeconds>=600&&grantedMode!==mode){unlockContent('chise-plushie');grantedMode=mode;}
   },get runSeconds(){return runSeconds;},get aronaSeconds(){return aronaSeconds;},get planaSeconds(){return planaSeconds;}};
 }

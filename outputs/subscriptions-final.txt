@@ -1,0 +1,15 @@
+Published **Alpha 1.11.0** with Subscriptions:
+
+- Drains **3 Credits per active second**.
+- Positive Credits grant **30/40/50% ATK** and **10/18/25% damage reduction**.
+- MAX Special Pharmaceuticals removes the drain.
+
+Available in admin testing. The normal unlock awaits your next item’s definition. **189 test files passed.**
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:84-84|note=[Established equipment integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import { weaponSizeMultiplier, weaponKnockbackMultiplier } from './game-config.js';
 import {stationaryWeaponIntervalScale} from './tuning-parts.js';
 import {startingWeaponAim} from './tuning-parts.js';
@@ -11,7 +12,7 @@ import { drawFiringRings } from './firing-rings.js';
 
 /** Create Supernova with independent automatic and EX attacks. */
 export function createArisWeapon() {
-  return { id: 'aris-laser', name: 'Supernova', icon: '../sprites/attacks/Weapon_Icon_Arisu.png',
+  return { id: 'aris-laser', attackType:'Ranged',ranged:true, name: 'Supernova', icon: '../sprites/attacks/Weapon_Icon_Arisu.png',
     level: 1, iconRotation: -45, exSkill: true, defaultUnlocked: false, unlockObjective: 'Defeat the boss in Stage 2' };
 }
 
@@ -34,7 +35,7 @@ export function rollArisDamage(player, random = Math.random, target, damageMod =
   const s = arisWeaponSettings;
   return rollAttackDamage(player, totalWeaponDamage(player, 'aris-laser', s.damageMultiplier,
     [(arisLevelStats(player).damage - 1) * 100],
-    { projectileCount: arisLevelStats(player).beams, hitCooldownFrames: s.hitCooldown * 60 }), random, { target, damageMod, skillAttack });
+    { projectileCount: arisLevelStats(player).beams, hitCooldownFrames: s.hitCooldown * 60 }), random, { target, damageMod, skillAttack, weaponId:'aris-laser' });
 }
 
 /** Invisible piercing capsule starts at the player, bridging the decorative muzzle gap. */
@@ -88,7 +89,7 @@ export function createArisAttack({getWeapon=getArisWeapon,specialHitCooldown=sup
         const stats = arisLevelStats(player);
         volleys.push({ elapsed: 0, angles: stats.beams === 2 ? [aim, aim + Math.PI] : [aim],
           width: s.beamWidth * stats.size * weaponSizeMultiplier(player), origin: arisBeamAnchor(player) });
-        cooldown = attackTimeFormula(stats.interval*stationaryScale, ensureCombatStats(player).hastePercent);
+        cooldown = attackTimeFormula(stats.interval*stationaryScale, totalHastePercent(player));
       }
       const active = [...volleys];
       if (special && supernovaBeamPhase(special.elapsed).damaging) active.push({ elapsed: special.elapsed, angles: [special.angle], width: supernovaSkillSettings.beamWidth,
@@ -105,7 +106,7 @@ export function createArisAttack({getWeapon=getArisWeapon,specialHitCooldown=sup
           if (angle === undefined) continue;
           times.set(enemy.id, clock); // A missed attack also cannot reroll every frame.
           const hit = volley.special?rollSpecialDamage(player,enemy,special.damageMultiplier):rollArisDamage(player,Math.random,enemy,1);
-          const landed = damageEnemy(enemy.id, hit.damage, player, hit.type, { canMiss: true });
+          const landed = damageEnemy(enemy.id, hit.damage, player, hit.type, {noncriticalDamage:hit.noncriticalDamage,weaponId:getWeapon(player)?.id||'aris-laser', canMiss: true });
           if(volley.special&&landed!==false)onSpecialHit(enemy,hit,player);
           const living = getEnemy(enemy.id);
           if (landed !== false && living) {

@@ -16,7 +16,7 @@ export function createRunScore() {
       if (endless && endlessDefeatRecorded) return null;
       if (endless) endlessDefeatRecorded = true;
       const result = Object.freeze({ ...scoreFormula({ ...counts, playerLevel: character.level || 1,
-        elapsedSeconds, hardcore }), ...counts, character: character.label, stage,
+        elapsedSeconds, hardcore:hardcore||character.hardcore }), ...counts, character: character.label, stage,
         playerLevel: character.level || 1, mode: endless ? 'endless' : 'stage', elapsedSeconds });
       results.push(result);if(results.length>100)results.shift();saveResults([...results]);
       return result;

@@ -9,13 +9,13 @@ import { applySkillControl } from './enemy-control.js';
 /** Persistent miasma: renewal replaces the old field and never overlaps another copy. */
 export function createBadCookingAttack({random=Math.random}={}){
   let owner=null,active=false,enabled=true,elapsed=0,cycle=0,time=0,hits=new Map(),mist=null,exRemaining=0,exTime=0,exHits=new Map(),auraSources=[];
-  function reset(){owner=null;active=false;elapsed=0;cycle=0;time=0;hits.clear();exRemaining=0;exTime=0;exHits.clear();auraSources=[];}
-  function cast(player,duration=10){if(!player.attackSlots?.some(w=>w?.id==='bad-cooking'))return false;if(owner!==player){reset();owner=player;}exRemaining=duration;exTime=0;exHits.clear();return true;}
+  function reset(){if(owner?.combatBuffs)delete owner.combatBuffs['bad-cooking-ex'];owner=null;active=false;elapsed=0;cycle=0;time=0;hits.clear();exRemaining=0;exTime=0;exHits.clear();auraSources=[];}
+  function cast(player,duration=10){if(!player.attackSlots?.some(w=>w?.id==='bad-cooking'))return false;if(owner!==player){reset();owner=player;}exRemaining=duration;player.combatBuffs??={};player.combatBuffs['bad-cooking-ex']={name:'You really are bad at cooking',remaining:duration};exTime=0;exHits.clear();return true;}
   function updateAuras(delta,player,sources=[]){
     if(!(delta>0))return;
     const weapon=player.attackSlots?.find(w=>w?.id==='bad-cooking');if(owner!==player||!weapon){exRemaining=0;auraSources=[];return;}
     if(exRemaining<=0){auraSources=[];return;}
-    const step=Math.min(delta,exRemaining);exRemaining=Math.max(0,exRemaining-delta);exTime+=step;
+    const step=Math.min(delta,exRemaining);exRemaining=Math.max(0,exRemaining-delta);if(player.combatBuffs?.['bad-cooking-ex']){if(exRemaining>0)player.combatBuffs['bad-cooking-ex'].remaining=exRemaining;else delete player.combatBuffs['bad-cooking-ex'];}exTime+=step;
     auraSources=sources.filter(p=>Number.isFinite(p?.x)&&Number.isFinite(p?.y));
     const stats=badCookingLevelStats(weapon.level),radius=stats.radius*weaponSizeMultiplier(player),enemies=getAllEnemies(),index=createEnemySpatialIndex(enemies,getEnemyHurtbox),live=new Set(enemies.map(e=>e.id));
     for(const id of exHits.keys())if(!live.has(id))exHits.delete(id);
@@ -47,7 +47,7 @@ export function createBadCookingAttack({random=Math.random}={}){
         hits.set(enemy.id,time);
         const hit=rollAttackDamage(player,totalWeaponDamage(player,'bad-cooking',badCookingSettings.damage,stats.damageBonuses,
           {projectileCount:1,hitCooldownFrames:stats.hitCooldown*60}),random,{target:enemy,weaponId:'bad-cooking'});
-        const landed=damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true}),living=getEnemy(enemy.id);
+        const landed=damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,weaponId:'bad-cooking'}),living=getEnemy(enemy.id);
         if(stats.knockback&&landed!==false&&living){const angle=Math.atan2(-dy,-dx),duration=badCookingSettings.knockbackSeconds;
           applySkillControl(living,Math.cos(angle)*badCookingSettings.knockbackSpeed*duration*weaponKnockbackMultiplier(player),Math.sin(angle)*badCookingSettings.knockbackSpeed*duration*weaponKnockbackMultiplier(player),duration,duration);}
       }

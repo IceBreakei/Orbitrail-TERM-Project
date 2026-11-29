@@ -1,3 +1,25 @@
+import {createAttacheCaseSystem} from './attache-case.js';
+import {unlockAttacheCaseReward} from './item-catalog.js';
+import {createSupplyBoxes} from './supply-boxes.js';
+import {applySuccessfulSkillCooldown} from './skill-cast-state.js';
+import {createFoodDrops} from './food-drops.js';
+import {createAnalyzedDataSystem} from './analyzed-data.js';
+import {createSubscriptionsEffects} from './subscriptions.js';
+import {createMooncakesEffects} from './mooncakes.js';
+import {createGoldenWristbandEffects} from './golden-wristband.js';
+import {createSummerSunglassesEffects} from './summer-sunglasses.js';
+import {createBandanaDevilHatEffects} from './bandana-devil-hat.js';
+import {createMintChocoParfaitEffects} from './mint-choco-parfait.js';
+import {createJTFArmbandEffects} from './jtf-armband.js';
+import {createMustacheOintmentEffects,unlockMustacheOintmentOnDeath} from './mustache-ointment.js';
+import {createMysteriousHealthGoodsEffects} from './mysterious-health-goods.js';
+import {createMasteryCertificateSystem} from './mastery-certificate.js';
+import {createSenseiUmbrellaAttack} from './sensei-umbrella.js';
+import {createSenseiUmbrellaWeapon} from './game-config.js';
+import './button-audio.js';
+import {createGameOverMenu,readGameOverDestination,navigateAfterRun,prepareWarmRetry,retryGameUrl} from './game-over-menu.js';
+import {getLootTotals,getRunCreditsGained} from './exp-drops.js';
+import {updateShopEffects} from './shop-effects.js';
 import {initializeProgress,bindAccountProgress} from './progress-runtime.js';
 import {setupGameWindow} from './game-window.js';
 import {isAdmin,hasAllContent} from '../admin-access.js';
@@ -49,7 +71,7 @@ import { equippedSkills } from './skill-cast-state.js';
 import { superSynergyRecipes } from './super-synergy-recipes.js';
 import { createDecagrammatonAttack } from './decagrammaton.js';
 import { createDecagrammatonUltimate } from './decagrammaton-ultimate.js';
-import { configureItemUnlocks, unlockItem, unlockStageBossRewards, setUnlockSimulation, isUnlockSimulation } from './item-catalog.js';
+import {unlockRunCreditRewards,unlockDeathItemRewards, configureItemUnlocks, unlockItem, unlockStageBossRewards, setUnlockSimulation, isUnlockSimulation } from './item-catalog.js';
 import { getFirebaseAuth } from '../firebase-client.js';
 import {createSuperSynergySystem} from './super-synergy-system.js';
 import {reverseTuningUpsideDown} from './tuning-parts.js';
@@ -142,6 +164,16 @@ document.querySelector('#admin-simulate-account')?.addEventListener('click',even
 const survivalClock = createSurvivalClock();
 const characterSurvivalUnlocks=createCharacterSurvivalUnlocks();
 const runScore = createRunScore();
+const subscriptions = authorized ? createSubscriptionsEffects() : null;
+const mooncakes = authorized ? createMooncakesEffects({getPlayer:()=>characters[selected],getCharacters:()=>Object.values(characters)}) : null;
+const goldenWristband = authorized ? createGoldenWristbandEffects({getPlayer:()=>characters[selected]}) : null;
+const summerSunglasses = authorized ? createSummerSunglassesEffects({getPlayer:()=>characters[selected]}) : null;
+const bandanaDevilHat = authorized ? createBandanaDevilHatEffects({getPlayer:()=>characters[selected],getCharacters:()=>Object.values(characters)}) : null;
+const mintChocoParfait = authorized ? createMintChocoParfaitEffects({getPlayer:()=>characters[selected]}) : null;
+const jtfArmband = authorized ? createJTFArmbandEffects({getPlayer:()=>characters[selected]}) : null;
+const mustacheOintment = authorized ? createMustacheOintmentEffects({getPlayer:()=>characters[selected]}) : null;
+const mysteriousHealthGoods = authorized ? createMysteriousHealthGoodsEffects({getPlayer:()=>characters[selected]}) : null;
+const masteryCertificate = authorized ? createMasteryCertificateSystem({getPlayer:()=>characters[selected]}) : null;
 const characterSkillEffects = authorized ? createCharacterSkillEffects() : null;
 const swipeSkill = authorized ? createSwipeSkillEffect() : null;
 const campaignSchedule = createCampaignSchedule();
@@ -160,6 +192,7 @@ const safetyHelmetEffects=authorized?createSafetyHelmetEffects({getViewport:()=>
 const saintPredatorAttack = authorized ? createSaintPredatorAttack() : null;
 const molotovAttack = authorized ? createMolotovAttack() : null;
 const bayonetCharge = authorized ? createBayonetCharge() : null;
+const senseiUmbrellaAttack = authorized ? createSenseiUmbrellaAttack() : null;
 const wakamoBayonetAttack = authorized ? createWakamoBayonetAttack() : null;
 const cheeringBalloonsAttack = authorized ? createCheeringBalloonsAttack() : null;
 const maidForceAttack = authorized ? createMaidForceAttack() : null;
@@ -229,8 +262,14 @@ let gachaFiles;
 let tuningParts;
 let awaitingFileStageAdvance=false;
 let gameDetached=false;
+let abandoningRun=false;
+let gameOver;
+let supplyBoxes;
+const analyzedData=createAnalyzedDataSystem();
+const attacheCase=createAttacheCaseSystem();
+const foodDrops=createFoodDrops();
 /** Share one gameplay pause condition across movement, clocks, transitions and casting. */
-function isGameplayPaused() { return Boolean(gameDetached || titleMenu?.active || pauseMenu?.paused || levelUpMenu?.active || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active); }
+function isGameplayPaused() { return Boolean(abandoningRun || isPlayerDefeated(characters[selected]) || gameOver?.active || gameDetached || titleMenu?.active || pauseMenu?.paused || levelUpMenu?.active || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active); }
 let mapAudio;
 let supportControls;
 let hud;
@@ -250,9 +289,9 @@ const characters = {
     sizeStat: playerSettings.planaSize, // Flat future weapon stat; does not resize the sprite/hitbox.
     characterSkills: [], // Character skills progress separately from weapons/equipment.
 
-    maxHp: playerSettings.planaHp, // EDIT starting player HP; session initialization fills to this value.
+    baseMaxHp:playerSettings.planaHp,maxHp: playerSettings.planaHp, // EDIT starting player HP; session initialization fills to this value.
     pickupRange: playerSettings.planaPickup, // EDIT auto-pickup radius from the sprite center (+10% from 90px).
-    attackSlots: [{ id: 'plana-umbrella', name: "Plana's Umbrella", icon: '../sprites/attacks/plana umbrella.png',
+    attackSlots: [{ id: 'plana-umbrella',attackType:'Melee',ranged:false, name: "Plana's Umbrella", icon: '../sprites/attacks/plana umbrella.png',
       iconCrop: { x: 100, y: 228, width: 68, height: 304 }, iconRotation: 45, level: 1 }],
     movementSpeedMultiplier: playerSettings.speed / (playerSettings.planaBaseSPD / 100) / movementSpeed, // 1.3x base SPD already accounts for the original 240 px/s.
     source: '../sprites/Plana Sprite Sheet.png',
@@ -277,7 +316,7 @@ const characters = {
   },
   arona: {
     label: 'Arona',
-    maxHp: playerSettings.aronaHp,
+    baseMaxHp:playerSettings.aronaHp,maxHp: playerSettings.aronaHp,
     pickupRange: playerSettings.aronaPickup, // No starting attraction; direct walk-over collection still works.
     movementSpeedMultiplier: playerSettings.speed / movementSpeed, // Player travel speed is 240 px/s; NPCs use their own multiplier.
     preserveWalkPhase: true, // Keep stride timing continuous when turning.
@@ -440,7 +479,7 @@ function switchMap(targetMap = null) {
   throwingCardsAttack?.reset();
   studentHandbookAttack?.reset();
   moustacheMedalAttack?.reset();
-  wakamoBayonetAttack?.reset();bayonetCharge?.reset();
+  senseiUmbrellaAttack?.reset();wakamoBayonetAttack?.reset();bayonetCharge?.reset();
   cheeringBalloonsAttack?.reset();
   maidForceAttack?.reset();
   timeToSurfAttack?.reset();ridingWaves?.reset();
@@ -510,7 +549,7 @@ function resetScene() {
   throwingCardsAttack?.reset();
   studentHandbookAttack?.reset();
   moustacheMedalAttack?.reset();
-  wakamoBayonetAttack?.reset();bayonetCharge?.reset();
+  senseiUmbrellaAttack?.reset();wakamoBayonetAttack?.reset();bayonetCharge?.reset();
   cheeringBalloonsAttack?.reset();
   maidForceAttack?.reset();
   timeToSurfAttack?.reset();ridingWaves?.reset();
@@ -518,7 +557,7 @@ function resetScene() {
   orbitalCompassAttack?.reset();
   molotovAttack?.reset();
   saintPredatorAttack?.reset();
-  safetyHelmetEffects?.reset();
+  safetyHelmetEffects?.reset();mustacheOintment?.reset();jtfArmband?.reset();mintChocoParfait?.reset();bandanaDevilHat?.reset();summerSunglasses?.reset();goldenWristband?.reset();mooncakes?.reset();
   princessAttack?.reset();
   decagrammatonAttack?.reset();decagrammatonUltimate?.reset();
   princessSkill?.reset();
@@ -713,6 +752,7 @@ window.addEventListener('keyup', event => {
 });
 
 window.addEventListener('blur', releaseControls);
+window.addEventListener('pageshow',event=>{if(event.persisted)void leaveActiveRun('home');});
 document.addEventListener('visibilitychange', releaseControls);
 
 /** Swap the development avatar in place, keeping one visible camera target. */
@@ -860,6 +900,7 @@ function updateCharacter(character, delta, direction, chaseTarget) {
   const distance = (chaseTarget ? Math.min(step, length) : step) / (length || 1);
   const previousX = character.x;
   const previousY = character.y;
+  try {
   character.x += x * distance;
   character.y += y * distance;
   if (chaseTarget && step >= length) {
@@ -906,6 +947,9 @@ function updateCharacter(character, delta, direction, chaseTarget) {
     character.y = constrainWithoutTeleport(previousY, character.y, bounds.top + margin, bounds.bottom - margin);
   } else {
     character.x = constrainWithoutTeleport(previousX, character.x, bounds.left + margin, bounds.right - margin);
+  }
+  } finally {
+    if(character===characters[selected])attacheCase.recordMovement(character,{x:previousX,y:previousY},character);
   }
 }
 
@@ -1063,6 +1107,7 @@ function advanceStageAfterClear() {
   if(pendingStageTransition) return;
         if (!endlessMode) {
           unlockStageClearRewards(characters[selected]);
+          if(characters[selected].selectedRunMode==='stage'){masteryCertificate?.settle(characters[selected]);analyzedData.settle(characters[selected]);unlockRunCreditRewards(getLootTotals().credits,{completed:true});}
           const result = runScore.complete({character:characters[selected],elapsedSeconds:survivalClock.seconds,
             stage:currentMap,hardcore:characters[selected].hardcore === true});
           window.dispatchEvent(new CustomEvent('run-score-calculated',{detail:result}));
@@ -1077,6 +1122,16 @@ function advanceStageAfterClear() {
         stageTransitionDelay = stageProgressionSettings.bossClearDelay;
 }
 
+/** Quitting abandons the run; only permanent account state is flushed. */
+async function leaveActiveRun(action,run={kit:selected}){
+ if(abandoningRun)return;
+ masteryCertificate?.settle(characters[selected]);
+ analyzedData.settle(characters[selected]);
+ abandoningRun=true;releaseControls();skillCasting?.cancel('pause');
+ try{await navigateAfterRun({storage:sessionStorage,action,run,save:accountSave,reload:()=>{prepareWarmRetry(sessionStorage,canvas);window.location.replace(retryGameUrl(document));}});}
+ catch(error){abandoningRun=false;console.error('Unable to leave run:',error);}
+}
+
 /** Update and render only the active avatar; the inactive character stays hidden. */
 function animate(time) {
   const delta = previousTime === undefined ? 0 : Math.min((time - previousTime) / 1000, 0.05);
@@ -1084,14 +1139,23 @@ function animate(time) {
   mapAudio?.update(delta);
   supportControls?.update(delta,isGameplayPaused());
   const activeCharacter = characters[selected];
+  gameOver?.update(delta);
+  if(gameOver&&!abandoningRun&&!titleMenu?.active&&!gameOver.active&&isPlayerDefeated(activeCharacter)&&!analyzedData.revive(activeCharacter)){
+    masteryCertificate?.settle(activeCharacter);
+    analyzedData.settle(activeCharacter);
+    unlockDeathItemRewards(activeCharacter);
+    unlockMustacheOintmentOnDeath(activeCharacter,survivalClock.seconds);
+    unlockRunCreditRewards(getLootTotals().credits,{completed:true});
+    const result=runScore.complete({character:activeCharacter,elapsedSeconds:survivalClock.seconds,stage:currentMap,
+      endless:endlessMode||activeCharacter.selectedRunMode==='endless',hardcore:activeCharacter.hardcore===true});
+    if(result)window.dispatchEvent(new CustomEvent('run-score-calculated',{detail:result}));
+    releaseControls();skillCasting?.cancel('pause');
+    mapAudio?.setGameOver(true);
+    gameOver.open({result,creditsGained:getRunCreditsGained(),run:{kit:selected,mode:activeCharacter.selectedRunMode||'endless',supportItemId:activeCharacter.supportItemId||'none'}});
+  }
   levelUpMenu?.update();
   survivalClock.advance(delta, isGameplayPaused(), !isPlayerDefeated(activeCharacter));
   characterSurvivalUnlocks.update(delta,activeCharacter,{paused:isGameplayPaused(),alive:!isPlayerDefeated(activeCharacter)});
-  if ((endlessMode || activeCharacter.selectedRunMode === 'endless') && isPlayerDefeated(activeCharacter)) {
-    const result = runScore.complete({character: activeCharacter, elapsedSeconds:survivalClock.seconds,
-      stage:currentMap,endless:true,hardcore:activeCharacter.hardcore === true});
-    if (result) window.dispatchEvent(new CustomEvent('run-score-calculated',{detail:result}));
-  }
   const direction = isGameplayPaused() ? undefined : getMovementDirection();
   if (!isGameplayPaused()) {
     // Queue progression until any existing background ripple finishes; never lose a boss-clear transition.
@@ -1099,6 +1163,17 @@ function animate(time) {
     if (pendingStageTransition && stageTransitionDelay<=1e-8 && !mapTransition?.active && switchMap(pendingStageTransition)) {
       pendingStageTransition = null;
     }
+    subscriptions?.update(activeCharacter,delta);
+    analyzedData.update(activeCharacter,delta);
+    attacheCase.update(activeCharacter);
+    foodDrops.update(activeCharacter,delta);
+    supplyBoxes?.update(delta);
+    mysteriousHealthGoods?.update(delta,activeCharacter);
+    mustacheOintment?.update(delta,activeCharacter);
+    summerSunglasses?.update(delta);
+    goldenWristband?.update(delta,activeCharacter);
+    masteryCertificate?.update(activeCharacter);
+    updateShopEffects(activeCharacter,delta);
     skillCasting?.update(delta);
     updateDamageNumbers(delta);
     playerStatsTools?.update();
@@ -1145,6 +1220,7 @@ function animate(time) {
     bossSpawner?.update(delta);
     playtestSpawner?.update(delta, playerMotion);
     npcTools?.update(delta, playerMotion);
+    if(isPlayerDefeated(activeCharacter)){hud?.update(activeCharacter);requestAnimationFrame(animate);return;}
     const attackFacing = activeCharacter.horizontalFacingOnly
       ? activeCharacter.facing : activeCharacter.direction;
     const aimAngle = aiming.getAngle(activeCharacter, camera.x, directionVectors[attackFacing], camera.y);
@@ -1154,6 +1230,7 @@ function animate(time) {
     for(const character of Object.values(characters))updateCharacterSkills(character,delta);
     swipeSkill?.update(delta,activeCharacter);
     updateChiseDamage(activeCharacter,delta);
+    if(isPlayerDefeated(activeCharacter)){hud?.update(activeCharacter);requestAnimationFrame(animate);return;}
     safetyHelmetEffects?.update(delta);
     updateTrumpetTuning(delta);
     updateNeutralizationTuning(delta);
@@ -1168,6 +1245,7 @@ function animate(time) {
     waterDousingAttack?.update(delta,activeCharacter,aimAngle);
     throwingCardsAttack?.update(delta,activeCharacter,aimAngle);
     studentHandbookAttack?.update(delta,activeCharacter,aimAngle);
+    senseiUmbrellaAttack?.update(delta,activeCharacter,aimAngle);
     wakamoBayonetAttack?.update(delta,activeCharacter);
     cheeringBalloonsAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     maidForceAttack?.update(delta,activeCharacter,aimAngle);
@@ -1184,7 +1262,7 @@ function animate(time) {
     decagrammatonAttack?.update(delta,activeCharacter,aimAngle,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     decagrammatonUltimate?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     planaSkill?.update(delta,npcTools?.eraseProjectiles);
-    if(badCookingAttack?.exRemaining>0)badCookingAttack.updateAuras(delta,activeCharacter,[umbrellaAttack,arisAttack,luminousAttack,princessAttack,decagrammatonAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,moustacheMedalAttack,wakamoBayonetAttack,cheeringBalloonsAttack,maidForceAttack,timeToSurfAttack,serveAttack,orbitalCompassAttack,molotovAttack,saintPredatorAttack].flatMap(attack=>attack?.getAuraSources?.()||[]));
+    if(badCookingAttack?.exRemaining>0)badCookingAttack.updateAuras(delta,activeCharacter,[umbrellaAttack,arisAttack,luminousAttack,princessAttack,decagrammatonAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,moustacheMedalAttack,senseiUmbrellaAttack,wakamoBayonetAttack,cheeringBalloonsAttack,maidForceAttack,timeToSurfAttack,serveAttack,orbitalCompassAttack,molotovAttack,saintPredatorAttack].flatMap(attack=>attack?.getAuraSources?.()||[]));
     updateTuningExplosions(delta);
     superSynergy?.update(activeCharacter,playerBefore);
     expPickups?.update(activeCharacter, playerBefore, delta);
@@ -1240,6 +1318,7 @@ function animate(time) {
   gachaFiles?.draw(context,camera);
   tuningParts?.draw(context,camera);
   superSynergy?.draw(context,camera);
+  supplyBoxes?.draw(context,camera,canvas.width,canvas.height);
   npcTools?.draw(context);
   npcTools?.drawSpecials(); // Specials render above regular enemies.
   npcTools?.drawBosses(); // Bosses render above other enemies, below the controlled player.
@@ -1250,6 +1329,7 @@ function animate(time) {
   throwingCardsAttack?.draw(context,camera);
   studentHandbookAttack?.draw(context,camera);
   moustacheMedalAttack?.draw(context,camera);
+  senseiUmbrellaAttack?.draw(context,camera);
   wakamoBayonetAttack?.draw(context,camera);
   cheeringBalloonsAttack?.draw(context,camera);
   maidForceAttack?.draw(context,camera);
@@ -1374,9 +1454,9 @@ if (authorized) {
   document.querySelector('#spawn-crafter').addEventListener('click',()=>{
     const player=characters[selected];crafters.spawn(player.x+80,player.y);
   });
-  Promise.all([...Object.values(characters), ...Object.values(maps).filter(map => map.source && !map.disabled), ...maps.first.tiles, ...maps.second.tiles, ...maps.third.tiles].map(loadSheet).concat(superSynergy.ready,stunnedReady,frozenReady,artilleryExplosionReady,swipeSkill.ready,gachaFiles.ready,goldenCrafters.ready,crafters.ready, bayonetCharge.ready, wakamoBayonetAttack.ready, cheeringBalloonsAttack.ready, maidForceAttack.ready, ridingWaves.ready, timeToSurfAttack.ready, serveAttack.ready, orbitalCompassAttack.ready, moustacheMedalAttack.ready, studentHandbookAttack.ready, throwingCardsAttack.ready, beanBagBombAttack.ready, molotovAttack.ready, aiming.ready, expPickups.ready, loadEnemyDeathGraphics(), umbrellaAttack.ready, arisAttack.ready,luminousAttack.ready,luminousSkill.ready,princessSkill.ready, planaSkill.ready, loadDamageNumberGraphics()).map(task => window.pageLoading?.track(task) || task))
-    .then(() => {
-      setupGameWindow({releaseControls,developer:developerAccount,developmentLogin,onDetachedChange:detached=>{gameDetached=detached;mapAudio?.setSuspended(detached);}});
+  Promise.all([...Object.values(characters), ...Object.values(maps).filter(map => map.source && !map.disabled), ...maps.first.tiles, ...maps.second.tiles, ...maps.third.tiles].map(loadSheet).concat(superSynergy.ready,stunnedReady,frozenReady,artilleryExplosionReady,swipeSkill.ready,gachaFiles.ready,goldenCrafters.ready,crafters.ready, bayonetCharge.ready, senseiUmbrellaAttack.ready,wakamoBayonetAttack.ready, cheeringBalloonsAttack.ready, maidForceAttack.ready, ridingWaves.ready, timeToSurfAttack.ready, serveAttack.ready, orbitalCompassAttack.ready, moustacheMedalAttack.ready, studentHandbookAttack.ready, throwingCardsAttack.ready, beanBagBombAttack.ready, molotovAttack.ready, aiming.ready, expPickups.ready, loadEnemyDeathGraphics(), umbrellaAttack.ready, arisAttack.ready,luminousAttack.ready,luminousSkill.ready,princessSkill.ready, planaSkill.ready, loadDamageNumberGraphics()).map(task => window.pageLoading?.track(task) || task))
+    .then(async () => {
+      setupGameWindow({releaseControls,developer:developerAccount,developmentLogin,onPopupClosed:()=>leaveActiveRun('home'),onDetachedChange:detached=>{gameDetached=detached;mapAudio?.setSuspended(detached);}});
       observeViewport(canvas, () => {
         mapTransition?.cancel();
         // Resize the view, never entity coordinates, sprite sizes, or map 3/4 scale.
@@ -1445,6 +1525,7 @@ if (authorized) {
         throwingCardsAttack.setAutoattackEnabled(enabled);
         studentHandbookAttack.setAutoattackEnabled(enabled);
         moustacheMedalAttack.setAutoattackEnabled(enabled);
+        senseiUmbrellaAttack.setAutoattackEnabled(enabled);
         wakamoBayonetAttack.setAutoattackEnabled(enabled);
         cheeringBalloonsAttack.setAutoattackEnabled(enabled);
         maidForceAttack.setAutoattackEnabled(enabled);
@@ -1475,9 +1556,9 @@ if (authorized) {
         document.querySelector('#admin-equip-synergies').append(button);
       }
       const ultimateTest=document.createElement('button');ultimateTest.type='button';ultimateTest.textContent='Activate Protocol SUPERNOVA';
-      ultimateTest.addEventListener('click',()=>{const player=characters[selected];if(decagrammatonUltimate.cast(player)){const ultimate=equippedSkills(player).find(skill=>skill.id==='decagrammaton-ultimate');if(ultimate){ultimate.skillCooldownDuration=300;ultimate.skillCooldownRemaining=300;}}});
+      ultimateTest.addEventListener('click',()=>{const player=characters[selected];if(decagrammatonUltimate.cast(player)){const ultimate=equippedSkills(player).find(skill=>skill.id==='decagrammaton-ultimate');if(ultimate){applySuccessfulSkillCooldown(player,ultimate);}}});
       document.querySelector('#admin-ultimate-tests').append(ultimateTest);
-      for(const [id,createWeapon] of [['bayonet',createWakamoBayonetWeapon],['balloons',createCheeringBalloonsWeapon],['maid',createMaidForceWeapon],['surf',createTimeToSurfWeapon],['serve',createServeWeapon],['compass',createOrbitalCompassWeapon],['medal',createMoustacheMedalWeapon],['handbook',createStudentHandbookWeapon],['cards',createThrowingCardsWeapon],['bean',createBeanBagBombWeapon],['water',createWaterDousingWeapon],['saint',createSaintPredatorWeapon],['molotov',createMolotovWeapon],['cooking',createBadCookingWeapon],['luminous',createLuminousNovaWeapon],['aris',createArisWeapon]]){
+      for(const [id,createWeapon] of [['sensei',createSenseiUmbrellaWeapon],['bayonet',createWakamoBayonetWeapon],['balloons',createCheeringBalloonsWeapon],['maid',createMaidForceWeapon],['surf',createTimeToSurfWeapon],['serve',createServeWeapon],['compass',createOrbitalCompassWeapon],['medal',createMoustacheMedalWeapon],['handbook',createStudentHandbookWeapon],['cards',createThrowingCardsWeapon],['bean',createBeanBagBombWeapon],['water',createWaterDousingWeapon],['saint',createSaintPredatorWeapon],['molotov',createMolotovWeapon],['cooking',createBadCookingWeapon],['luminous',createLuminousNovaWeapon],['aris',createArisWeapon]]){
         const button=document.querySelector(`#admin-equip-${id}`);
         button.title='Equip this weapon, or increase its level by one if already equipped (up to MAX).';
         button.addEventListener('click',()=>{
@@ -1488,7 +1569,7 @@ if (authorized) {
       document.querySelector('#admin-clear-loadout').addEventListener('click',()=>{
         skillCasting?.cancel('admin-clear-loadout');
         clearAdminLoadout(characters[selected]);
-        for(const effect of [ridingWaves,bayonetCharge,umbrellaAttack,arisAttack,luminousAttack,badCookingAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,moustacheMedalAttack,orbitalCompassAttack,serveAttack,timeToSurfAttack,maidForceAttack,cheeringBalloonsAttack,wakamoBayonetAttack,molotovAttack,saintPredatorAttack,princessAttack,decagrammatonAttack,decagrammatonUltimate,princessSkill,luminousSkill,planaSkill,safetyHelmetEffects])effect?.reset();
+        for(const effect of [ridingWaves,bayonetCharge,umbrellaAttack,arisAttack,luminousAttack,badCookingAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,moustacheMedalAttack,orbitalCompassAttack,serveAttack,timeToSurfAttack,maidForceAttack,cheeringBalloonsAttack,senseiUmbrellaAttack,wakamoBayonetAttack,molotovAttack,saintPredatorAttack,princessAttack,decagrammatonAttack,decagrammatonUltimate,princessSkill,luminousSkill,planaSkill,safetyHelmetEffects])effect?.reset();
         hud.update(characters[selected]);playerStatsTools?.update();
         status.textContent='Removed all equipped weapons and items.';window.saveDevSession?.();
       });
@@ -1567,6 +1648,7 @@ if (authorized) {
         onSpawn: npcTools.refresh, isEndless: () => endlessMode,
         getBossTypes: () => Object.keys(characters).filter(type => characters[type].boss) });
       onEnemyDefeat(({ enemy }) => {
+        unlockAttacheCaseReward(enemy);
         if(enemy.type==='arisu'&&isBossEnemy(enemy))unlockItem('malkuth-hat');
         if(isBossEnemy(enemy)&&enemy.type==='iroha'&&currentMap==='third')unlockStageBossRewards(3,enemy.type);
         if(isBossEnemy(enemy)&&enemy.type==='neru'&&currentMap==='fourth')unlockStageBossRewards(4,enemy.type);
@@ -1578,6 +1660,8 @@ if (authorized) {
         crafters?.roll(enemy);
         goldenCrafters?.roll(enemy);
         gachaFiles?.roll(enemy);
+        masteryCertificate?.recordDefeat();
+        foodDrops.roll(enemy,characters[selected]);
         runScore.recordDefeat(enemy);
         campaignSchedule.recordDefeat(enemy);
         if(pendingStageTransition) return;
@@ -1587,12 +1671,12 @@ if (authorized) {
         advanceStageAfterClear();
       });
       levelUpMenu = createLevelUpMenu({ canvas, getPlayer: () => characters[selected],
-        isPauseMenuOpen: () => Boolean(titleMenu?.active || pauseMenu?.paused || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active), releaseControls,
+        isPauseMenuOpen: () => Boolean(abandoningRun || gameOver?.active || isPlayerDefeated(characters[selected]) || titleMenu?.active || pauseMenu?.paused || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active), releaseControls,
         onOpen: () => skillCasting?.cancel('levelup'),
         onChoose: player => { hud.update(player); playerStatsTools.update();window.saveDevSession?.(); }
       });
-      pauseMenu = createPauseMenu({ canvas, isBlocked: () => Boolean(titleMenu?.active || levelUpMenu?.active || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active), getPlayer: () => characters[selected], releaseControls,
-        onPause: () => skillCasting?.cancel('pause'),onQuit:()=>titleMenu?.show() });
+      pauseMenu = createPauseMenu({ canvas, isBlocked: () => Boolean(abandoningRun || gameOver?.active || isPlayerDefeated(characters[selected]) || titleMenu?.active || levelUpMenu?.active || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active), getPlayer: () => characters[selected], releaseControls,
+        onPause: () => skillCasting?.cancel('pause'),onQuit:()=>leaveActiveRun('home') });
       document.querySelector('#run-seed-status').textContent = `Run seed: ${runSeed} | Started: ${runStartedAt.toLocaleString()}`;
       // Persist test configuration, not the live run, enemies, timers or action buttons.
       // Admin preferences persist; run loadouts always start from character defaults.
@@ -1602,12 +1686,26 @@ if (authorized) {
       // Refresh the default loadout after restoring admin controls.
       if(accountSave)bindAccountProgress(accountSave,{players:Object.values(characters),runScore,getPlayer:()=>characters[selected]});
       hud.update(characters[selected]);playerStatsTools?.update();
-      titleMenu = createTitleMenu({canvas,releaseControls,onChooseKit:(id,run)=>{switchCharacter(id);characters[id].selectedRunMode=run?.mode||'endless';characters[id].selectedStageId=run?.stage||'mixed';characters[id].supportItemId=run?.supportItemId||'none';delete characters[id].supportState;},getPlayer:()=>characters[selected],getScores:()=>runScore.results,clearScores:()=>runScore.clearResults(),onActiveChange:active=>mapAudio?.setMenu(active)});
+      titleMenu = createTitleMenu({canvas,releaseControls,onChooseKit:(id,run)=>{switchCharacter(id);characters[id].selectedRunMode=run?.mode||'endless';characters[id].selectedStageId=run?.stage||'mixed';characters[id].supportItemId=run?.supportItemId||'none';delete characters[id].supportState;},getPlayer:()=>characters[selected],getScores:()=>runScore.results,clearScores:()=>runScore.clearResults(),onActiveChange:active=>mapAudio?.setMenu(active),onShopChange:active=>mapAudio?.setShop(active)});
+      gameOver=createGameOverMenu({canvas,releaseControls,onAction:leaveActiveRun});
+      supplyBoxes=createSupplyBoxes({getPlayer:()=>characters[selected],getStage:()=>currentMap,isPlacementClear:isLootLandingClear,dropTuning:(x,y,random)=>tuningParts?.dropGuaranteed(x,y,random)});
+      await supplyBoxes.ready;
+      const supplyTest=document.createElement('button');supplyTest.type='button';supplyTest.textContent='Spawn Supply Box';supplyTest.addEventListener('click',()=>supplyBoxes.spawn());document.querySelector('#loot-tools')?.append(supplyTest);
+      window.addEventListener('pagehide',()=>{analyzedData.settle(characters[selected]);void accountSave?.flush();});
       document.querySelector('#simulate-game').disabled=false;
       const instantStart=document.querySelector('#admin-instant-start');
       const startInstantTest=()=>{if(!instantStart.checked)return;if(pauseMenu?.paused)document.querySelector('#pause-resume').click();titleMenu.startTesting();};
       instantStart.addEventListener('change',startInstantTest);
-      startInstantTest();
+      const destination=readGameOverDestination(sessionStorage);
+      if(destination){
+        const kit=['plana','arona'].includes(destination.kit)?destination.kit:'plana';switchCharacter(kit);
+        if(destination.action==='retry'){
+          characters[kit].selectedRunMode='endless';characters[kit].selectedStageId='mixed';characters[kit].supportItemId=destination.supportItemId||'none';
+          titleMenu.startTesting();
+        }else if(destination.action==='characters')titleMenu.showCharacters();
+        else if(destination.action==='scores')titleMenu.showScores();
+        else titleMenu.show();
+      }else startInstantTest();
       window.pageLoading?.finish();
       requestAnimationFrame(animate);
     })

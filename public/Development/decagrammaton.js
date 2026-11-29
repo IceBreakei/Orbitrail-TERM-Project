@@ -10,7 +10,7 @@ import { applySkillControl } from './enemy-control.js';
 export const decagrammatonSettings={interval:7/60,attackCount:3,speed:15*60,knockbackSeconds:5/60,knockbackSpeed:3*60,
   blue:{damage:.6,hitLimit:7,hitCooldown:15/60,duration:40/60,area:2,sizeScale:.8,fadeOutSeconds:.12},
   pink:{damage:.9,hitLimit:3,hitCooldown:1,duration:40/60,area:1.25}};
-export function createDecagrammatonWeapon(){return {id:'decagrammaton',name:'Protocol SUPERNOVA',level:1,maxLevel:1,isSynergy:true,isSuperSynergy:true,
+export function createDecagrammatonWeapon(){return {id:'decagrammaton',attackType:'Multishot',ranged:true,name:'Protocol SUPERNOVA',level:1,maxLevel:1,isSynergy:true,isSuperSynergy:true,
   exSkill:true,icon:'../sprites/attacks/protocolsupernova.png',consumedWeaponIds:['princess-key','aris-laser','luminous-nova'],consumedItemIds:['malkuth-hat']};}
 
 /** Three primary blue shots per cycle, each paired with one secondary pink shot. */
@@ -76,8 +76,8 @@ export function createDecagrammatonAttack({random=Math.random}={}) {
           if(b.hitCount>=spec.hitLimit)break;
           if(b.age-(b.hits.get(enemy.id)??-Infinity)<spec.hitCooldown||!luminousNovaHits(enemy,from,b,b.combatDiameter*1.8))continue;
           b.hits.set(enemy.id,b.age);b.hitCount++;
-          const hit=rollAttackDamage(player,totalWeaponDamage(player,'decagrammaton',spec.damage,[],{projectileCount:settings.attackCount,hitCooldownFrames:spec.hitCooldown*60}),random,{target:enemy});
-          const landed=damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,damageGroup:'decagrammaton'}),living=getEnemy(enemy.id);
+          const hit=rollAttackDamage(player,totalWeaponDamage(player,'decagrammaton',spec.damage,[],{projectileCount:settings.attackCount,hitCooldownFrames:spec.hitCooldown*60}),random,{target:enemy,weaponId:'decagrammaton'});
+          const landed=damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,weaponId:'decagrammaton',canMiss:true,damageGroup:'decagrammaton'}),living=getEnemy(enemy.id);
           if(landed!==false&&living)applySkillControl(living,Math.cos(b.angle)*settings.knockbackSpeed*settings.knockbackSeconds*weaponKnockbackMultiplier(player),Math.sin(b.angle)*settings.knockbackSpeed*settings.knockbackSeconds*weaponKnockbackMultiplier(player),settings.knockbackSeconds,settings.knockbackSeconds);
         }
         if(b.age>=spec.duration||b.hitCount>=spec.hitLimit)bullets.splice(i,1);

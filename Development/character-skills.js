@@ -1,3 +1,4 @@
+import { magusaFiguringBonus } from './item-catalog.js';
 import { getEnemyHurtbox } from './combat-hitboxes.js';
 import { characterCriticalMultiplier } from './combat-stats.js';
 import { createSwipeSkill, swipeDescription, createCelestiaSkill, celestiaDescription, createPhrenapatesSkill, phrenapatesDescription } from './game-config.js';
@@ -42,7 +43,7 @@ export function applyCelestiaCritical(event,random=Math.random){
   const body=getEnemyHurtbox(target),dx=body.x-origin.x,dy=body.y-origin.y,distance=Math.hypot(dx,dy);
   const extent=distance?1/Math.hypot(dx/distance/body.rx,dy/distance/body.ry):0;
   if(distance>75+extent)continue;
-  damageEnemy(target.id,requestedDamage,source,display,{weaponId:'celestia',isCritical:false,triggersSkills:false});
+  damageEnemy(target.id,Math.round(requestedDamage*(1+magusaFiguringBonus(source)/100)),source,display,{weaponId:'celestia',isCritical:false,triggersSkills:false});
  }
  return true;
 }

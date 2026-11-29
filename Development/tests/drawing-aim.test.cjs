@@ -8,7 +8,7 @@ const aiming={state:{cursorAim:true,pointer:{}},setDirectionalOverride(value){th
 const c=vm.createContext({URL,Image:class{},document:{querySelector:el},window:{addEventListener(){}},setTimeout:()=>0,clearTimeout(){},
  closestDrawingSkill:()=>null, pointerToCanvas:(x,y)=>({x,y}),drawSkillStrokes(){},aiming,canvas:el('arena'),recognizer:{warmup:()=>Promise.resolve()},
  owner:{attackSlots:[{id:'plana-umbrella',icon:'x'}]}});
-for(const file of ['game-config','skill-cast-state','skill-casting']){
+for(const file of ['game-config','item-catalog','skill-cast-state','skill-casting']){
  const source=fs.readFileSync(`Development/${file}.js`,'utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ','').replaceAll('import.meta.url',"'file:///Development/skill-casting.js'");vm.runInContext(source,c);
 }
 vm.runInContext('var caster=createSkillCasting({canvas,aiming,recognizer,getPlayer:()=>owner,getCharacters:()=>[owner],isPaused:()=>false});',c);

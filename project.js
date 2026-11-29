@@ -1,3 +1,4 @@
+import './Development/button-audio.js';
 import { getFirebaseAuth } from './firebase-client.js';
 import { isAdmin } from './admin-access.js';
 import { isGuestSession } from './guest-session.js';
@@ -9,7 +10,7 @@ async function requireSignIn() {
   // Guests can enter the empty workspace without Firebase, and never see admin controls.
   if (isGuestSession()) {
     developmentLink.hidden = true;
-    window.location.replace('Game/movement.html');
+    window.location.replace(document.documentElement?.dataset?.hostedApp==='true'?'/play':'Game/movement.html');
     return;
   }
   try {
@@ -19,7 +20,7 @@ async function requireSignIn() {
       developmentLink.hidden = isGuestSession() || !isAdmin(user);
       if (!user) {
         window.location.replace('index.html');
-      } else window.location.replace('Game/movement.html');
+      } else window.location.replace(document.documentElement?.dataset?.hostedApp==='true'?'/play':'Game/movement.html');
     }, () => {
       developmentLink.hidden = true;
       window.location.replace('index.html');

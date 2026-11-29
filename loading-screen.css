@@ -12,3 +12,6 @@ html:has(.archive-loading){overflow:hidden}
 .archive-loading button{position:absolute;bottom:3%;padding:10px 30px;border:1px solid #168bb9;background:white;color:#17496c;cursor:pointer}
 @keyframes archive-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.loading-emblem span{animation:none}.archive-loading,.loading-fill{transition:none}}
+
+.archive-loading.warm-retry{background:#071827;transition:none;}
+.loading-retry-frame{display:block;width:100%;height:100%;object-fit:contain;}

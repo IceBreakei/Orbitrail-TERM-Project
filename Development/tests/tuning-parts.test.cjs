@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const c=vm.createContext({});vm.runInContext(fs.readFileSync('Development/tuning-parts.js','utf8').replaceAll('export ',''),c);
+const c=vm.createContext({});vm.runInContext(fs.readFileSync('Development/item-catalog.js','utf8').replaceAll('export ',''),c);vm.runInContext(fs.readFileSync('Development/tuning-parts.js','utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ',''),c);
 const run=s=>vm.runInContext(s,c);
 run('var state=createTuningRun();var catalog=[{id:"a",name:"A",levels:[{damage:10},{damage:20},{damage:30}],sellCredits:[10,20,30]},{id:"b",name:"B",levels:[{damage:1},{damage:2},{damage:3}],sellCredits:[10,20,30]}]');
 assert.equal(run('rollTuningPart(state,{type:"mob"},()=>1,catalog)'),null);

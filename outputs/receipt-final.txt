@@ -1,0 +1,16 @@
+Published **Alpha 1.5.0** with Receipt Bundle:
+
+- Five levels and Super form, including discounts and exact drop rates.
+- Timed free Crafters; Super grants one every 60 active seconds.
+- Permanently unlocks when a normal Crafter appears—no use required.
+- Available in rewards, armory, Crafters, and admin testing.
+
+Enchanting’s discount is prepared for its future implementation. **183 test files passed.**
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:84-84|note=[Established equipment integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

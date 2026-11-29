@@ -1,0 +1,16 @@
+Published **Alpha 1.17.0** with Prophet Core.
+
+- Normal ranks reduce **all EX cooldowns by 20–40%**.
+- Super reduces them by **45%** and grants **one extra use per EX recharge**.
+- Recharge starts on the first use; the extra use does not restart it.
+- Unlocks through **Power of Skills** by unlocking and using the character’s personal EX.
+
+Admin testing and Super File rewards included. All **197 test files** pass.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Established item integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

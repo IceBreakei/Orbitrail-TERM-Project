@@ -44,7 +44,7 @@ export function updateNpcContact(npc, player, motion, delta, move, survivalSecon
     const baseDamage = npc.contactDamage ?? (npc.type === 'mob' ? contactSettings.mobDamage : contactSettings.playerDamage);
     const damage = npc.perTypeStats ? Math.floor(baseDamage * (npc.contactDamageMultiplier ?? 1)) :
       enemyContactDamageFormula(baseDamage, player.level || 1, survivalSeconds, npc.contactDamageMultiplier ?? 1);
-    const damaged = damagePlayer(player, npc.weakRemaining>0?Math.floor(damage*weakenedAttackMultiplier(npc)):damage);
+    const damaged = damagePlayer(player, npc.weakRemaining>0?Math.floor(damage*weakenedAttackMultiplier(npc)):damage,{attacker:npc});
     if (damaged && npc.type === 'yuuka') npc.playerHitCooldown = yuukaSettings.contactHitInterval;
     if (damaged) {player.contactIFrames = contactSettings.iFrameDuration;npc.secondsSincePlayerHit=0;}
   }

@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import { moustacheMedalSettings, moustacheMedalLevelStats, flatCharacterWeaponBonus, attackTimeFormula, weaponSizeMultiplier, weaponKnockbackMultiplier } from './game-config.js';
 import { ensureCombatStats, totalWeaponDamage, rollAttackDamage } from './combat-stats.js';
 import { stationaryWeaponIntervalScale } from './tuning-parts.js';
@@ -27,7 +28,7 @@ export function createMoustacheMedalAttack({random=Math.random}={}){
   if(owner!==player){reset();owner=player;}if(!(delta>0))return;
   let left=delta,index=null;
   while(left>1e-8){
-   if(enabled&&cooldown<=1e-8){fire(player,weapon,direction);const stats=moustacheMedalLevelStats(weapon.level);cooldown=attackTimeFormula(stats.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),ensureCombatStats(player).hastePercent);}
+   if(enabled&&cooldown<=1e-8){fire(player,weapon,direction);const stats=moustacheMedalLevelStats(weapon.level);cooldown=attackTimeFormula(stats.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player));}
    const dt=Math.min(left,1/120,enabled&&cooldown>1e-8?cooldown:1/120);left-=dt;time+=dt;cooldown=Math.max(0,cooldown-dt);
    if(!walls.length)continue;if(!index)index=createEnemySpatialIndex(getAllEnemies(),getEnemyHurtbox);
    for(let i=walls.length-1;i>=0;i--){const b=walls[i],from={x:b.x,y:b.y};b.age+=dt;if(b.age>(b.exSkill?8:s.duration)+1e-8){walls.splice(i,1);continue;}
@@ -37,7 +38,7 @@ export function createMoustacheMedalAttack({random=Math.random}={}){
     for(const enemy of candidates){
      if(!getEnemy(enemy.id))continue;b.hits.set(enemy.id,time);
      const hit=rollAttackDamage(player,totalWeaponDamage(player,'moustache-medal',s.damage,b.damageBonuses,{projectileCount:b.count,hitCooldownFrames:s.hitCooldown*60}),random,{target:enemy,weaponId:'moustache-medal',skillAttack:Boolean(b.exSkill)});
-     if(damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,weaponId:'moustache-medal',skillAttack:Boolean(b.exSkill)})===false)continue;
+     if(damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,canMiss:true,weaponId:'moustache-medal',skillAttack:Boolean(b.exSkill)})===false)continue;
      const target=getEnemy(enemy.id);if(target){if(b.exSkill)target.flattenedRemaining=Math.max(target.flattenedRemaining||0,8);const distance=s.knockbackSpeed*s.knockbackSeconds*weaponKnockbackMultiplier(player),motion=beginKnockback(target,Math.cos(b.angle)*distance,Math.sin(b.angle)*distance,s.knockbackSeconds);
       if(motion){target.skillKnockback=motion;target.knockbackMovementRemaining=Math.max(target.knockbackMovementRemaining||0,s.knockbackSeconds);}
      }

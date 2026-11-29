@@ -1,0 +1,9 @@
+Published **Alpha 1.7.0** with Mastery Certificate:
+
+- Unlocks after **5,000 kills in one run**.
+- Adds spawn rate and actual **10% / 15% / 20% / 25% / 30%** enemy strength.
+- Pays end-of-run Credits retroactively using its final level.
+- Preserves your misleading descriptions with red, green, and yellow highlights.
+- Dying with it unlocks Certificate Scraps.
+
+Added admin testing. **185 test files passed.**

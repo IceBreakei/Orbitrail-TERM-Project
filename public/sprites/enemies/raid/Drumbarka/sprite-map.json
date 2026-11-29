@@ -1,0 +1,206 @@
+{
+  "size": [
+    4096,
+    6144
+  ],
+  "columns": 4,
+  "rows": 6,
+  "cell_size": [
+    1024,
+    1024
+  ],
+  "sprite_count": 21,
+  "source_limbs": "exec-46dd8eaa-7e65-4136-bb3c-6cf82b11369a.png, exact user-selected sheet",
+  "parts": {
+    "head-idle": {
+      "file": "individual-parts/head-idle.png",
+      "rect": [
+        0,
+        0,
+        1024,
+        1024
+      ]
+    },
+    "body-core": {
+      "file": "individual-parts/body-core.png",
+      "rect": [
+        1024,
+        0,
+        1024,
+        1024
+      ]
+    },
+    "turret-housing": {
+      "file": "individual-parts/turret-housing.png",
+      "rect": [
+        2048,
+        0,
+        1024,
+        1024
+      ]
+    },
+    "upper-arm-left": {
+      "file": "individual-parts/upper-arm-left.png",
+      "rect": [
+        3072,
+        0,
+        1024,
+        1024
+      ]
+    },
+    "upper-arm-right": {
+      "file": "individual-parts/upper-arm-right.png",
+      "rect": [
+        0,
+        1024,
+        1024,
+        1024
+      ]
+    },
+    "forearm-left": {
+      "file": "individual-parts/forearm-left.png",
+      "rect": [
+        1024,
+        1024,
+        1024,
+        1024
+      ]
+    },
+    "forearm-right": {
+      "file": "individual-parts/forearm-right.png",
+      "rect": [
+        2048,
+        1024,
+        1024,
+        1024
+      ]
+    },
+    "claw-left": {
+      "file": "individual-parts/claw-left.png",
+      "rect": [
+        3072,
+        1024,
+        1024,
+        1024
+      ]
+    },
+    "claw-right": {
+      "file": "individual-parts/claw-right.png",
+      "rect": [
+        0,
+        2048,
+        1024,
+        1024
+      ]
+    },
+    "leg-front-upper-left": {
+      "file": "individual-parts/leg-front-upper-left.png",
+      "rect": [
+        1024,
+        2048,
+        1024,
+        1024
+      ]
+    },
+    "leg-front-lower-left": {
+      "file": "individual-parts/leg-front-lower-left.png",
+      "rect": [
+        2048,
+        2048,
+        1024,
+        1024
+      ]
+    },
+    "leg-front-upper-right": {
+      "file": "individual-parts/leg-front-upper-right.png",
+      "rect": [
+        3072,
+        2048,
+        1024,
+        1024
+      ]
+    },
+    "leg-front-lower-right": {
+      "file": "individual-parts/leg-front-lower-right.png",
+      "rect": [
+        0,
+        3072,
+        1024,
+        1024
+      ]
+    },
+    "leg-middle-upper-left": {
+      "file": "individual-parts/leg-middle-upper-left.png",
+      "rect": [
+        1024,
+        3072,
+        1024,
+        1024
+      ]
+    },
+    "leg-middle-lower-left": {
+      "file": "individual-parts/leg-middle-lower-left.png",
+      "rect": [
+        2048,
+        3072,
+        1024,
+        1024
+      ]
+    },
+    "leg-middle-upper-right": {
+      "file": "individual-parts/leg-middle-upper-right.png",
+      "rect": [
+        3072,
+        3072,
+        1024,
+        1024
+      ]
+    },
+    "leg-middle-lower-right": {
+      "file": "individual-parts/leg-middle-lower-right.png",
+      "rect": [
+        0,
+        4096,
+        1024,
+        1024
+      ]
+    },
+    "leg-rear-upper-left": {
+      "file": "individual-parts/leg-rear-upper-left.png",
+      "rect": [
+        1024,
+        4096,
+        1024,
+        1024
+      ]
+    },
+    "leg-rear-lower-left": {
+      "file": "individual-parts/leg-rear-lower-left.png",
+      "rect": [
+        2048,
+        4096,
+        1024,
+        1024
+      ]
+    },
+    "leg-rear-upper-right": {
+      "file": "individual-parts/leg-rear-upper-right.png",
+      "rect": [
+        3072,
+        4096,
+        1024,
+        1024
+      ]
+    },
+    "leg-rear-lower-right": {
+      "file": "individual-parts/leg-rear-lower-right.png",
+      "rect": [
+        0,
+        5120,
+        1024,
+        1024
+      ]
+    }
+  },
+  "note": "Smoothly enlarged existing art; no added source detail. Per-part rig scale/placement is still needed."
+}

@@ -1,19 +1,21 @@
-export const releaseVersion='Alpha 1.0.0';
+export const releaseVersion='Alpha 2.0.2';
 /** Same-origin window.open copies tab session credentials/guest marker into the new window. */
 export function openGameWindow(url=window.location.href){
- const target=new URL(url,window.location.href);target.searchParams.set('popout','1');
+ const target=new URL(url,window.location.href);
+ if(document.documentElement?.dataset?.runtime==='live'){target.pathname='/';target.search='';target.hash='';}
+ else target.searchParams.set('popout','1');
  const popup=window.open(target.href,'orbitrail-game','popup=yes,width=1280,height=768,resizable=yes,scrollbars=no');
  if(popup)popup.focus();return popup;
 }
-export function setupGameWindow({releaseControls=()=>{},onDetachedChange=()=>{},developer=false,developmentLogin=false}={}){
- const live=document.documentElement.dataset.runtime==='live',popout=new URLSearchParams(location.search).get('popout')==='1';
+export function setupGameWindow({releaseControls=()=>{},onDetachedChange=()=>{},onPopupClosed=()=>{},developer=false,developmentLogin=false}={}){
+ const live=document.documentElement.dataset.runtime==='live',popout=document.documentElement.dataset.popout==='true'||window.name==='orbitrail-game'||new URLSearchParams(location.search).get('popout')==='1';
  const toolbar=live?document.createElement('nav'):document.querySelector('.test-toolbar');if(!toolbar)return;
  if(live){toolbar.className='live-game-tools';toolbar.setAttribute('aria-label','Game controls');const version=document.createElement('span');version.textContent=releaseVersion;toolbar.append(version);if(developer||developmentLogin){const link=document.createElement('a');link.href=developer?'../Development/index.html':'../index.html?admin=1';link.textContent='Development';toolbar.append(link);}document.body.append(toolbar);}
  if(!popout){
  const button=document.createElement('button');button.id='pop-out-game';button.type='button';button.textContent='Pop out game';toolbar.append(button);
  const status=document.createElement('span');status.setAttribute('role','status');toolbar.append(status);
  let popup=null,watch=null,cover=null,previousInert=false;const main=document.querySelector('#development-content');
- function restore(){if(!cover)return;clearInterval(watch);watch=null;cover.remove();cover=null;main.inert=previousInert;document.body.classList.remove('game-detached');releaseControls();onDetachedChange(false);status.textContent='Game returned to this window.';window.focus?.();button.focus();}
+ function restore(){if(!cover)return;clearInterval(watch);watch=null;cover.remove();cover=null;main.inert=previousInert;document.body.classList.remove('game-detached');releaseControls();onDetachedChange(false);status.textContent='Game window closed.';onPopupClosed();window.focus?.();button.focus();}
  button.addEventListener('click',()=>{if(popup&&!popup.closed){popup.focus();return;}releaseControls();popup=openGameWindow();if(!popup){status.textContent='Allow pop-ups for this site to open the game window.';return;}
   previousInert=main.inert;main.inert=true;document.body.classList.add('game-detached');onDetachedChange(true);
   cover=document.createElement('section');cover.className='game-detached-cover';cover.setAttribute('role','dialog');cover.setAttribute('aria-modal','true');cover.setAttribute('aria-label','Game popped out');

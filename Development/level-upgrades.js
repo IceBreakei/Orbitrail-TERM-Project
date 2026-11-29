@@ -1,3 +1,5 @@
+import {levelStatChoices,applyLevelStatUpgrade} from './item-catalog.js';
+import {createSenseiUmbrellaWeapon,senseiUmbrellaDescriptions} from './game-config.js';
 import { createWakamoBayonetWeapon, wakamoBayonetDescriptions } from './game-config.js';
 import { createCheeringBalloonsWeapon, cheeringBalloonsDescriptions } from './game-config.js';
 import { createMaidForceWeapon, maidForceDescriptions } from './game-config.js';
@@ -13,7 +15,7 @@ import { createWaterDousingWeapon, waterDousingDescriptions } from './game-confi
 import { createSaintPredatorWeapon, saintPredatorDescriptions } from './game-config.js';
 import { createMolotovWeapon, molotovDescriptions } from './game-config.js';
 import { createBadCookingWeapon, badCookingDescriptions } from './game-config.js';
-import { itemUpgradeChoices, applyItemUpgrade, isContentUnlocked } from './item-catalog.js';
+import { recordMooncakesHastePick,itemUpgradeChoices, applyItemUpgrade, isContentUnlocked } from './item-catalog.js';
 import { createLuminousNovaWeapon, getLuminousNova } from './luminous-nova.js';
 import { recordWeaponMax } from './weapon-max-order.js';
 import { upgradeLevelLabel } from './upgrade-label.js';
@@ -150,8 +152,14 @@ export function rollLevelUpgrades(player, {all=false}={}) {
     if(!bayonet&&isContentUnlocked('wakamo-bayonet')&&(player.attackSlots||[]).filter(Boolean).length<(player.maxWeaponSlots??6))choices.push({id:'bayonet-new',name:"Wakamo's Bayonet LV 1",weapon:createWakamoBayonetWeapon(),category:'NEW Weapon',description:wakamoBayonetDescriptions[1]});
     else if(bayonet&&(bayonet.level||1)<7)choices.push({id:'bayonet-level',name:`Wakamo's Bayonet ${upgradeLevelLabel(bayonet,7)}`,weapon:bayonet,category:'Weapon',description:wakamoBayonetDescriptions[(bayonet.level||1)+1]});
   }
+  const sensei=player.attackSlots?.find(w=>w?.id==='sensei-umbrella');
+  if(!blocked.has('sensei-umbrella')&&!player.disabledWeaponIds?.includes('sensei-umbrella')){
+    if(!sensei&&isContentUnlocked('sensei-umbrella')&&(player.attackSlots||[]).filter(Boolean).length<(player.maxWeaponSlots??6))choices.push({id:'sensei-new',name:"Sensei's Umbrella LV 1",weapon:createSenseiUmbrellaWeapon(),category:'NEW Weapon',description:senseiUmbrellaDescriptions[1]});
+    else if(sensei&&(sensei.level||1)<7)choices.push({id:'sensei-level',name:`Sensei's Umbrella ${upgradeLevelLabel(sensei,7)}`,weapon:sensei,category:'Weapon',description:senseiUmbrellaDescriptions[(sensei.level||1)+1]});
+  }
   // Synergies improve only through Crafter enhancements, never level-up choices.
   choices.push(...itemUpgradeChoices(player));
+  choices.push(...levelStatChoices());
   return choices.filter(choice=>!(choice.weapon&&player.disabledWeaponIds?.includes(choice.weapon.id))&&!choice.weapon?.isSynergy&&!player.eliminatedUpgradeIds?.includes(choice.weapon?.id||choice.id)).slice(0, all?Infinity:levelUpgradeSettings.choices);
 }
 
@@ -159,11 +167,18 @@ export function rollLevelUpgrades(player, {all=false}={}) {
 export function applyLevelUpgrade(player, id) {
   ensurePlayerStats(player);
   if (player.pendingUpgrades <= 0 || !rollLevelUpgrades(player,{all:true}).some(choice => choice.id === id)) return false;
+  if(id.startsWith('stat-')){if(!applyLevelStatUpgrade(player,id))return false;player.pendingUpgrades--;return true;}
   if(id.startsWith('phrenapates-')||id.startsWith('celestia-')||id.startsWith('swipe-')){if(!applyCharacterSkillUpgrade(player,id))return false;player.pendingUpgrades--;return true;}
   if(id==='bayonet-new'||id==='bayonet-level'){
     player.attackSlots??=[];
     if(id==='bayonet-new'){const empty=player.attackSlots.findIndex(w=>!w);if(empty>=0)player.attackSlots[empty]=createWakamoBayonetWeapon();else player.attackSlots.push(createWakamoBayonetWeapon());}
     else {const w=player.attackSlots.find(w=>w?.id==='wakamo-bayonet');w.level++;recordWeaponMax(player,w);}
+    player.pendingUpgrades--;return true;
+  }
+  if(id==='sensei-new'||id==='sensei-level'){
+    player.attackSlots??=[];
+    if(id==='sensei-new'){const empty=player.attackSlots.findIndex(w=>!w);if(empty>=0)player.attackSlots[empty]=createSenseiUmbrellaWeapon();else player.attackSlots.push(createSenseiUmbrellaWeapon());}
+    else {const w=player.attackSlots.find(w=>w?.id==='sensei-umbrella');w.level++;recordWeaponMax(player,w);}
     player.pendingUpgrades--;return true;
   }
   if(id==='balloons-new'||id==='balloons-level'){
@@ -244,7 +259,7 @@ export function applyLevelUpgrade(player, id) {
     else {const w=player.attackSlots.find(w=>w?.id==='bad-cooking');w.level++;recordWeaponMax(player,w);}
     player.pendingUpgrades--;return true;
   }
-  if(id.startsWith('sports-')||id.startsWith('malkuth-')||id.startsWith('racer-')||id.startsWith('helmet-')||id.startsWith('jacket-')||id.startsWith('chise-')||id.startsWith('overclock-')||id.startsWith('pharmaceuticals-')) {if(!applyItemUpgrade(player,id))return false;player.pendingUpgrades--;return true;}
+  if(itemUpgradeChoices(player).some(choice=>choice.id===id)) {if(!applyItemUpgrade(player,id))return false;player.pendingUpgrades--;return true;}
   const weapon = id.startsWith('luminous-')?getLuminousNova(player):id.startsWith('aris-') ? getArisWeapon(player) : getUmbrella(player);
   if (id === 'aris-new'||id==='luminous-new') {
     player.attackSlots ??= [];

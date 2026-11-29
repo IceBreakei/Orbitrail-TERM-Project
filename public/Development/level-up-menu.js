@@ -45,7 +45,7 @@ export function createLevelUpMenu({ canvas, getPlayer, isPauseMenuOpen, releaseC
     for(const [action,button] of Object.entries(actionButtons)){
       const uses=player?levelActionUses(player,action):0;
       text(button,`${action[0].toUpperCase()+action.slice(1)} (${uses})`,1.1);
-      button.disabled=!choices.length||uses===0;button.setAttribute('aria-pressed',String(actionMode===action));
+      button.hidden=Boolean(player?.shopUnlocks)&&!(player.abilityUpgradeRanks?.[action]>0);button.disabled=!choices.length||uses===0;button.setAttribute('aria-pressed',String(actionMode===action));
     }
   }
   const textRenderers = new WeakMap();
@@ -143,7 +143,7 @@ export function createLevelUpMenu({ canvas, getPlayer, isPauseMenuOpen, releaseC
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'level-up-choice';
       const rewardCategory = String(upgrade.category || '').toLowerCase();
-      button.setAttribute('data-upgrade-kind', rewardCategory.includes('skill') ? 'skill' : rewardCategory.includes('item') || rewardCategory.includes('equipment') ? 'item' : 'weapon');
+      button.setAttribute('data-upgrade-kind', rewardCategory==='stat'?'stat':rewardCategory.includes('skill') ? 'skill' : rewardCategory.includes('item') || rewardCategory.includes('equipment') ? 'item' : 'weapon');
       button.setAttribute('aria-label', `${upgrade.name}. ${upgrade.description}`);
       const header = document.createElement('div'); header.className = 'level-up-choice-header';
       const title = document.createElement('span'), category = document.createElement('span');
@@ -175,6 +175,7 @@ export function createLevelUpMenu({ canvas, getPlayer, isPauseMenuOpen, releaseC
       button.disabled = !choices.length;
       button.addEventListener('click', () => choose(index));
       button.addEventListener('pointerenter', () => select(index, false));
+      button.addEventListener('focus', () => select(index, false));
     });
     for (let i = displayed.length; i < levelUpgradeSettings.choices; i++) {
       const empty = document.createElement('div'); empty.className = 'level-up-empty-slot';

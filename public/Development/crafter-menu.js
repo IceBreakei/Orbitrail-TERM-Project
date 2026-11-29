@@ -1,3 +1,4 @@
+import {crafterGlassPanelsStats} from './item-catalog.js';
 import { goldenCrafterChoices } from './golden-crafter-rules.js';
 import { applyEnhancedWeaponGlow } from './weapon-glow.js';
 import { drawSynergyIcon } from './synergy-icon.js';
@@ -103,7 +104,7 @@ export function createCrafterMenu({canvas,getPlayer,onCancel,onAction,golden=fal
       if(golden)info=`${currentChoice.slots.map(index=>targetAt(index)?.name||targetAt(index)?.id).join(' + ')}: ${currentChoice.description||`Create ${currentChoice.name}`}`;
       else if(currentChoice.id.endsWith(':level'))info=rollLevelUpgrades(player,{all:true}).find(choice=>choice.weapon===target)?.description||`Upgrade to LV ${(target.level||1)+1}.`;
       else if(currentChoice.id.endsWith(':awaken'))info=currentChoice.kind==='item'?'Awaken Malkuth?s Hat: attack damage is multiplied by 1.5, with no critical chance penalty. Requires 1 Secret Tech Note.':'Awaken the main weapon. Requires 1 Secret Tech Note.';
-      else info=`Add 2 base damage per enhancement rank, split across primary projectiles. ${currentChoice.cost} Credits. ${Math.round(currentChoice.chance*100)}% success.`;
+      else info=`Add ${crafterGlassPanelsStats(getPlayer()).enhancementDamage} base damage per enhancement rank, split across primary projectiles. ${currentChoice.cost} Credits. ${Math.round(currentChoice.chance*100)}% success.`;
     }
     // Wrap long explanations using the bitmap renderer instead of browser fonts.
     const graphic=document.createElement('canvas');description.setAttribute('aria-label',info);description.append(graphic);

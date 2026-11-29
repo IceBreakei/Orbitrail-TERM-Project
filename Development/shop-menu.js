@@ -3,7 +3,7 @@ import { getLootTotals } from './exp-drops.js';
 import { createUpgradeMenu } from './shop-upgrades-menu.js';
 import { createBitmapText } from './bitmap-font.js';
 /** Shop landing only; purchases and account currency are introduced with their own menus. */
-export function createShopMenu({root,onBack,getPlayer=()=>({})}){
+export function createShopMenu({root,onBack,getPlayer=()=>({}),onActiveChange=()=>{}}){
  const panel=root.querySelector('.title-shop');
  for(const node of panel.querySelectorAll('[data-shop-text]')){const graphic=document.createElement('canvas');graphic.width=500;graphic.height=48;graphic.setAttribute('aria-hidden','true');createBitmapText(graphic,{variant:'font2',scale:1.6,wrap:false,fitWidth:490}).setText(node.textContent);node.replaceChildren(graphic);}
  const creditNode=panel.querySelector('[data-shop-credits]');const creditCanvas=document.createElement('canvas');creditNode.append(creditCanvas);const creditText=createBitmapText(creditCanvas,{variant:'font2',scale:1.6,wrap:false});
@@ -18,8 +18,8 @@ export function createShopMenu({root,onBack,getPlayer=()=>({})}){
  const buttons=[...panel.querySelectorAll('.shop-options button')];let selected=0;
  function select(index){selected=index;buttons.forEach((button,i)=>button.classList.toggle('selected',i===index));}
  buttons.forEach((button,i)=>{button.addEventListener('pointerenter',()=>select(i));button.addEventListener('focus',()=>select(i));button.addEventListener('click',()=>select(i));});
- function close(){panel.hidden=true;onBack();}
+ function close(){const wasActive=!panel.hidden;panel.hidden=true;if(wasActive)onActiveChange(false);onBack();}
  back.addEventListener('click',close);
  panel.addEventListener('contextmenu',event=>{if(panel.hidden)return;event.preventDefault();event.stopImmediatePropagation();stepBack();});
- return {get active(){return !panel.hidden;},get upgradesActive(){return upgrades.active;},back(){stepBack();},open(){panel.hidden=false;updateCredits();options.hidden=false;panel.querySelector('.shop-upgrades').hidden=true;panel.querySelector('.shop-armory').hidden=true;select(0);(buttons[0]||back).focus();},handleKey(event){if(armory.active){armory.handleKey(event);return;}if(upgrades.active){upgrades.handleKey(event);return;}if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();event.stopImmediatePropagation();if(buttons.length){select((selected+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length);buttons[selected].focus();}}},close};
+ return {get active(){return !panel.hidden;},get upgradesActive(){return upgrades.active;},back(){stepBack();},open(){panel.hidden=false;onActiveChange(true);updateCredits();options.hidden=false;panel.querySelector('.shop-upgrades').hidden=true;panel.querySelector('.shop-armory').hidden=true;select(0);(buttons[0]||back).focus();},handleKey(event){if(armory.active){armory.handleKey(event);return;}if(upgrades.active){upgrades.handleKey(event);return;}if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();event.stopImmediatePropagation();if(buttons.length){select((selected+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length);buttons[selected].focus();}}},close};
 }

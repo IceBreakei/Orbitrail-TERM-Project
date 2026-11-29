@@ -21,7 +21,7 @@ export function selectRunSeed(search = '', time = runStartedAt, entropy) {
   const requested = new URLSearchParams(search).get('seed');
   return (requested === null && developmentSettings.adminSeedByDefault) || requested === '0' ? 0 : (createRunSeed(time, entropy) || 1);
 }
-export const runSeed = selectRunSeed(globalThis.location?.search || '');
+export const runSeed = selectRunSeed(globalThis.document?.documentElement?.dataset?.seedZero==='true'?'?seed=0':(globalThis.location?.search || ''));
 
 // Admin seed bundles tile previews and the 1-HP enemy test configuration.
 export const isAdminSeed = runSeed === 0;

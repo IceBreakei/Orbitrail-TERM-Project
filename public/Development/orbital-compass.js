@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import { orbitalCompassSettings, orbitalCompassLevelStats, attackTimeFormula, weaponSizeMultiplier } from './game-config.js';
 import { ensureCombatStats, totalWeaponDamage, rollAttackDamage } from './combat-stats.js';
 import { stationaryWeaponIntervalScale, startingWeaponProjectileCount } from './tuning-parts.js';
@@ -56,7 +57,7 @@ export function createOrbitalCompassAttack({random=Math.random}={}){
   // The blast is a single accepted hit per target, not periodic damage from the visual animation.
   for(const enemy of getAllEnemies()){
    const body=getEnemyHurtbox(enemy),dx=body.x-effect.x,dy=body.y-effect.y,distance=Math.hypot(dx,dy),extent=distance?1/Math.hypot(dx/distance/body.rx,dy/distance/body.ry):0;
-   if(distance>effect.radius+extent)continue;const hit=roll(player,b,enemy,true);damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,weaponId:'orbital-compass'});
+   if(distance>effect.radius+extent)continue;const hit=roll(player,b,enemy,true);damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,canMiss:true,weaponId:'orbital-compass'});
   }
  }
  function update(delta,player,aim=0){
@@ -64,7 +65,7 @@ export function createOrbitalCompassAttack({random=Math.random}={}){
   if(owner!==player){reset();owner=player;}if(!(delta>0))return;
   let left=delta,index=null;
   while(left>1e-8){
-   if(enabled&&cooldown<=1e-8){fire(player,weapon,aim);cooldown=attackTimeFormula(s.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),ensureCombatStats(player).hastePercent);}
+   if(enabled&&cooldown<=1e-8){fire(player,weapon,aim);cooldown=attackTimeFormula(s.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player));}
    const dt=Math.min(left,1/120,enabled&&cooldown>1e-8?cooldown:1/120);left-=dt;time+=dt;cooldown=Math.max(0,cooldown-dt);
    for(let i=explosions.length-1;i>=0;i--){explosions[i].age+=dt;if(explosions[i].age>=artilleryExplosionDuration)explosions.splice(i,1);}
    if(!needles.length)continue;if(!index)index=createEnemySpatialIndex(getAllEnemies(),getEnemyHurtbox);
@@ -86,7 +87,7 @@ export function createOrbitalCompassAttack({random=Math.random}={}){
     candidates.sort((a,c)=>{const t=getEnemyHurtbox(a),u=getEnemyHurtbox(c);return Math.hypot(t.x-from.x,t.y-from.y)-Math.hypot(u.x-from.x,u.y-from.y);});
     let exploded=false;
     for(const enemy of candidates){if(!getEnemy(enemy.id))continue;b.hits.set(enemy.id,time);const hit=roll(player,b,enemy);
-     if(damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,weaponId:'orbital-compass',skillAttack:Boolean(b.exSkill)})===false)continue;
+     if(damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,canMiss:true,weaponId:'orbital-compass',skillAttack:Boolean(b.exSkill)})===false)continue;
      if(b.exSkill){const bonusThrows=enemy.hp<=0||!getEnemy(enemy.id)?2:1;for(let bonus=0;bonus<bonusThrows;bonus++)fire(player,weapon,b.angle,true);b.legHits++;b.coast=true;if(!b.returning&&b.legHits>=3)break;continue;}
      b.hitsLeft--;if(b.hitsLeft<=0){explode(player,b);exploded=true;break;}
     }

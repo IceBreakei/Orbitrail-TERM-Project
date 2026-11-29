@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import {stationaryWeaponIntervalScale} from './tuning-parts.js';
 import {tryWeakTuningHit} from './weak-tuning.js';
 import {playTrumpetTuning} from './trumpet-tuning.js';
@@ -86,7 +87,7 @@ export function createUmbrellaAttack() {
       const swingAim=player.tuningParts?startingWeaponAim(player,'plana-umbrella',aim):aim;
       swing = { aim:swingAim, areaScale: upgrades.areaScale, awakened: upgrades.awakened, elapsed: 0, previous: umbrellaSwingAngle(swingAim, 0), hits: new Set(), haste,
         duration: umbrellaSettings.duration / haste, linger: umbrellaSettings.trailLinger / haste };
-      cycle = attackTimeFormula(umbrellaSettings.interval * upgrades.intervalMultiplier * stationaryScale, ensureCombatStats(player).hastePercent);
+      cycle = attackTimeFormula(umbrellaSettings.interval * upgrades.intervalMultiplier * stationaryScale, totalHastePercent(player));
     }
     if (swing) {
       const wasAttacking = swing.elapsed < swing.duration;

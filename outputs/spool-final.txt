@@ -1,0 +1,16 @@
+Published **Alpha 1.4.0** with Thread Spool:
+
+- **100% / 200% / 300%** pickup range.
+- **Super:** 500% pickup range, +15% EXP and Credits.
+- **Unspooled unlock:** survive 10 minutes as Plana.
+- Added to rewards, armory, Crafters, and admin testing.
+
+Validation passed, including unlock persistence and bonus removal.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:84-84|note=[Established equipment integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

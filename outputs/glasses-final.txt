@@ -1,0 +1,15 @@
+Published **Alpha 1.8.0** with Cool Glasses, unlocked by default:
+
+- **1.3× damage** and **+10% Haste**.
+- **30% more damage taken**.
+- MAX **Special Pharmaceuticals** completely removes the penalty.
+
+Added normal rewards, armory, and admin testing. Combat and item checks passed.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:84-84|note=[Established equipment integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

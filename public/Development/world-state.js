@@ -36,6 +36,8 @@ export function enemyViewportDistance(enemy, camera, width, height) {
 const enemies = new Map();
 const spawnListeners = new Set();
 const defeatListeners = new Set();
+const supplyBoxBreakListeners=new Set();
+export function onSupplyBoxBreak(listener){supplyBoxBreakListeners.add(listener);return ()=>supplyBoxBreakListeners.delete(listener);}
 const damageListeners = new Set();
 let killCount = 0;
 
@@ -50,6 +52,7 @@ export function setOneHpEnemies(enabled) {
 
 /** Preserve normal health so disabling the test restores surviving enemies. */
 function applyEnemyHealthTest(enemy) {
+  if(enemy.supplyBox)return;
   if (enemyTestConfig.oneHp) {
     if (!savedEnemyHealth.has(enemy)) savedEnemyHealth.set(enemy, { hp: enemy.hp, maxHp: enemy.maxHp });
     enemy.hp = enemy.maxHp = 1;
@@ -106,15 +109,25 @@ export function getEnemy(id) {
   return enemies.get(id);
 }
 
+const enemyHitModifiers=new Set();
+export function onModifyEnemyHit(modifier){enemyHitModifiers.add(modifier);return ()=>enemyHitModifiers.delete(modifier);}
+
 /** Apply damage and trigger a brief sprite pulse; remove defeated test enemies. */
 export function damageEnemy(id, amount, source, hitType = 'normal', options = {}) {
   const enemy = enemies.get(id);
   if (!enemy || !Number.isFinite(amount) || amount <= 0) return;
+  if(enemy.supplyBox){
+    enemy.hp=Math.max(0,enemy.hp-1);enemy.damageFlashElapsed=0;
+    showDamageNumber(enemy,1,false,'normal');
+    if(enemy.hp===0){enemies.delete(id);for(const listener of supplyBoxBreakListeners)listener({enemy,source});}
+    return enemy;
+  }
   if (options.instantKO && (isBossEnemy(enemy) || enemy.miniBoss || enemy.instantKOImmune)) return false;
   if (options.canMiss && midoriDodges(enemy, source)) {
     showDamageNumber(enemy, 0, false, 'miss');
     return false;
   }
+  for(const modify of enemyHitModifiers){const result=modify({enemy,source,amount,hitType,options});if(result)({amount,hitType,options}=result);}
   const mainWeaponId=source?.mainWeaponId??(source?.label==='Plana'?'plana-umbrella':null);
   if(source?.tuningParts&&options.weaponId===mainWeaponId)recordRateUpHit(enemy,tuningPerk(source.tuningParts,'rateUpChance'));
   const harmless = ['yuuka','sensei'].includes(enemy.type);
@@ -123,6 +136,7 @@ export function damageEnemy(id, amount, source, hitType = 'normal', options = {}
     enemy.receivedHits = (enemy.receivedHits || 0) + 1;
   }
   const requiredHits = harmless ? (enemy.hitsToDefeat ?? harmlessEnemySettings[`${enemy.type}HitsToDefeat`]) : null;
+  enemy.hasTakenDamage=true;
   const actualDamage=Math.min(enemy.hp,amount);
   enemy.hp = Math.max(0, enemy.hp - amount);
   // Count accepted hits, not damage points; misses and rejected hits never reach this branch.
@@ -140,6 +154,7 @@ export function damageEnemy(id, amount, source, hitType = 'normal', options = {}
   }
   // Notify after resolving this hit's defeat, so secondary effects cannot double-count its kill.
   for(const listener of damageListeners)listener({enemy,source,damage:actualDamage,requestedDamage:amount,hitType,weaponId:options.weaponId,
+    ...(Number.isFinite(options.noncriticalDamage)?{noncriticalDamage:options.noncriticalDamage}:{}),
     isCritical:options.isCritical??['critical','orangecritical','supercritical'].includes(hitType),triggersSkills:options.triggersSkills!==false});
   return enemy;
 }
@@ -174,7 +189,7 @@ export function removeEnemy(id) {
 export function despawnDistantEnemies(camera, width, height, isPlayable) {
   let removed = 0;
   for (const [id, enemy] of enemies) {
-    if (isBossEnemy(enemy) || enemy.campaignRowId || ['yuuka','sensei'].includes(enemy.type)) continue;
+    if (enemy.supplyBox || isBossEnemy(enemy) || enemy.campaignRowId || ['yuuka','sensei'].includes(enemy.type)) continue;
     // Wide timed formations need to enter view before normal offscreen-distance cleanup.
     if (enemy.spawnArrivalPending) {
       if (enemyViewportDistance(enemy,camera,width,height)>0 && enemy.spawnArrivalGrace>0) continue;
@@ -192,15 +207,16 @@ export function despawnDistantEnemies(camera, width, height, isPlayable) {
 /** At 90% capacity, remove farthest non-bosses until population reaches 70%. */
 export function trimEnemyPopulation(player) {
   const settings = enemyPopulationSettings;
-  if (enemies.size < Math.ceil(settings.limit * settings.trimAt)) return 0;
+  let population=[...enemies.values()].filter(enemy=>!enemy.supplyBox).length;
+  if (population < Math.ceil(settings.limit * settings.trimAt)) return 0;
   const target = Math.floor(settings.limit * settings.trimTo);
-  const candidates = [...enemies.values()].filter(enemy => !isBossEnemy(enemy) && !enemy.campaignRowId && !['yuuka','sensei'].includes(enemy.type))
+  const candidates = [...enemies.values()].filter(enemy => !enemy.supplyBox && !isBossEnemy(enemy) && !enemy.campaignRowId && !['yuuka','sensei'].includes(enemy.type))
     .sort((a, b) => Math.hypot(b.x - player.x, b.y - player.y) - Math.hypot(a.x - player.x, a.y - player.y));
   let removed = 0;
   for (const enemy of candidates) {
-    if (enemies.size <= target) break;
+    if (population <= target) break;
     enemies.delete(enemy.id);
-    removed++;
+    population--;removed++;
   }
   return removed;
 }
@@ -214,3 +230,6 @@ export function rescaleEnemyHealth(enemy, maxHp) {
   if (savedEnemyHealth.has(enemy)) savedEnemyHealth.set(enemy, updated);
   else Object.assign(enemy, updated);
 }
+
+/** Actual health under the developer one-HP presentation override. */
+export function enemyHealthSnapshot(enemy){const health=savedEnemyHealth.get(enemy)??enemy;return {hp:health.hp,maxHp:health.maxHp??health.hp};}

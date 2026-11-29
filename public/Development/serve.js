@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import {serveSettings,serveLevelStats,attackTimeFormula,weaponSizeMultiplier} from './game-config.js';
 import {ensureCombatStats,totalWeaponDamage,rollAttackDamage} from './combat-stats.js';
 import {stationaryWeaponIntervalScale,startingWeaponProjectileCount} from './tuning-parts.js';
@@ -22,7 +23,7 @@ export function createServeAttack({random=Math.random}={}){
  }
  function cast(player,angle=0){const weapon=player.attackSlots?.find(w=>w?.id==='serve');if(!weapon)return false;if(owner!==player){reset();owner=player;}const stats=serveLevelStats(weapon.level),body=getCombatHitbox(player,false),size=weaponSizeMultiplier(player);balls.push({exSkill:true,exMain:true,duration:s.duration*3,normalSpeed:stats.speed,normalHitLimit:stats.hitLimit,x:body.x,y:body.y,vx:Math.cos(angle)*stats.speed*.8,vy:Math.sin(angle)*stats.speed*.8,age:0,rotation:angle,radius:s.radius*stats.size*size*2,blastScale:stats.blastArea*size,count:1,damageBonuses:stats.damageBonuses,hitsLeft:Infinity,hits:new Map()});shots++;return true;}
  function spawnSmallBall(b){const angle=random()*Math.PI*2,speed=b.normalSpeed;balls.push({exSkill:true,globalBlast:true,blastAngle:random()<.5?0:Math.PI/4,duration:s.duration,x:b.x,y:b.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,age:0,rotation:angle,radius:b.radius/2,blastScale:b.blastScale,count:b.count,damageBonuses:b.damageBonuses,hitsLeft:b.normalHitLimit,hits:new Map()});shots++;}
- function hit(player,b,enemy,multiplier=1){const damage=totalWeaponDamage(player,'serve',s.damage,b.damageBonuses,{projectileCount:b.count,hitCooldownFrames:s.hitCooldown*60})*multiplier,roll=rollAttackDamage(player,damage,random,{target:enemy,weaponId:'serve',skillAttack:Boolean(b.exSkill)});const accepted=damageEnemy(enemy.id,roll.damage,player,roll.type,{canMiss:true,weaponId:'serve',skillAttack:Boolean(b.exSkill)});if(accepted!==false&&b.exMain&&(enemy.hp<=0||!getEnemy(enemy.id)))spawnSmallBall(b);return accepted;}
+ function hit(player,b,enemy,multiplier=1){const damage=totalWeaponDamage(player,'serve',s.damage,b.damageBonuses,{projectileCount:b.count,hitCooldownFrames:s.hitCooldown*60})*multiplier,roll=rollAttackDamage(player,damage,random,{target:enemy,weaponId:'serve',skillAttack:Boolean(b.exSkill)});const accepted=damageEnemy(enemy.id,roll.damage,player,roll.type,{noncriticalDamage:roll.noncriticalDamage,canMiss:true,weaponId:'serve',skillAttack:Boolean(b.exSkill)});if(accepted!==false&&b.exMain&&(enemy.hp<=0||!getEnemy(enemy.id)))spawnSmallBall(b);return accepted;}
  function explode(player,b,view){const effect={x:b.x,y:b.y,scale:b.blastScale,age:0,rotation:b.blastAngle??Math.PI/4};
   if(b.exSkill){effect.halfLength=Math.max(...[view.x,view.x+view.width].flatMap(x=>[view.y,view.y+view.height].map(y=>Math.hypot(x-b.x,y-b.y))))+b.radius*2;effect.thickness=b.radius*2;if(b.globalBlast)for(const enemy of getAllEnemies()){const body=getEnemyHurtbox(enemy);effect.halfLength=Math.max(effect.halfLength,Math.hypot(body.x-b.x,body.y-b.y)+Math.max(body.rx,body.ry)+effect.thickness);}}blasts.push(effect);burstCount++;
   const length=effect.halfLength??s.blastLength*effect.scale/2,width=(effect.thickness??s.blastWidth*effect.scale)/2;
@@ -30,7 +31,7 @@ export function createServeAttack({random=Math.random}={}){
  }
  function update(delta,player,viewport){const weapon=player.attackSlots?.find(w=>w?.id==='serve');if(!weapon){reset();return;}if(owner!==player){reset();owner=player;}if(!(delta>0))return;
   const body=getCombatHitbox(player,false),view=viewport||{x:body.x-640,y:body.y-360,width:1280,height:720};let left=delta,index=null;
-  while(left>1e-8){if(enabled&&cooldown<=1e-8){launch(player,weapon);cooldown=attackTimeFormula(serveLevelStats(weapon.level).interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),ensureCombatStats(player).hastePercent);}
+  while(left>1e-8){if(enabled&&cooldown<=1e-8){launch(player,weapon);cooldown=attackTimeFormula(serveLevelStats(weapon.level).interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player));}
    const dt=Math.min(left,1/120,enabled&&cooldown>1e-8?cooldown:1/120);left-=dt;time+=dt;cooldown=Math.max(0,cooldown-dt);
    for(let i=blasts.length-1;i>=0;i--){blasts[i].age+=dt;if(blasts[i].age>=s.blastDuration)blasts.splice(i,1);}
    if(!balls.length)continue;if(!index)index=createEnemySpatialIndex(getAllEnemies(),getEnemyHurtbox);

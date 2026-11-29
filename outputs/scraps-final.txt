@@ -1,0 +1,15 @@
+Published **Alpha 1.6.0**.
+
+Certificate Scraps grants **+15% / +20% / +25% Crit** only during the starting weapon’s EX cooldown, with matching stats and buff icon. Added admin testing and item upgrades.
+
+“Too Good” unlocking is prepared; Mastery Certificate still needs its item implementation. Also fixed level-up acquisition for Thread Spool and Receipt Bundle.
+
+**184 test files passed.**
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:84-84|note=[Established equipment integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

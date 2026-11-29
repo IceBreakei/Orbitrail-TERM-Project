@@ -1,0 +1,11 @@
+Published **Alpha 1.3.0** with Sensei’s Umbrella, seven upgrades, MAX double slashes, Crafter enhancements, and an admin equip/level button.
+
+Stage 5 unlocking is registered for future content. MAX’s unspecified speed reduction is provisionally **30%**. All **181 test files passed**.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:1-4|note=[Orbitrail project scope and current code verification guidance]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

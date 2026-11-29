@@ -5,13 +5,19 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'public'
 release=json.loads((ROOT/'Development/release-version.json').read_text(encoding='utf-8'))
 VERSION=f"{release['stage']} {release['version']}"
+# Keep the runtime header/title constant synchronized for Development and release copies.
+window_module=ROOT/'Development/game-window.js'
+window_source=window_module.read_text(encoding='utf-8')
+window_module.write_text(re.sub(r"export const releaseVersion='[^']+';",f"export const releaseVersion='{VERSION}';",window_source),encoding='utf-8')
+audio_module=ROOT/'Development/map-audio.js'
+audio_module.write_text(re.sub(r"export const musicAssetVersion='[^']+';",f"export const musicAssetVersion='{release['version']}';",audio_module.read_text(encoding='utf-8')),encoding='utf-8')
 OUT.mkdir(exist_ok=True)
-root_files=['secondary-account.js','account-service-config.js','username-login.js','index.html','style.css','script.js','login-splash.js','project.html','project.js','project.css','admin-access.js','guest-session.js','firebase-client.js','firebase-config.js','loading-screen.js','loading-screen.css']
+root_files=['clean-game-url.js','secondary-account.js','account-service-config.js','username-login.js','index.html','style.css','script.js','login-splash.js','project.html','project.js','project.css','admin-access.js','guest-session.js','firebase-client.js','firebase-config.js','loading-screen.js','loading-screen.css']
 for name in root_files:
  shutil.copy2(ROOT/name,OUT/name)
  if name.endswith('.html'):
   page=OUT/name
-  page.write_text(re.sub(r'Alpha \d+\.\d+\.\d+',VERSION,page.read_text(encoding='utf-8')),encoding='utf-8')
+  page.write_text(re.sub(r'Alpha \d+\.\d+\.\d+',VERSION,page.read_text(encoding='utf-8')).replace('<html lang="en">','<html lang="en" data-hosted-app="true">'),encoding='utf-8')
 for folder in ['sprites','Audio']:
  for source in (ROOT/folder).rglob('*'):
   if source.is_file() and source.suffix.lower() in {'.png','.gif','.jpg','.jpeg','.webp','.svg','.mp3','.ogg','.wav','.json'}:
@@ -30,6 +36,7 @@ text=config.read_text(encoding='utf-8').replace('adminSeedByDefault: true, rando
 config.write_text(text,encoding='utf-8')
 for name in ['movement.html','movement-optimized.html']:
  page=OUT/'Game'/name;text=page.read_text(encoding='utf-8').replace('<html lang="en">','<html lang="en" data-runtime="live">').replace('<script src="dev-session.js"></script>','').replace('type="checkbox" checked> Invincibility','type="checkbox"> Invincibility').replace('<title>Schale | Movement preview</title>',f'<title>Operation Orbitrail | {VERSION}</title>')
+ text=text.replace('<head>','<head>\n    <base href="/Game/">\n    <script src="/clean-game-url.js"></script>',1)
  page.write_text(text,encoding='utf-8')
 # Development entry stays admin-only; ordinary login always opens the production arena.
 (OUT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Not found</title><a href="/">Return to Operation Orbitrail</a></html>',encoding='utf-8')

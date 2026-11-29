@@ -30,8 +30,8 @@ export function createPrincessKeySkill({random=Math.random}={}) {
   const beam=createArisAttack({getWeapon:weapon,specialHitCooldown:settings.hitCooldown,
     rollSpecialDamage(player,target,multiplier) {
       const hit=rollAttackDamage(player,totalWeaponDamage(player,weapon(player)?.id||'princess-key',arisWeaponSettings.damageMultiplier,[],
-        {projectileCount:1,hitCooldownFrames:settings.hitCooldown*60}),random,{target,damageMod:multiplier,skillAttack:true});
-      hit.damage=princessBeamTickDamage(hit.damage,state?.tickBonus||0);return hit;
+        {projectileCount:1,hitCooldownFrames:settings.hitCooldown*60}),random,{target,weaponId:weapon(player)?.id||'princess-key',damageMod:multiplier,skillAttack:true});
+      const previousDamage=hit.damage;hit.damage=princessBeamTickDamage(hit.damage,state?.tickBonus||0);if(previousDamage>0)hit.noncriticalDamage*=hit.damage/previousDamage;return hit;
     },
     onSpecialHit(target,hit,player) {
       if(!state)return;
@@ -52,7 +52,7 @@ export function createPrincessKeySkill({random=Math.random}={}) {
   function removeBuff(){if(state?.owner.combatBuffs)delete state.owner.combatBuffs[buffKey];}
   function reset(){removeBuff();state=null;residues=[];beam.reset();}
   function cast(player,angle,multiplier=1.5,getAngle=()=>angle) {
-    reset();player.combatBuffs??={};player.combatBuffs[buffKey]={damageBonusMultiplier:luminousNovaSkillSettings.damageBonus,critPercent:luminousNovaSkillSettings.critBonus};
+    reset();player.combatBuffs??={};player.combatBuffs[buffKey]={damageBonusMultiplier:luminousNovaSkillSettings.damageBonus,critPercent:luminousNovaSkillSettings.critBonus,remaining:settings.buffSeconds};
     state={owner:player,elapsed:0,damageDealt:0,beamDamageDealt:0,tickBonus:0};beam.cast(player,angle,multiplier,getAngle);
   }
   /** Substep beam ticks and residue timers on simulation time, so pausing freezes everything. */
@@ -62,7 +62,7 @@ export function createPrincessKeySkill({random=Math.random}={}) {
     while(left>1e-8) {
       const step=Math.min(left,1/60);left-=step;
       if(state){
-        state.elapsed+=step;if(state.elapsed>=settings.buffSeconds)removeBuff();
+        state.elapsed+=step;if(state.owner.combatBuffs?.[buffKey])state.owner.combatBuffs[buffKey].remaining=Math.max(0,settings.buffSeconds-state.elapsed);if(state.elapsed>=settings.buffSeconds)removeBuff();
         // All targets hit in this tick use the same prior total, independent of enemy iteration order.
         state.tickBonus=state.beamDamageDealt;state.beamInProgress=true;
         beam.update(step,player,aim);if(state)state.beamInProgress=false;

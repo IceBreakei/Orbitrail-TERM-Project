@@ -1,0 +1,14 @@
+Recharge Booster pickups and Supply Box drops are prepared locally. I still need:
+
+- The **enemy drop chance**.
+- Whether the **30-second reduction** affects **all EX Skills** or **only the starting weapon’s EX**.
+
+Nothing has been published yet. The crit-damage item you referenced is not in the current catalog.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Checked established item integration guidance]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

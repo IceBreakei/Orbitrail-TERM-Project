@@ -1,3 +1,4 @@
+export const musicAssetVersion='2.0.2';
 import { trackVolumeScale } from './game-config.js';
 export { trackVolumeScale } from './game-config.js';
 // Stream only the current and fading-out music; never decode whole long tracks.
@@ -30,11 +31,15 @@ export function createMapAudio(initialMap, { menu = false } = {}) {
   const tracks = new Map();
   let mapId = initialMap;
   let menuActive = menu;
+  let shopActive = false;
+  let gameOverActive = false;
   let secondary = false;
 
   /** Resolve the selected stage within its soundtrack bank. */
   function selectedTrack() {
-    if(menuActive)return {id:'menu:main',file:'main.mp3'};
+    if(gameOverActive)return {id:'menu:gameover',file:'gameover.mp3'};
+    if(menuActive&&shopActive)return {id:'menu:shop',file:'shop.mp3'};
+    if(menuActive)return {id:secondary?'menu:main:secondary':'menu:main',file:secondary?'alt music/main.mp3':'main.mp3'};
     const file = (secondary ? secondaryMapTracks : mapTracks)[mapId];
     return { id: `${secondary ? 'secondary' : 'default'}:${mapId}`, file };
   }
@@ -70,8 +75,8 @@ export function createMapAudio(initialMap, { menu = false } = {}) {
       audio.preload = 'none';
       audio.loop = true;
       audio.volume = 0;
-      audio.src = `../Audio/${selection.file.split('/').map(encodeURIComponent).join('/')}`;
-      track = { audio, gain: 0, from: 0, target: 1, elapsed: 0, volumeScale: menuActive ? 1 : trackVolumeScale[mapId] };
+      audio.src = `../Audio/${selection.file.split('/').map(encodeURIComponent).join('/')}?v=${musicAssetVersion}`;
+      track = { audio, gain: 0, from: 0, target: 1, elapsed: 0, volumeScale: selection.id.startsWith('menu:') ? 1 : trackVolumeScale[mapId] };
       tracks.set(selection.id, track);
       const trackId = selection.id;
       audio.addEventListener('error', () => {
@@ -100,7 +105,7 @@ export function createMapAudio(initialMap, { menu = false } = {}) {
   function setMap(id) {
     if (!mapTracks[id] || id === mapId) return;
     mapId = id;
-    if(!menuActive)selectTrack();
+    if(!menuActive&&!gameOverActive)selectTrack();
   }
 
   /** Advance smooth gains and unload tracks that are no longer in use. */
@@ -138,7 +143,7 @@ export function createMapAudio(initialMap, { menu = false } = {}) {
     soundtrackToggle.setAttribute('aria-pressed', String(secondary));
     // This explicit gesture also unlocks playback, preserving the mute/pause setting.
     unlocked = true;
-    if(!menuActive)selectTrack();
+    if(!gameOverActive&&!(menuActive&&shopActive))selectTrack();
   });
   button.addEventListener('click', () => {
     // The first explicit click enables playback; later clicks toggle it.
@@ -165,5 +170,7 @@ export function createMapAudio(initialMap, { menu = false } = {}) {
   output.textContent = `${slider.value}%`;
   function setMenu(active){if(menuActive===Boolean(active))return;menuActive=Boolean(active);selectTrack();}
   function setSuspended(value){suspended=Boolean(value);for(const track of tracks.values()){if(suspended)track.audio.pause();else if(enabled&&track.target>0)track.audio.play().catch(()=>{});}}
-  return { setMap, setMenu, update, stopAll, setSuspended };
+  function setShop(active){if(shopActive===Boolean(active))return;shopActive=Boolean(active);if(menuActive)selectTrack();}
+  function setGameOver(active){if(gameOverActive===Boolean(active))return;gameOverActive=Boolean(active);selectTrack();}
+  return { setMap, setMenu, setShop, setGameOver, update, stopAll, setSuspended };
 }

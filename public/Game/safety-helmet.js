@@ -1,6 +1,6 @@
 import {badCookingLevelStats} from './game-config.js';
 import { safetyHelmetStats } from './item-catalog.js';
-import { setPlayerDamageGuard } from './player-stats.js';
+import {healPlayer, setPlayerDamageGuard } from './player-stats.js';
 import { getAllEnemies } from './world-state.js';
 import { getCombatHitbox } from './combat-hitboxes.js';
 import { beginKnockback } from './knockback.js';
@@ -9,7 +9,7 @@ import { beginKnockback } from './knockback.js';
 export function createSafetyHelmetEffects({random=Math.random,getViewport=()=>null}={}){
  let waves=[];
  function guard(player){const stats=safetyHelmetStats(player);if(!stats.chance||random()>=stats.chance)return false;
-  if(stats.super)player.hp=Math.min(player.maxHp,player.hp+Math.floor(player.maxHp*.1));
+  if(stats.super)healPlayer(player,player.maxHp*.1);
   const body=getCombatHitbox(player,false),duration=10/60,distance=10*60*duration,radius=badCookingLevelStats(1).radius;
   for(const enemy of getAllEnemies()){
    const target=getCombatHitbox(enemy,true),dx=target.x-body.x,dy=target.y-body.y,length=Math.hypot(dx,dy);if(length>radius+Math.max(target.rx,target.ry))continue;

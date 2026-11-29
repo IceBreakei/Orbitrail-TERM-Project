@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import { skilledThrowSettings } from './game-config.js';
 import { throwingCardsSettings, throwingCardsLevelStats, attackTimeFormula, weaponSizeMultiplier } from './game-config.js';
 import { ensureCombatStats, totalWeaponDamage, rollAttackDamage } from './combat-stats.js';
@@ -53,7 +54,7 @@ export function createThrowingCardsAttack({random=Math.random}={}){
   if(owner!==player){reset();owner=player;}if(!(delta>0))return;
   let left=delta,index=null;const targets=getAllEnemies();
   while(left>1e-8){
-   if(enabled&&cooldown<=1e-8){fire(player,weapon,angle);cooldown=attackTimeFormula(throwingCardsLevelStats(weapon.level).interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),ensureCombatStats(player).hastePercent);}
+   if(enabled&&cooldown<=1e-8){fire(player,weapon,angle);cooldown=attackTimeFormula(throwingCardsLevelStats(weapon.level).interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player));}
    const dt=Math.min(left,1/120,enabled&&cooldown>1e-8?cooldown:1/120);left-=dt;time+=dt;cooldown=Math.max(0,cooldown-dt);
    for(let i=fadingTrails.length-1;i>=0;i--){ageTrail(fadingTrails[i].trail,dt);if(!fadingTrails[i].trail.length)fadingTrails.splice(i,1);}
    if(!cards.length)continue;
@@ -81,7 +82,7 @@ export function createThrowingCardsAttack({random=Math.random}={}){
      if(!getEnemy(enemy.id))continue;
      const hit=rollAttackDamage(player,totalWeaponDamage(player,'throwing-cards',s.damage,b.damageBonuses,{projectileCount:b.splitCount,hitCooldownFrames:s.hitCooldown*60}),random,{target:enemy,weaponId:'throwing-cards',skillAttack:b.exSkill,damageMod:b.exSkill?skilledThrowSettings.damageMultiplier:1});
      b.hits.set(enemy.id,time);
-     if(damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,weaponId:'throwing-cards'})===false)continue;
+     if(damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,canMiss:true,weaponId:'throwing-cards'})===false)continue;
      if(b.exMain){if(enemy.hp<=0&&!isBossEnemy(enemy)){b.angle=targetAngle(b.x,b.y,b.angle);break;}}else {b.hitsLeft--;if(b.hitsLeft<=0)break;}
     }
     if((!b.exMain&&b.hitsLeft<=0)||b.age>=b.duration-1e-8){finish(b,player,weapon);retire(i);}

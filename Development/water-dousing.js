@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import { splashSkillSettings } from './game-config.js';
 import { waterDousingSettings, waterDousingLevelStats, weaponSizeMultiplier, weaponKnockbackMultiplier, attackTimeFormula } from './game-config.js';
 import { ensureCombatStats, totalWeaponDamage, rollAttackDamage } from './combat-stats.js';
@@ -44,7 +45,7 @@ export function createWaterDousingAttack({random=Math.random}={}){
    if(time-(hits.get(enemy.id)??-Infinity)<s.hitCooldown-1e-8||!waterConeHits(getEnemyHurtbox(enemy),body.x,body.y,angle,radius))continue;
    hits.set(enemy.id,time);
    const hit=rollAttackDamage(player,totalWeaponDamage(player,'water-dousing',s.damage,stats.damageBonuses,{projectileCount:1,hitCooldownFrames:s.hitCooldown*60}),random,{target:enemy,weaponId:'water-dousing'});
-   if(damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true})===false)continue;
+   if(damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,weaponId:'water-dousing'})===false)continue;
    const target=getEnemy(enemy.id);if(!target)continue;
    const b=getEnemyHurtbox(target),a=Math.atan2(b.y-body.y,b.x-body.x),distance=stats.knockbackSpeed*s.knockbackSeconds*weaponKnockbackMultiplier(player);
    const motion=beginKnockback(target,Math.cos(a)*distance,Math.sin(a)*distance,s.knockbackSeconds);
@@ -67,7 +68,7 @@ export function createWaterDousingAttack({random=Math.random}={}){
   const weapon=player.attackSlots?.find(w=>w?.id==='water-dousing');if(!weapon){reset();return;}
   if(owner!==player){reset();owner=player;}if(!(delta>0))return;
   let left=delta;while(left>1e-8){
-   if(enabled&&cooldown<=1e-8){fire(player,weapon,angle);cooldown=attackTimeFormula(waterDousingLevelStats(weapon.level).interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),ensureCombatStats(player).hastePercent);}
+   if(enabled&&cooldown<=1e-8){fire(player,weapon,angle);cooldown=attackTimeFormula(waterDousingLevelStats(weapon.level).interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player));}
    const step=Math.min(left,1/60,enabled&&cooldown>1e-8?cooldown:1/60);time+=step;cooldown=Math.max(0,cooldown-step);left-=step;
    for(let i=splashes.length-1;i>=0;i--){splashes[i].age+=step;if(splashes[i].age>=(splashes[i].duration??s.duration)+(splashes[i].sweepSeconds??waterStreamSettings.sweepSeconds))splashes.splice(i,1);}
   }

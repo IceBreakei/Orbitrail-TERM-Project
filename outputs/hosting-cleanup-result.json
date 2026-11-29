@@ -1,0 +1,23 @@
+{
+  "approved": true,
+  "kept": [
+    "sites/orbitrail/versions/08e2a2895688f0bd",
+    "sites/orbitrail/versions/c058273029aacc01"
+  ],
+  "deleted": [
+    "sites/orbitrail/versions/be5e6d22b3d7344e",
+    "sites/orbitrail/versions/aa10cca20fa3c7dd",
+    "sites/orbitrail/versions/6109e8e0f49a11cc",
+    "sites/orbitrail/versions/be583d2fac5241e6",
+    "sites/orbitrail/versions/246b3518f4e2b01d",
+    "sites/orbitrail/versions/af8cbdd63676102b",
+    "sites/orbitrail/versions/36f69b1dced32c94",
+    "sites/orbitrail/versions/7a366650596452d7",
+    "sites/orbitrail/versions/8fad9c2d9eae7852",
+    "sites/orbitrail/versions/ef4a5ab63f4e3ddd",
+    "sites/orbitrail/versions/b566d4d77eb7d1fd",
+    "sites/orbitrail/versions/1af2c0415859568e",
+    "sites/orbitrail/versions/1bf227b12eac0abf",
+    "sites/orbitrail/versions/ee4d4a7408166e02"
+  ]
+}

@@ -1,5 +1,5 @@
 import { chiseDelayConfigured } from './game-config.js';
-import { syncRacerPassHealth, syncLifeJacketShield, lifeJacketStats, totalPlayerShield, chiseImmediateFraction } from './item-catalog.js';
+import {syncLevelStatHealth,jtfArmbandStats,syncMustacheOintmentHealth,operaGlassStats,recordOperaGlassLevel,syncSugarCubesHealth,syncLemonadeHealth,subscriptionsStats,healingMultiplier,coolGlassesBonuses,threadSpoolBonuses, syncRacerPassHealth, syncLifeJacketShield, lifeJacketStats, totalPlayerShield, chiseImmediateFraction } from './item-catalog.js';
 import { developmentSettings, damageReductionFormula } from './game-config.js';
 import { levelExpFormula } from './game-config.js';
 import { startingLevelExp, expIncreasePerLevel } from './game-config.js';
@@ -25,6 +25,10 @@ export function ensurePlayerStats(character) {
   character.maxHp ??= 100;
   character.hp ??= character.maxHp;
   syncRacerPassHealth(character);
+  syncLemonadeHealth(character);
+  syncMustacheOintmentHealth(character);
+  syncSugarCubesHealth(character);
+  syncLevelStatHealth(character);
   syncLifeJacketShield(character);
   character.shield = Math.max(0, Math.min(character.maxHp, character.shield ?? 0));
   character.invincible ??= developmentSettings.invincible;
@@ -34,13 +38,15 @@ export function ensurePlayerStats(character) {
 }
 
 /** Add experience, retaining overflow and supporting multiple level-ups per award. */
-export function addPlayerExp(character, amount) {
+export function addPlayerExp(character, amount, {fractional=false}={}) {
   ensurePlayerStats(character);
   if (!Number.isFinite(amount) || amount <= 0) return;
-  character.exp += Math.min(1000000, Math.floor(amount*(character.shopExpMultiplier??1)));
-  while (character.exp >= character.maxExp) {
-    character.exp -= character.maxExp;
+  const gain=amount*((character.shopExpMultiplier??1)+threadSpoolBonuses(character).gain/100+operaGlassStats(character).expPercent/100);
+  character.exp += Math.min(1000000,fractional?gain:Math.floor(gain+1e-8));
+  while (character.exp + 1e-8 >= character.maxExp) {
+    character.exp = Math.max(0,character.exp-character.maxExp);
     character.level++;
+    recordOperaGlassLevel(character);
     character.pendingUpgrades++; // Each gained level gets its own choice, including overflow.
     character.maxExp = experienceForLevel(character.level);
   }
@@ -61,14 +67,19 @@ export function changePlayerShield(character, amount) {
 }
 
 // The runtime item effect registers once; plain stat consumers need no world dependencies.
+const playerHitListeners=new Set();
+const playerHealthDamageListeners=new Set();
+export function onPlayerHealthDamage(listener){playerHealthDamageListeners.add(listener);return ()=>playerHealthDamageListeners.delete(listener);}
+export function onPlayerHit(listener){playerHitListeners.add(listener);return ()=>playerHitListeners.delete(listener);}
 let playerDamageGuard=null;
 export function setPlayerDamageGuard(guard){playerDamageGuard=guard;}
 /** Absorb damage with shield first; spill excess into HP and show one hit number. */
-export function damagePlayer(character, amount, {projectile=false,enemyHit=true}={}) {
+export function damagePlayer(character, amount, {projectile=false,enemyHit=true,attacker=null}={}) {
   ensurePlayerStats(character);
   if(character.bayonetChargeActive||character.supportState?.invulnerableRemaining>0||(projectile&&character.supportState?.shieldRemaining>0)){character.lastDamageResult={negated:true,healthDamage:0,shieldDamage:0};return false;}
   if (!Number.isFinite(amount) || amount <= 0) return false;
-  const damage = Math.round(amount * damageReductionFormula([].concat(character.damageReductionPercent??[],lifeJacketStats(character)?.reduction??0,character.shopDefensePercent||0)));
+  if(character.hp<=0&&!character.invincible)return false;
+  const damage = Math.round(amount * coolGlassesBonuses(character).damageTaken * damageReductionFormula([].concat(character.damageReductionPercent??[],lifeJacketStats(character)?.reduction??0,character.shopDefensePercent||0,subscriptionsStats(character).reduction,jtfArmbandStats(character).reduction)));
   if(damage<=0)return false;
   if(playerDamageGuard?.(character,damage)){character.lastDamageResult={negated:true,healthDamage:0,shieldDamage:0};showDamageNumber(character,0,true,'miss');return false;}
   const initialFraction=chiseDelayConfigured()?chiseImmediateFraction(character):1;
@@ -80,6 +91,7 @@ export function damagePlayer(character, amount, {projectile=false,enemyHit=true}
   const taken=applyResolvedPlayerDamage(character,immediate);
   character.lastDamageResult.deferredDamage=deferred;
   if(enemyHit&&character.lastDamageResult.healthDamage>0&&character.sportsDrinkState)character.sportsDrinkState.crit*=.5;
+  if(enemyHit&&(taken||deferred>0))for(const listener of playerHitListeners)listener(character,{...character.lastDamageResult,projectile,attacker});
   return taken||deferred>0;
 }
 
@@ -95,6 +107,7 @@ export function applyResolvedPlayerDamage(character,damage){
   const previous = character.hp;
   character.hp = Math.max(0, character.hp - (damage - jacketAbsorbed - absorbed));
   const healthDamage=previous-character.hp;
+  if(healthDamage>0)for(const listener of playerHealthDamageListeners)listener(character,healthDamage);
   const taken = jacketAbsorbed + absorbed + healthDamage;
   character.lastDamageResult={negated:false,healthDamage,shieldDamage:jacketAbsorbed+absorbed};
   if (taken > 0) {
@@ -107,10 +120,11 @@ export function applyResolvedPlayerDamage(character,damage){
 }
 
 /** Heal without exceeding maximum HP; works while invincible. */
-export function healPlayer(character, amount) {
+export function healPlayer(character, amount, {amplify=true}={}) {
   ensurePlayerStats(character);
+  if(character.hp<=0&&!character.invincible)return;
   if (Number.isFinite(amount) && amount > 0) {
-    character.hp = Math.min(character.maxHp, character.hp + Math.floor(amount));
+    character.hp = Math.min(character.maxHp, character.hp + Math.floor(amount*(amplify?healingMultiplier(character):1)));
   }
 }
 
@@ -172,8 +186,8 @@ export function createPlayerStatsTools(getPlayer, onChange) {
       if (action === 'shield-add') changePlayerShield(character, amount);
       if (action === 'shield-remove') changePlayerShield(character, -amount);
       if (action === 'shield-clear') character.shield = 0;
-      if (action === 'heal') healPlayer(character, amount);
-      if (action === 'full-heal') healPlayer(character, character.maxHp);
+      if (action === 'heal') healPlayer(character, amount,{amplify:false});
+      if (action === 'full-heal') healPlayer(character, character.maxHp,{amplify:false});
       if (action === 'preview-crit') showDamageNumber(character, 23, false, 'critical');
       if (action === 'preview-supercrit') showDamageNumber(character, 23, false, 'supercritical');
       if (action === 'reset') {

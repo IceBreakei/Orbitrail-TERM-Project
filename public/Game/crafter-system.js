@@ -1,3 +1,4 @@
+import {crafterGlassPanelsStats,unlockContent,receiptBundleBonuses,receiptCrafterDropChance} from './item-catalog.js';
 import { createPickupReentryGuard } from './pickup-reentry.js';
 import { goldenCrafterChoices, applyGoldenCrafterChoice } from './golden-crafter-rules.js';
 import { getCombatHitbox, segmentHitsBody } from './combat-hitboxes.js';
@@ -75,7 +76,8 @@ export function drawCrafterMarker(context,x,y,width,height,golden=false,pillarHe
 }
 
 /** Run-scoped, non-magnetic Crafter drops and the paused, cancellable upgrade menu. */
-export function createCrafterSystem({getPlayer,canvas,onOpen=()=>{},onChange=()=>{},onResult=()=>{},golden=false,getMinuteTimer=()=>0}) {
+export function createCrafterSystem({getPlayer,canvas,onOpen=()=>{},onChange=()=>{},onResult=()=>{},golden=false,getMinuteTimer=()=>0,random=Math.random}) {
+  let receiptOwner=null,receiptKey=null,freeRemaining=0,freeInterval=0;
   const drops=new Map();let nextId=0,active=null;const reentry=createPickupReentryGuard();
   const toast=document.createElement('div');toast.className='crafter-toast';toast.setAttribute('role','status');toast.hidden=true;canvas.parentElement.append(toast);let toastTimer;
   const icon=new Image();icon.src=crafterSettings.icon.source;
@@ -86,7 +88,11 @@ export function createCrafterSystem({getPlayer,canvas,onOpen=()=>{},onChange=()=
     if(active===null||!drops.has(active))return;
     const result=golden?applyGoldenCrafterChoice(getPlayer(),id):applyCrafterChoice(getPlayer(),id);
     if(!result.consumed){menu.refresh();return;}
-    drops.delete(active);close();onChange();
+    const drop=drops.get(active);
+    drop.usesRemaining=Math.max(0,(drop.usesRemaining??1)-1);
+    if(golden||drop.usesRemaining===0)drops.delete(active);
+    else if(!result.success&&result.message)result.message=result.message.replace('and the Crafter were consumed.','were lost. This Crafter has one use remaining.');
+    close();onChange();
     // Successful upgrades, enhancements and fusions are reflected directly in inventory.
     if(result.success)return;
     onResult(result.message);
@@ -97,18 +103,30 @@ export function createCrafterSystem({getPlayer,canvas,onOpen=()=>{},onChange=()=
   function spawn(x,y) {
     if(drops.size>=(golden?crafterSettings.goldenMaxGround:crafterSettings.maxGround))return false;
     const point=safeDropLanding(x,y);if(!point)return false;
-    const drop={id:++nextId,...point};drops.set(drop.id,drop);return drop;
+    const drop={id:++nextId,...point,usesRemaining:golden?1:crafterGlassPanelsStats(getPlayer()).uses};drops.set(drop.id,drop);if(!golden)unlockContent('receipt-bundle');return drop;
   }
   function roll(enemy,random=Math.random) {
     if(drops.size>=(golden?crafterSettings.goldenMaxGround:crafterSettings.maxGround))return false;
     // Credit Card can later supply this multiplier without changing the base drop chance.
     if(golden&&!goldenCrafterChoices(getPlayer()).length)return false;
-    const chance=golden?goldenCrafterChance(getMinuteTimer()):Math.min(1,crafterSettings.dropChance*Math.max(0,getPlayer().crafterDropMultiplier??1));
+    const chance=golden?goldenCrafterChance(getMinuteTimer()):Math.min(1,receiptCrafterDropChance(getPlayer())*Math.max(0,getPlayer().crafterDropMultiplier??1));
     return random()<chance?spawn(enemy.x,enemy.y):false;
+  }
+  /** Active-play timer survives map clears, stops while unequipped, and honors ground limits. */
+  function updateFreeCrafter(player,delta){
+    if(golden)return;const bonus=receiptBundleBonuses(player);
+    if(receiptOwner!==player){receiptOwner=player;receiptKey=null;freeRemaining=0;freeInterval=0;}
+    if(!bonus.minSeconds){receiptKey=null;freeRemaining=0;freeInterval=0;return;}
+    const key=`${bonus.minSeconds}:${bonus.maxSeconds}`;
+    const interval=()=>bonus.minSeconds+(bonus.maxSeconds-bonus.minSeconds)*Math.max(0,Math.min(1,random()));
+    if(key!==receiptKey){const progress=freeInterval?freeRemaining/freeInterval:1;freeInterval=interval();freeRemaining=freeInterval*progress;receiptKey=key;}
+    freeRemaining-=Math.max(0,Number(delta)||0);
+    while(freeRemaining<=1e-8){const body=getCombatHitbox(player,false);if(!spawn(body.x+80,body.y)){freeRemaining=0;return;}freeInterval=interval();freeRemaining+=freeInterval;}
   }
   /** Walk onto a Crafter to open it; cancellation does not destroy the ground object. */
   function update(player,previous=player,delta=0) {
     if(active!==null)return;
+    updateFreeCrafter(player,delta);
     for(const drop of drops.values()) {
       if(reentry.blocked(drop.id,crafterTouchesPlayer(drop,player,player,crafterSettings.reentryPadding),delta))continue;
       if(crafterTouchesPlayer(drop,player,previous||player)){open(drop);break;}

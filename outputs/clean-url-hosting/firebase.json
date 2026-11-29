@@ -1,0 +1,39 @@
+{
+  "hosting": {
+    "public": "../../public",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "regex": "^/Game/movement(\\.html)?$",
+        "destination": "/",
+        "type": 302
+      },
+      {
+        "regex": "^/Game/movement-optimized(\\.html)?$",
+        "destination": "/",
+        "type": 302
+      },
+      {
+        "regex": "^/project(\\.html)?$",
+        "destination": "/",
+        "type": 302
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/play",
+        "destination": "/Game/movement.html"
+      }
+    ]
+  },
+  "emulators": {
+    "hosting": {
+      "host": "127.0.0.1",
+      "port": 5017
+    },
+    "ui": {
+      "enabled": false
+    }
+  }
+}

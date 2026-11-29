@@ -1,0 +1,16 @@
+Published **Alpha 1.12.0** with Red Packets’ five levels and Super form.
+
+- Pickup-only Credit bonuses and automatic collection, including Luxery Tuning coins.
+- Super grants **1% ATK per 10 pickups for the current run**.
+- Unlock checks **5,000 Credits in the final wallet** after completing a run.
+- Red Packets now supplies Subscriptions’ Stage Mode prerequisite.
+
+Added admin testing. All validation checks passed.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:84-84|note=[Established equipment integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

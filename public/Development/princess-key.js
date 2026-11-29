@@ -67,8 +67,8 @@ export function createPrincessKeyAttack({random=Math.random}={}) {
           if(bullet.hitCount>=bullet.pierceLimit)break;
           if(bullet.age-(bullet.hits.get(enemy.id)??-Infinity)<settings.hitCooldown||!luminousNovaHits(enemy,from,bullet,(bullet.diameter??settings.diameter)*1.8))continue;
           bullet.hits.set(enemy.id,bullet.age);bullet.hitCount++;
-          const hit=rollAttackDamage(player,totalWeaponDamage(player,weapon.id,settings.damageMultiplier,[],{projectileCount:4,hitCooldownFrames:15}),random,{target:enemy,skillAttack:bullet.skillAttack});
-          const landed=damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,damageGroup:'princess-key'}),living=getEnemy(enemy.id);
+          const hit=rollAttackDamage(player,totalWeaponDamage(player,weapon.id,settings.damageMultiplier,[],{projectileCount:4,hitCooldownFrames:15}),random,{target:enemy,weaponId:weapon.id,skillAttack:bullet.skillAttack});
+          const landed=damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,weaponId:weapon.id,canMiss:true,damageGroup:'princess-key'}),living=getEnemy(enemy.id);
           if(landed!==false&&living)applySkillControl(living,Math.cos(bullet.angle)*settings.knockbackSpeed*settings.knockbackSeconds*weaponKnockbackMultiplier(player),
             Math.sin(bullet.angle)*settings.knockbackSpeed*settings.knockbackSeconds*weaponKnockbackMultiplier(player),settings.knockbackSeconds,settings.knockbackSeconds);
         }

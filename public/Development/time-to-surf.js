@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import {timeToSurfSettings,timeToSurfLevelStats,attackTimeFormula,weaponSizeMultiplier} from './game-config.js';
 import {ensureCombatStats,totalWeaponDamage,rollAttackDamage} from './combat-stats.js';
 import {stationaryWeaponIntervalScale} from './tuning-parts.js';
@@ -14,12 +15,12 @@ export function createTimeToSurfAttack({random=Math.random}={}){
   for(const direction of [-1,1]){waves.push({originX:body.x,originY:body.y,x:body.x,y:body.y,age:0,direction,speed:stats.speed,travelWidth:stats.travelWidth*size,size,damageBonuses:stats.damageBonuses,hits:new Map()});shots++;}
  }
  function update(delta,player){const weapon=player.attackSlots?.find(w=>w?.id==='time-to-surf');if(!weapon){reset();return;}if(owner!==player){reset();owner=player;}if(!(delta>0))return;let left=delta,index=null;
-  while(left>1e-8){if(enabled&&cooldown<=1e-8){fire(player,weapon);cooldown=attackTimeFormula(timeToSurfLevelStats(weapon.level).interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),ensureCombatStats(player).hastePercent);}
+  while(left>1e-8){if(enabled&&cooldown<=1e-8){fire(player,weapon);cooldown=attackTimeFormula(timeToSurfLevelStats(weapon.level).interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player));}
    const dt=Math.min(left,1/120,enabled&&cooldown>1e-8?cooldown:1/120);left-=dt;time+=dt;cooldown=Math.max(0,cooldown-dt);
    if(!waves.length)continue;if(!index)index=createEnemySpatialIndex(getAllEnemies(),getEnemyHurtbox);
    for(let i=waves.length-1;i>=0;i--){const w=waves[i],from={x:w.x,y:w.y};w.age+=dt;Object.assign(w,timeToSurfPose(w));const rx=s.width*w.size/2,ry=s.depth*w.size/2;
     for(const enemy of index.querySegment(from,w,Math.max(rx,ry))){if(!getEnemy(enemy.id)||time-(w.hits.get(enemy.id)??-Infinity)<s.hitCooldown-1e-8)continue;const body=getEnemyHurtbox(enemy);if(!segmentHitsBody({...body,rx:body.rx+rx,ry:body.ry+ry},from.x,from.y,w.x,w.y))continue;w.hits.set(enemy.id,time);
-     const base=totalWeaponDamage(player,'time-to-surf',s.damage,w.damageBonuses,{projectileCount:2,hitCooldownFrames:s.hitCooldown*60}),hit=rollAttackDamage(player,base,random,{target:enemy,weaponId:'time-to-surf'});damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,weaponId:'time-to-surf'});
+     const base=totalWeaponDamage(player,'time-to-surf',s.damage,w.damageBonuses,{projectileCount:2,hitCooldownFrames:s.hitCooldown*60}),hit=rollAttackDamage(player,base,random,{target:enemy,weaponId:'time-to-surf'});damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,canMiss:true,weaponId:'time-to-surf'});
     }
     if(w.age>=s.duration-1e-8)waves.splice(i,1);
    }

@@ -136,7 +136,7 @@ export function createNpcTools({ canvas, characters, camera, getPlayer, getPlaye
   let paused = false;
   let step = false;
   // Both backgrounds share one population: switching maps never replaces NPCs.
-  const records = () => getAllEnemies();
+  const records = () => getAllEnemies().filter(enemy=>!enemy.supplyBox);
   const moveKnockback = createKnockbackMover(records, canKnockbackStand);
   const visible = (margin = 160) => records().filter(npc =>
     npc.x >= camera.x - margin && npc.x <= camera.x + canvas.width + margin &&
@@ -171,7 +171,7 @@ export function createNpcTools({ canvas, characters, camera, getPlayer, getPlaye
 
   /** Clone an animation configuration into independent world-space NPC state. */
   function spawn(x, y, options = {}) {
-    if (getAllEnemies().length >= cap) {
+    if (records().length >= cap) {
       feedback.textContent = `Population limit (${cap}) reached. Delete NPCs before spawning more.`;
       return;
     }
@@ -245,7 +245,7 @@ export function createNpcTools({ canvas, characters, camera, getPlayer, getPlaye
       for (let attempt = 0; attempt < (position ? 1 : 30); attempt++) {
         placed = spawn(position ? position.x : camera.x + 140 + Math.random() * Math.max(0, canvas.width - 280),
           position ? position.y : camera.y + 140 + Math.random() * Math.max(0, canvas.height - 280));
-        if (placed || getAllEnemies().length >= cap) break;
+        if (placed || records().length >= cap) break;
       }
       if (!placed) missed++;
     }
@@ -360,7 +360,7 @@ export function createNpcTools({ canvas, characters, camera, getPlayer, getPlaye
       updateWeakTuning(npc,time);
       updateRateUpWindow(npc,time);
       if (npc.spawnArrivalPending) npc.spawnArrivalGrace = Math.max(0,(npc.spawnArrivalGrace ?? 10)-time);
-      if (npc.type === 'midori' && !npc.campaignOverride) npc.movementSpeedMultiplier = midoriSpeed(player, baseMovementSpeed) / baseMovementSpeed;
+      if (npc.type === 'midori' && !npc.campaignOverride) npc.movementSpeedMultiplier = midoriSpeed(player, baseMovementSpeed) / baseMovementSpeed * (npc.masteryStrengthMultiplier??1);
       updateBossCatchup(npc, player, camera, canvas.width, canvas.height, baseMovementSpeed);
       advanceDamageFlash(npc, delta);
       if (npc.animationFrames) npc.gifElapsed = (npc.gifElapsed || 0) + delta * 1000 * (npc.animationSpeed || 1);

@@ -6,19 +6,27 @@ const highlightedGlyphs=new Map();
 
 /** Important EX values/effects use yellow ink, without changing the wording or wrapping. */
 export function statHighlightRanges(text) {
-  return [...text.matchAll(/\d+(?:\.\d+)?\s*(?:%|×|x\b)?|\b(?:seconds?|critical chance|noncritical|stunning|knocking enemies aside|unlimited piercing|stored[- ]charge|ATK)\b/gi)]
+  const ranges=[...text.matchAll(/\d+(?:\.\d+)?\s*(?:%|×|x\b)?|\b(?:seconds?|critical chance|noncritical|stunning|knocking enemies aside|unlimited piercing|stored[- ]charge|ATK)\b/gi)]
     .map(match=>({start:match.index,end:match.index+match[0].length}));
+  const custom=[];
+  if(/Increase regular student spawns/.test(text)){
+    for(const m of text.matchAll(/\d+%/g))custom.push({start:m.index,end:m.index+m[0].length,color:'red'});
+    for(const m of text.matchAll(/1 Credit|every \d+/g)){if(text.includes(' 5% ')?m[0]!=='1 Credit':m[0]==='1 Credit')continue;const number=m[0].match(/\d+/);custom.push({start:m.index+number.index,end:m.index+number.index+number[0].length,color:'green'});}
+  }
+  for(const [phrase,color]of [["Don't do it.",'red'],['Are you sure about this?','yellow']]){const start=text.indexOf(phrase);if(start>=0)custom.push({start,end:start+phrase.length,color});}
+  return [...custom,...ranges];
 }
 
 /** Tint bright glyph ink once and preserve the original dark outline and transparency. */
-function yellowGlyph(image,glyph,variant,character) {
-  const key=`${variant}:${character}`;if(highlightedGlyphs.has(key))return highlightedGlyphs.get(key);
+function yellowGlyph(image,glyph,variant,character,color='yellow') {
+  const key=`${variant}:${character}:${color}`;if(highlightedGlyphs.has(key))return highlightedGlyphs.get(key);
   const tile=document.createElement('canvas');tile.width=glyph.width;tile.height=glyph.height;
   const context=tile.getContext('2d',{willReadFrequently:true});
   context.drawImage(image,glyph.x,glyph.y,glyph.width,glyph.height,0,0,glyph.width,glyph.height);
   const pixels=context.getImageData(0,0,tile.width,tile.height);
   for(let i=0;i<pixels.data.length;i+=4)if(pixels.data[i]>160&&pixels.data[i+1]>160&&pixels.data[i+2]>160) {
-    pixels.data[i]=255;pixels.data[i+1]=225;pixels.data[i+2]=90;
+    const ink=color==='red'?[255,105,115]:color==='green'?[115,255,155]:[255,225,90];
+    pixels.data[i]=ink[0];pixels.data[i+1]=ink[1];pixels.data[i+2]=ink[2];
   }
   context.putImageData(pixels,0,0);highlightedGlyphs.set(key,tile);return tile;
 }
@@ -29,7 +37,7 @@ export function glyphRectangle(character) {
 }
 
 /** Render crisp HUD text from the supplied font sheet, refreshing only on changes. */
-export function createBitmapText(canvas, { scale = 2, outlineOverlap = 1, spaceWidth = 3, fitWidth = null, variant = 'regular', maxWidth = null, wrap = true, highlightStats = false } = {}) {
+export function createBitmapText(canvas, { scale = 2, outlineOverlap = 1, spaceWidth = 3, fitWidth = null, variant = 'regular', maxWidth = null, wrap = true, highlightStats = false, inkColor = null } = {}) {
   canvas.setAttribute('data-bitmap-text','');
   const image = new Image();
   let loaded = false;
@@ -56,19 +64,21 @@ export function createBitmapText(canvas, { scale = 2, outlineOverlap = 1, spaceW
     if (!loaded) return;
     const context = canvas.getContext('2d');
     context.imageSmoothingEnabled = false;
+    let lineStart=0;const highlights=statHighlightRanges(text).filter(range=>highlightStats||range.color);
     lines.forEach((line, row) => {
-      let x = 0,index=0;const highlights=highlightStats?statHighlightRanges(line):[];
+      let x = 0,index=lineStart;
       for (const character of line) {
         if (character !== ' ') {
           const glyph = glyphFor(character);
-          const highlighted=highlights.some(range=>index>=range.start&&index<range.end);
-          const source=highlighted?yellowGlyph(image,glyph,variant,character):image;
+          const highlighted=highlights.find(range=>index>=range.start&&index<range.end)||(inkColor?{color:inkColor}:null);
+          const source=highlighted?yellowGlyph(image,glyph,variant,character,highlighted.color):image;
           context.drawImage(source, highlighted?0:glyph.x, highlighted?0:glyph.y, glyph.width, glyph.height,
             x * scale, (row * lineHeight + glyph.offsetY * sourceScale) * scale, glyph.width * sourceScale * scale, glyph.height * sourceScale * scale);
         }
         x += character === ' ' ? spaceWidth : glyphFor(character).width * sourceScale - outlineOverlap;
         index+=character.length;
       }
+      lineStart+=line.length+1;
     });
   }
 

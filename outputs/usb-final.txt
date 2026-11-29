@@ -1,0 +1,16 @@
+Published **Alpha 1.14.0** with USB.
+
+- **1 / 2 / 3 total revives**; Super grants **5**.
+- Revive prompt restores **50% Max HP** and defeats non-boss enemies.
+- Each Super revive grants **+20% ATK / +10% SPD** for the run.
+- Unlocks after surviving **10 minutes as Plana**; admin testing included.
+
+All **193 tests** pass. Spent charges stay spent when upgrading.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Established equipment integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

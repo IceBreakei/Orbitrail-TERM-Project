@@ -54,7 +54,7 @@ export function createSwipeSkillEffect({random=Math.random}={}){
     candidates.sort((a,c)=>{const x=getEnemyHurtbox(a),y=getEnemyHurtbox(c);return Math.hypot(x.x-from.x,x.y-from.y)-Math.hypot(y.x-from.x,y.y-from.y);});
     for(const enemy of candidates){
      if(!getEnemy(enemy.id))continue;b.hits.set(enemy.id,time);
-     const hit=rollAttackDamage(b.owner,b.damage,random,{target:enemy,weaponId:'swipe',skillAttack:true});
+     const hit=rollAttackDamage(b.owner,b.damage,random,{target:enemy,weaponId:'swipe',skillAttack:true,exAttack:false});
      const landed=damageEnemy(enemy.id,hit.damage,b.owner,hit.type,{canMiss:true,weaponId:'swipe'});if(landed===false)continue;
      b.phaseHits++;b.totalHits++;
      const living=getEnemy(enemy.id);if(living&&random()<swipeSkillSettings.flattenChance)living.flattenedRemaining=swipeSkillSettings.flattenSeconds;

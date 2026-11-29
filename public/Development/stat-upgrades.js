@@ -162,8 +162,8 @@ export const statUpgradeCatalog = [
   },
   {
     "id": "special-cooldown-reduction",
-    "name": "Special Cooldown Reduction",
-    "description": "Reduces the cooldown time of special attack by 3% per level. (Max 15%)",
+    "name": "EX Skill Cooldown Reduction",
+    "description": "Reduces the cooldown time of EX Skills by 3% per level. (Max 15%)",
     "bonusPerRank": 3,
     "maxBonus": 15,
     "maxRank": 5,

@@ -1,0 +1,16 @@
+Published **Alpha 1.15.0** with Analyzed Data.
+
+- Adds **1 full-HP revive**, used after USB charges.
+- Gains **6% ATK per active minute**.
+- Its revive resets that ATK and applies the **50% end-run Credit penalty**; MAX Special Pharmaceuticals negates the Credit loss.
+- Unlocks through a Stage Mode clear with **exactly 3 USB revives**.
+
+All **194 test files** pass. Admin testing included.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Established equipment integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

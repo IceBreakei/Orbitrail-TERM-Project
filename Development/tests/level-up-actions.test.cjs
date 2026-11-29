@@ -9,3 +9,5 @@ console.log('PASS purchased ranks, developer caps, spent uses, simulation locks 
 
 run("p={};pool=[{id:'light',weapon:{weight:1}},{id:'heavy',weapon:{weight:4}}]");assert.equal(run('levelActionChoices(p,pool,()=>.3)[0].id'),'heavy');assert.equal(run('levelActionChoices(p,pool,()=>.1)[0].id'),'light');
 console.log('PASS weighted level-up order honors defined reward weights.');
+
+run("p={shopUnlocks:{},abilityUpgradeRanks:{reroll:1}} ");assert.equal(run("levelActionUses(p,'reroll')"),1);assert.equal(run("levelActionUses(p,'hold')"),0);console.log('PASS account-scoped gameplay uses purchased ranks rather than free developer action caps');

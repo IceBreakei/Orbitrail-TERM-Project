@@ -1,3 +1,4 @@
+import {masteryCertificateBonuses} from './item-catalog.js';
 import { developmentSettings } from './game-config.js';
 import { spawnRateFormula } from './game-config.js';
 import { playtestSpawnSettings } from './game-config.js';
@@ -170,7 +171,7 @@ export function createPlaytestSpawner({ canvas, camera, getStage, spawnEnemy, sl
     const count = visibleEnemyCount(enemies, camera, canvas.width, canvas.height);
     // The weighted cap also applies during event spawn-rate boosts.
     const rate = visible >= playtestSpawnSettings.visibleLimit ? playtestSpawnSettings.crowdedPerSecond
-      : getSpawnRate(adaptiveSpawnRate(enemies, getPlayer(), visible));
+      : getSpawnRate(adaptiveSpawnRate(enemies, getPlayer(), visible))+masteryCertificateBonuses(getPlayer()).spawnRate;
     return { visible, count, rate };
   }
 

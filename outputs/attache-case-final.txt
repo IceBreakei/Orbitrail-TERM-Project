@@ -1,0 +1,16 @@
+Published **Alpha 1.20.0** with Attache Case.
+
+- Earns Credits every **100/75/50px** of physical movement.
+- Grants **20/30/40% SPD**, with **-30% Pick Up Range**.
+- Super: **25px per Credit, +50% SPD**, no penalty.
+- Unlocks by defeating **Sensei**; MAX Special Pharmaceuticals removes the range penalty.
+
+Credit Gain Up and stage multipliers apply; Red Packets and teleports do not. All **200 test files** pass. Admin testing and Super Files included.
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:107-107|note=[Established item integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

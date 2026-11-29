@@ -15,3 +15,9 @@
 - Version source: Development/release-version.json. Major: milestone-scale updates (for example completing all basic weapons). Minor: significant content/features/new weapons. Patch: grouped fixes, balance and small changes.
 - Normally roll 10 accumulated patches into the next minor version (X.Y.9 -> X.(Y+1).0). Use judgment for milestone-based major/minor advancement; major/minor bumps reset lower components. User allows roughly 10-15 patches, with 10 the default.
 - Update the release notes with the version/reason. Do not infer major milestones from the number of minor releases alone.
+
+# Hosting artifact retention
+
+- Keep only the current live deployed build after a successful update. Do not retain superseded live rollback artifacts. The user explicitly requested no additional stored release copies.
+- `firebase.json` runs `node tools/hosting-retention.cjs` after Hosting deploy. It preserves active live/preview channel versions, skips unfinished deployments, and deletes superseded finalized versions only after verifying the current live release. Do not delete the live version before publishing its replacement.
+- Record version/change history in the Memory Activity Log archive and migration notes, rather than keeping old hosted copies. Account data and local Development source are separate and must be preserved.

@@ -1,8 +1,9 @@
+import './Development/button-audio.js';
 import {isAdmin} from './admin-access.js';
 import {signInWithIdentifier} from './username-login.js';
 import {usernameServiceEnabled} from './account-service-config.js';
 import { getFirebaseAuth } from './firebase-client.js';
-import { startGuestSession, endGuestSession } from './guest-session.js';
+import { startGuestSession, endGuestSession, isGuestSession } from './guest-session.js';
 
 // Cache the form elements used by the authentication controls.
 const form = document.querySelector('#auth-form');
@@ -12,7 +13,10 @@ const submit = form.querySelector('[type="submit"]');
 const guestButton = document.querySelector('#continue-as-guest');
 const guestDialog = document.querySelector('#guest-confirmation');
 let registering = false;
+const hostedLanding=document.documentElement?.dataset?.hostedApp==='true';
+const gameEntry=hostedLanding?'/play'+(new URLSearchParams(window.location.search||'').get('seed')==='0'?'?seed=0':''):'project.html';
 const adminLoginRequested=typeof URLSearchParams==='function'&&new URLSearchParams(window.location.search||'').get('admin')==='1';
+if(hostedLanding)window.history?.replaceState(window.history.state,'','/');
 
 
 /** Switch between login and registration, updating fields and button labels. */
@@ -123,7 +127,7 @@ async function handleAuthSubmit(event) {
     password.value = '';
     if(adminLoginRequested&&!isAdmin(auth.currentUser))throw Object.assign(Error('Primary developer login required'),{code:'app/admin-required'});
     endGuestSession();
-    window.location.assign(adminLoginRequested?'Development/index.html':'project.html');
+    window.location.assign(adminLoginRequested?'Development/index.html':gameEntry);
   } catch (error) {
     message.textContent = getAuthErrorMessage(error);
   } finally {
@@ -148,7 +152,7 @@ guestDialog.addEventListener('close', () => {
   if (guestDialog.returnValue !== 'continue') return;
   try {
     startGuestSession();
-    window.location.assign('project.html');
+    window.location.assign(gameEntry);
   } catch {
     message.textContent = 'Guest access needs session storage. Allow it in your browser and try again.';
   }
@@ -166,3 +170,17 @@ guestDialog.addEventListener('contextmenu', event => event.preventDefault());
 if(usernameServiceEnabled){document.querySelector('#email').type='text';document.querySelector('label[for="email"]').textContent='Email or username';}
 
 if(adminLoginRequested){document.querySelector('#form-title').textContent='Developer sign-in';document.querySelector('#form-description').textContent='Sign in with your main developer account to open Development.';document.querySelector('#switch-mode').hidden=true;document.querySelector('#switch-prompt').hidden=true;guestButton.hidden=true;}
+
+/** A root refresh restores only the account/guest session; active runs are never resumed. */
+async function restoreHostedEntry(){
+ if(!hostedLanding||adminLoginRequested)return;
+ let forceSignIn=false;try{forceSignIn=sessionStorage.getItem('orbitrail.force-sign-in')==='1';sessionStorage.removeItem('orbitrail.force-sign-in');}catch{}
+ if(forceSignIn)return;
+ if(isGuestSession()){window.location.replace(gameEntry);return;}
+ try{
+  const {auth,sdk}=await getFirebaseAuth();
+  let stop;const user=await new Promise(resolve=>{stop=sdk.onAuthStateChanged(auth,resolve,()=>resolve(null));});stop?.();
+  if(user&&!submit.disabled)window.location.replace(gameEntry);
+ }catch{} // An unavailable session leaves the normal sign-in form usable.
+}
+if(hostedLanding){const restoration=restoreHostedEntry();window.pageLoading?.track(restoration);}

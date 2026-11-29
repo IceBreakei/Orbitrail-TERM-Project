@@ -1,3 +1,5 @@
+import {lemonadeDamageMultiplier} from './item-catalog.js';
+import {totalHastePercent} from './combat-stats.js';
 import {applyPoison} from './poison-status.js';
 import {damageRules} from './game-config.js';
 import { beanBagBombSettings, beanBagBombLevelStats, attackTimeFormula, weaponSizeMultiplier } from './game-config.js';
@@ -27,7 +29,7 @@ export function createBeanBagBombAttack({random=Math.random}={}){
   }
  }
  function cast(player,angle=0,viewport=null){const weapon=player.attackSlots?.find(w=>w?.id==='bean-bag-bomb');if(!weapon)return false;if(owner!==player){reset();owner=player;}const body=getCombatHitbox(player,false),stats=beanBagBombLevelStats(weapon.level),distance=Math.min(400,Math.max(180,(viewport?.width||1000)*.3));bombs.push({exSkill:true,x:body.x,y:body.y,fromX:body.x,fromY:body.y,toX:body.x+Math.cos(angle)*distance,toY:body.y+Math.sin(angle)*distance,age:0,flight:Math.max(.3,distance/s.speed),radius:stats.radius*weaponSizeMultiplier(player)*3,damageBonuses:stats.damageBonuses,count:1});shots++;return true;}
- function nuclearHit(enemy,bomb,player,multiplier){const base=totalWeaponDamage(player,'bean-bag-bomb',s.damage,bomb.damageBonuses,{projectileCount:1,hitCooldownFrames:s.hitCooldown*60}),hit=rollAttackDamage(player,base,random,{target:enemy,weaponId:'bean-bag-bomb',damageMod:multiplier,skillAttack:true});if(damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,weaponId:'bean-bag-bomb',skillAttack:true})!==false)applyPoison(enemy,player,damageRules.baseScale*base,10);}
+ function nuclearHit(enemy,bomb,player,multiplier){const base=totalWeaponDamage(player,'bean-bag-bomb',s.damage,bomb.damageBonuses,{projectileCount:1,hitCooldownFrames:s.hitCooldown*60}),hit=rollAttackDamage(player,base,random,{target:enemy,weaponId:'bean-bag-bomb',damageMod:multiplier,skillAttack:true});if(damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,canMiss:true,weaponId:'bean-bag-bomb',skillAttack:true})!==false)applyPoison(enemy,player,damageRules.baseScale*base*lemonadeDamageMultiplier(player,'bean-bag-bomb',true),10);}
  function explode(bomb,player){
   explosions.push({x:bomb.x,y:bomb.y,radius:bomb.radius,age:0});
   if(bomb.exSkill)shockwaves.push({...bomb,age:0,maxRadius:bomb.radius*3,hits:new Set()});
@@ -36,14 +38,14 @@ export function createBeanBagBombAttack({random=Math.random}={}){
    if(distance>bomb.radius+extent)continue;
    if(bomb.exSkill){nuclearHit(enemy,bomb,player,5);continue;}
    const hit=rollAttackDamage(player,totalWeaponDamage(player,'bean-bag-bomb',s.damage,bomb.damageBonuses,{projectileCount:bomb.count,hitCooldownFrames:s.hitCooldown*60}),random,{target:enemy,weaponId:'bean-bag-bomb'});
-   damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true});
+   damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,weaponId:'bean-bag-bomb',canMiss:true});
   }
  }
  function update(delta,player,viewport=null){
   const weapon=player.attackSlots?.find(w=>w?.id==='bean-bag-bomb');if(!weapon){reset();return;}
   if(owner!==player){reset();owner=player;}if(!(delta>0))return;
   let left=delta;while(left>1e-8){
-   if(enabled&&cooldown<=1e-8){launch(player,weapon,viewport);cooldown=attackTimeFormula(beanBagBombLevelStats(weapon.level).interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),ensureCombatStats(player).hastePercent);}
+   if(enabled&&cooldown<=1e-8){launch(player,weapon,viewport);cooldown=attackTimeFormula(beanBagBombLevelStats(weapon.level).interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player));}
    const step=Math.min(left,1/60,enabled&&cooldown>1e-8?cooldown:1/60);left-=step;cooldown=Math.max(0,cooldown-step);
    for(let i=explosions.length-1;i>=0;i--){explosions[i].age+=step;if(explosions[i].age>=artilleryExplosionDuration)explosions.splice(i,1);}
    for(let i=shockwaves.length-1;i>=0;i--){const wave=shockwaves[i];wave.age+=step;const radius=wave.maxRadius*Math.min(1,wave.age/1.2);for(const enemy of getAllEnemies()){if(!(enemy.hp>0)||wave.hits.has(enemy.id))continue;const body=getEnemyHurtbox(enemy),distance=Math.hypot(body.x-wave.x,body.y-wave.y);if(distance>radius+Math.max(body.rx,body.ry))continue;wave.hits.add(enemy.id);nuclearHit(enemy,wave,player,2);}if(wave.age>=1.2-1e-8)shockwaves.splice(i,1);}

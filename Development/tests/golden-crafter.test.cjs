@@ -20,3 +20,5 @@ assert.equal(run('player.attackSlots[0].synergyTopWeaponId'),'luminous-nova');
 run('player.attackSlots=[{id:"aris-laser",level:7,maxedOrder:1},{id:"luminous-nova",maxLevel:7,level:7,maxedOrder:2}];applyGoldenCrafterChoice(player,goldenCrafterChoices(player)[0].id)');
 assert.equal(run('player.attackSlots[0].synergyTopWeaponId'),'aris-laser');
 console.log('PASS: first MAX weapon determines the top crossed icon layer regardless of inventory order.');
+
+run('player.synnergyBan=true');assert.equal(run('goldenCrafterChoices(player).length'),0);run('player.synnergyBan=false');console.log('PASS Synnergy Ban blocks fusion eligibility');

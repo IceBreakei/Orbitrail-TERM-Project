@@ -1,0 +1,1 @@
+Published **Alpha 1.6.1**. Updated the terminology to **EX Skills**, including **Unlock EX Skills** and **EX Skill Cooldown Reduction**. Existing purchased unlocks remain intact.

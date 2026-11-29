@@ -5,10 +5,10 @@ for(const file of ['movement.js','movement-optimized.js']) {
  const b=s.indexOf('\n}\n',a);
  const tail=s.slice(a,b);
  for(const selectedBoss of [false,true]) for(const map of ['first','second','third','fourth']) {
-  const c=vm.createContext({character:{boss:true,x:100,y:-120},characters:{plana:{}},selected:'plana',isBossEnemy:c=>c.boss,currentMap:map});
+  const c=vm.createContext({character:{boss:true,x:100,y:-120},characters:{plana:{}},selected:'plana',previousX:100,previousY:-120,attacheCase:{recordMovement(){}},isBossEnemy:c=>c.boss,currentMap:map});
   if(selectedBoss)c.characters.plana=c.character;
   // All map/collision dependencies are intentionally absent: bosses must exit before accessing them.
-  vm.runInContext('(function(){'+tail+'})()',c);
+  vm.runInContext('(function(){try{'+tail+'})()',c);
   assert.equal(c.character.y,-120);
  }
 }

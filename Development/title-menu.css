@@ -148,3 +148,33 @@
 .account-card{max-height:88%;overflow-y:auto;scrollbar-color:#7bdeff #0a344e}.account-card [data-account-editor]{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;margin:1.5cqw 0}.account-card [data-account-editor][hidden]{display:none!important}.account-card form{display:flex;flex-direction:column;align-items:stretch;gap:.5cqw;padding:1cqw;border:1px solid #80ceeb66;background:#082b4680}.account-card h2{margin:0 0 .5cqw}.account-card label{display:block}.account-card input{width:100%;min-width:0;box-sizing:border-box;background:#062840;color:#effbff;border:1px solid #7bcbea;padding:.55cqw;font:1.4cqw system-ui;border-radius:0}.account-card input:focus-visible{outline:2px solid #8aeaff}.account-card .account-danger{border:1px solid #ff98ad88;background:#4d1b3266;padding:1cqw}.account-card .account-danger summary{cursor:pointer}.account-card .account-danger p{line-height:1.5;font-size:1.3cqw}.account-card .account-danger button{border-color:#ff9bb5;color:#ffe3eb}.account-card [data-account-username-help] canvas{height:auto!important;max-width:100%}.account-card button:disabled{opacity:.45;cursor:not-allowed}.account-card h2 canvas{height:1.8cqw!important}.account-card label canvas{height:1.3cqw!important}
 
 .account-setting-toggles{display:grid;gap:.7cqw;margin-top:1cqw}.account-setting-toggles label{display:flex;align-items:center;gap:.6cqw;cursor:pointer}.title-settings .account-setting-toggles input,.pause-settings .account-setting-toggles input{width:1.5cqw;height:1.5cqw;margin:0;flex-shrink:0;accent-color:#48dcff}.account-setting-toggles canvas{background:transparent!important;max-width:100%;height:auto!important}.title-settings{width:30%;box-sizing:border-box;max-height:65%;overflow-y:auto}
+.achievement-list-view{position:absolute;inset:0;z-index:2}
+.achievement-list-view[hidden]{display:none!important}
+.show-achievement-list>h1,.show-achievement-list>nav,.show-achievement-list>footer{visibility:hidden}
+.achievement-list-view .achievement-heading{position:absolute;top:3%;left:0;right:0;margin:0;display:flex;justify-content:center}
+.simulated-screen .achievement-heading canvas{width:auto!important;height:3.2cqw!important;max-width:70%;background:transparent}
+.achievement-totals{position:absolute;right:1%;top:2%;padding:1cqw;background:#001329aa;display:grid;gap:.45cqw}
+.simulated-screen .achievement-totals canvas{width:auto!important;height:1.15cqw!important;background:transparent}
+.achievement-category{position:absolute;top:12%;left:33%;width:34%;height:4.2cqw;display:flex;align-items:center;gap:1cqw}
+.achievement-category-label{background:#eafbff;flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;border:1px solid #9ee7ff}
+.simulated-screen .achievement-category-label canvas{width:auto!important;max-width:94%;height:1.45cqw!important;background:transparent}
+.achievement-list-view button.achievement-category-arrow{width:2cqw;height:3cqw;padding:0;background:transparent;border:0;clip-path:none}
+.achievement-scroll{position:absolute;left:22%;right:22%;top:24%;bottom:7%;overflow-y:auto;overflow-x:hidden;padding:.5cqw 1.2cqw .5cqw .5cqw;scrollbar-color:#d8faff #123047;scrollbar-width:thin;overscroll-behavior:contain}
+.achievement-scroll::-webkit-scrollbar{width:.75cqw;background:#123047}
+.achievement-scroll::-webkit-scrollbar-thumb{background:linear-gradient(#efffff,#8ceaff);border:2px solid #123047}
+.achievement-row{display:flex;align-items:center;gap:.8cqw;min-height:6.5cqw;margin-bottom:.7cqw;padding:.6cqw;background:#001025c4;box-sizing:border-box;transition:transform .14s,background .14s;border:1px solid transparent;outline:none}
+.achievement-row.selected,.achievement-row:hover,.achievement-row:focus-visible{background:#12334ddc;border-color:#88ecff;transform:scale(1.015)}
+.achievement-symbol,.achievement-reward{flex:0 0 4.4cqw;width:4.4cqw;height:4.4cqw;position:relative;display:flex;align-items:center;justify-content:center;border:2px solid #b6c6d3;background:#00101c88;box-sizing:border-box}
+.achievement-symbol img,.achievement-reward canvas.armory-icon{width:100%!important;height:100%!important;object-fit:contain;background:transparent}
+.simulated-screen .achievement-symbol canvas{width:auto!important;height:3cqw!important;max-width:90%;background:transparent}
+.achievement-copy{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.achievement-copy h3{margin:0 0 .4cqw;padding:0 0 .3cqw;border-bottom:1px solid #d5e8ef}
+.simulated-screen .achievement-copy h3 canvas{width:auto!important;max-width:100%;height:1.25cqw!important;background:transparent}
+.simulated-screen .achievement-objective canvas{width:auto!important;max-width:100%;height:auto!important;max-height:3.5cqw;background:transparent}
+.achievement-status{position:absolute;right:-.4cqw;bottom:-.5cqw;font:bold 1.7cqw Arial;filter:drop-shadow(0 1px 2px #000)}
+.achievement-status.complete{color:#60ef72;font-size:4cqw;line-height:1}
+.achievement-list-view button.achievement-back{position:absolute;left:2%;top:30%;width:9%;height:3.5cqw;padding:.4cqw}
+.achievement-list-view button:hover,.achievement-list-view button:focus-visible{transform:scale(1.05)}
+.simulated-screen .achievement-list-view button canvas{height:1.3cqw!important}
+.achievement-list-view .achievement-help{bottom:1.5%;right:2%}
+@media(prefers-reduced-motion:reduce){.achievement-row{transition:none}}

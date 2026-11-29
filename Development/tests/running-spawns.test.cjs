@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const source=name=>fs.readFileSync(`Development/${name}.js`,'utf8').replace(/^import .*;\r?\n/gm,'').replace(/^export \{.*\} from .*;\r?\n/gm,'').replaceAll('export ','');
 const c=vm.createContext({isBossEnemy:()=>false});
-vm.runInContext(source('game-config')+source('playtest-spawner'),c);
+vm.runInContext(source('game-config')+source('item-catalog')+source('playtest-spawner'),c);
 const run=s=>vm.runInContext(s,c);
 run('var router=createRunningSpawnRouter(), log=[];');
 // 8 arrivals per second for ten seconds while running right.
@@ -35,3 +35,5 @@ run('var elites=Array.from({length:17},()=>({x:100,y:100,elite:true}));');
 assert.equal(run('visibleEnemySlots(elites,{x:0,y:0},1280,720)'),51);
 assert.equal(run('adaptiveSpawnRate(elites,{x:100,y:100},51)'),2);
 console.log('PASS: elite visible-slot weighting, offscreen exclusion and crowded slowdown.');
+
+c.document={querySelector:()=>({addEventListener(){},setAttribute(){}})};run('offscreenSpawnSides=()=>["left"];offscreenSpawnPoint=()=>({x:-100,y:0})');for(const [rank,cap,expected]of [[0,99,1],[2,99,3],[5,2,2]]){let count=0;c.spawnOptions={canvas:{width:800,height:600},camera:{x:0,y:0},getStage:()=>({axis:'horizontal',availableSides:['left']}),spawnEnemy:()=>{count++;return true},slotsRemaining:()=>cap-count,onBatch(){},getEnemies:()=>[],getPlayer:()=>({x:0,y:0,customerServiceSpawns:rank}),getSpawnRate:()=>100};const spawner=run('createPlaytestSpawner(spawnOptions)');spawner.setRunning(true);spawner.update(.1,{x:0,y:0});assert.equal(count,expected);}console.log('PASS Customer Service adds mobs to actual arrivals and respects crowd capacity');

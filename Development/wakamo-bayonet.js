@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import {wakamoBayonetSettings,wakamoBayonetLevelStats,attackTimeFormula,weaponSizeMultiplier,weaponKnockbackMultiplier} from './game-config.js';
 import {ensureCombatStats,totalWeaponDamage,rollAttackDamage} from './combat-stats.js';
 import {stationaryWeaponIntervalScale} from './tuning-parts.js';
@@ -17,7 +18,7 @@ export function createWakamoBayonetAttack({random=Math.random}={}){
  function update(delta,player){const weapon=player.attackSlots?.find(w=>w?.id==='wakamo-bayonet');if(!weapon){reset();return;}if(owner!==player){reset();owner=player;}if(!(delta>0))return;if(player.bayonetChargeActive){swing=null;combo=null;cooldown=Math.max(0,cooldown-delta);return;}let left=delta;
   while(left>1e-8){const stats=wakamoBayonetLevelStats(weapon.level),reach=s.range*stats.size*weaponSizeMultiplier(player);
    if(enabled&&!swing&&combo&&time>=combo.at-1e-8){const target=closest(player,reach);if(target)strike(player,combo.stats,target,true);combo=null;}
-   if(enabled&&!swing&&!combo&&cooldown<=1e-8){const target=closest(player,reach);if(target){strike(player,stats,target);cooldown=attackTimeFormula(stats.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),ensureCombatStats(player).hastePercent);if(stats.count===2)combo={at:time+s.comboDelay,stats};}}
+   if(enabled&&!swing&&!combo&&cooldown<=1e-8){const target=closest(player,reach);if(target){strike(player,stats,target);cooldown=attackTimeFormula(stats.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player));if(stats.count===2)combo={at:time+s.comboDelay,stats};}}
    const dt=Math.min(left,1/120);left-=dt;time+=dt;cooldown=Math.max(0,cooldown-dt);
    for(const [id,last]of hits)if(time-last>2)hits.delete(id);
    if(!swing)continue;const previous=bayonetSwingAngle(swing.aim,swing.age,swing.reverse);swing.age+=dt;const angle=bayonetSwingAngle(swing.aim,swing.age,swing.reverse),origin=getCombatHitbox(player,false);

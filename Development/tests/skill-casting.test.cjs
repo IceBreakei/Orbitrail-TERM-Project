@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '..');
 const source = name => fs.readFileSync(path.join(root, name + '.js'), 'utf8')
   .replace(/^import .*;\r?\n/gm, '').replace(/^export \{.*\} from .*;\r?\n/gm, '').replaceAll('export ', '');
 const context = vm.createContext({});
-vm.runInContext(source('game-config') + source('skill-cast-state') + source('skill-drawing'), context);
+vm.runInContext(source('game-config') + source('item-catalog') + source('skill-cast-state') + source('skill-drawing'), context);
 const run = code => vm.runInContext(code, context);
 run("var weapon={icon:'test.png'};var owner={attackSlots:[weapon]};var submitted=[];var cast=createSkillCastState(job=>submitted.push(job))");
 assert.equal(run('cast.begin(owner,weapon)'), true);
@@ -86,3 +86,5 @@ assert.equal(run("undecided.resolve(undecided.token,{valid:false,label:'uncertai
 assert.equal(run('undecidedSkills.attackSlots.some(w=>w.skillCooldownRemaining>0)'),false);
 assert.equal(run('undecided.phase'),'idle');
 console.log('PASS: ambiguous/explicitly invalid results cannot apply a cooldown even with a high score.');
+
+run("var reducedWeapon={icon:'a',successCooldown:100};var reducedOwner={attackSlots:[reducedWeapon],shopCooldownMultiplier:.85};var reduced=createSkillCastState();reduced.begin(reducedOwner,reducedWeapon);reduced.addInk(100);reduced.update(5)");assert.equal(run("reduced.resolve(reduced.token,{label:'umbrella',score:1,weapon:reducedWeapon})"),true);assert.equal(run('reducedWeapon.skillCooldownRemaining'),85);console.log('PASS purchased special cooldown reduction affects the actual cast timer');

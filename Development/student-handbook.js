@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import { strictRulesSettings } from './game-config.js';
 import { studentHandbookSettings, studentHandbookLevelStats, attackTimeFormula, weaponSizeMultiplier, weaponKnockbackMultiplier } from './game-config.js';
 import { ensureCombatStats, totalWeaponDamage, rollAttackDamage } from './combat-stats.js';
@@ -37,7 +38,7 @@ export function createStudentHandbookAttack({random=Math.random}={}){
   if(owner!==player){reset();owner=player;}if(!(delta>0))return;
   let left=delta,index=null;
   while(left>1e-8){
-   if(enabled&&exRemaining<=1e-8&&cooldown<=1e-8){fire(player,weapon,angle);cooldown=Math.max(s.minimumInterval,attackTimeFormula(s.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),ensureCombatStats(player).hastePercent));}
+   if(enabled&&exRemaining<=1e-8&&cooldown<=1e-8){fire(player,weapon,angle);cooldown=Math.max(s.minimumInterval,attackTimeFormula(s.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player)));}
    const dt=Math.min(left,1/120,enabled&&cooldown>1e-8?cooldown:1/120);left-=dt;time+=dt;cooldown=Math.max(0,cooldown-dt);exRemaining=Math.max(0,exRemaining-dt);
    for(let i=fadingTrails.length-1;i>=0;i--){ageTrail(fadingTrails[i].trail,dt);if(!fadingTrails[i].trail.length)fadingTrails.splice(i,1);}
    if(!books.length)continue;if(!index)index=createEnemySpatialIndex(getAllEnemies(),getEnemyHurtbox);
@@ -56,7 +57,7 @@ export function createStudentHandbookAttack({random=Math.random}={}){
     for(const enemy of candidates){
      if(!getEnemy(enemy.id))continue;b.hits.set(enemy.id,time);
      const hit=rollAttackDamage(player,totalWeaponDamage(player,'student-handbook',s.damage,b.damageBonuses,{projectileCount:b.count,hitCooldownFrames:s.hitCooldown*60}),random,{target:enemy,weaponId:'student-handbook',damageMod:b.damageMultiplier,skillAttack:b.exSkill});
-     if(damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true,weaponId:'student-handbook'})===false)continue;
+     if(damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,canMiss:true,weaponId:'student-handbook'})===false)continue;
      b.hitsLeft--;const target=getEnemy(enemy.id);
      if(target){const body=getEnemyHurtbox(target),direction=Math.atan2(body.y-center.y,body.x-center.x),distance=s.knockbackSpeed*s.knockbackSeconds*weaponKnockbackMultiplier(player)*b.knockbackMultiplier;
       const motion=beginKnockback(target,Math.cos(direction)*distance,Math.sin(direction)*distance,s.knockbackSeconds);

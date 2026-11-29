@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const c=vm.createContext({});
-vm.runInContext(fs.readFileSync('Development/tuning-parts.js','utf8').replaceAll('export ',''),c);const run=s=>vm.runInContext(s,c);
+vm.runInContext(fs.readFileSync('Development/item-catalog.js','utf8').replaceAll('export ',''),c);vm.runInContext(fs.readFileSync('Development/tuning-parts.js','utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ',''),c);const run=s=>vm.runInContext(s,c);
 run('var p={label:"Plana",tuningParts:createTuningRun()};');
 for(const [level,reverse] of [[1,true],[2,false],[3,true]]){
  run(`p.tuningParts.equipped[0]={id:"reverse-tuning",level:${level}}`);

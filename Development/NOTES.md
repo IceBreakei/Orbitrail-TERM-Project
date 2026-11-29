@@ -105,7 +105,7 @@ Growth is deferred. Do not enable it, add purchase controls, or expand its imple
 
 
 
-Growth applies to a character's main weapon and special attack. It adds flat damage per in-game character level, despite its percentage wording.
+Growth applies to a character's main weapon and EX Skill. It adds flat damage per in-game character level, despite its percentage wording.
 
 
 
@@ -1127,7 +1127,7 @@ Weapon Tuning:weight1,Souvenir Doll.png,sell50/100/150Credits. Level1/2/3 adds a
 Weak Tuning:weight4,Souvenir Doll.png,sell50/100/150Credits. On accepted starting-weapon hits:20/25/30% chance to apply3s ATK reduction20/25/30% and DEF reduction5/7/10%. Successful reapplication refreshes duration. ATK multiplies outgoing contact and boss attack damage without permanently modifying base ATK;existing attack multipliers remain multiplicative. DEF is a separate additive entry alongside existing bonusDamageTakenPercent debuffs,benefiting all incoming attacks against that enemy. No independent hard-defense stat is added. Main/EX/inherited explosive andCold on-hit paths supported. Weapon Tuning icon changed to Expo Souvenirs.png per user;its tradeoff effect remains unchanged. Catalog/adminspawn enabled.
 
 Reserved Ability Upgrades (user explicitly requested data only; no implementation until further directives): definitions in ability-upgrades.js, enabled:false, not imported by gameplay or UI. Prices by rank / total:
-Special Attack:500 /500. Future secondary button defaultX;no binding added.
+Unlock EX Skills:500 /500. EX Skills use weapon drawing patterns.
 Growth:500,10000,50000 /60500. Supplied description1% main weapon/Special damage per game level;existing Growth formula notes remain available,shop purchase/unlock not implemented here.
 Reroll:2500,5000,7500,10000,12500,15000,17500,20000,22500,25000 /137500.
 Eliminate:same costs /137500.

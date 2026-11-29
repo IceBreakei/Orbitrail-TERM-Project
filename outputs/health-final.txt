@@ -1,0 +1,13 @@
+Published **Alpha 1.9.0** with Mysterious Health Goods’ three levels and Super form, unlocked by default.
+
+Kill healing shares the **0.2-second cooldown**. The low-HP heal checks **after damage** and cannot revive lethal hits. Added rewards, upgrades, and admin testing.
+
+**187 test files passed.**
+
+<oai-mem-citation>
+<citation_entries>
+MEMORY.md:84-84|note=[Established equipment integration points and armory order]
+</citation_entries>
+<rollout_ids>
+</rollout_ids>
+</oai-mem-citation>

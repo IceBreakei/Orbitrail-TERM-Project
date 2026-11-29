@@ -1,3 +1,4 @@
+import {totalHastePercent} from './combat-stats.js';
 import { weaponSizeMultiplier, weaponKnockbackMultiplier } from './game-config.js';
 import {stationaryWeaponIntervalScale} from './tuning-parts.js';
 import {startingWeaponAim} from './tuning-parts.js';
@@ -10,7 +11,7 @@ import { applySkillControl } from './enemy-control.js';
 
 /** Equip Kei's automatic weapon and its independent aura EX skill. */
 export function createLuminousNovaWeapon() {
-  return {id:'luminous-nova',name:'Luminous Nova',level:1,maxLevel:luminousNovaSettings.maxLevel,
+  return {id:'luminous-nova',attackType:'Ranged',ranged:true,name:'Luminous Nova',level:1,maxLevel:luminousNovaSettings.maxLevel,
     icon:'../sprites/attacks/Weapon_Icon_Kei.png',iconRotation:-45,exSkill:true};
 }
 export function getLuminousNova(player) {return player.attackSlots?.find(weapon=>weapon?.id==='luminous-nova');}
@@ -27,7 +28,7 @@ export function luminousNovaLevelStats(player) {
 export function rollLuminousNovaDamage(player,random=Math.random,target) {
   const stats=luminousNovaLevelStats(player);
   return rollAttackDamage(player,totalWeaponDamage(player,'luminous-nova',luminousNovaSettings.damageMultiplier,
-    [(stats.damageMultiplier-1)*100],{projectileCount:stats.fireRate,hitCooldownFrames:10}),random,{target});
+    [(stats.damageMultiplier-1)*100],{projectileCount:stats.fireRate,hitCooldownFrames:10}),random,{target,weaponId:'luminous-nova'});
 }
 
 /** Sweep the spherical head so fast plasma rounds cannot tunnel past enemies. */
@@ -66,7 +67,7 @@ export function createLuminousNovaAttack({random=Math.random}={}) {
         if(bullet.age-(bullet.hits.get(enemy.id)??-Infinity)<s.hitCooldown-1e-8||!luminousNovaHits(enemy,from,bullet,(bullet.diameter??s.bulletDiameter)/2*s.bloomRadiusScale))continue;
         bullet.hits.set(enemy.id,bullet.age); // A missed hit cannot retry every frame.
         const hit=rollLuminousNovaDamage(player,random,enemy);
-        const landed=damageEnemy(enemy.id,hit.damage,player,hit.type,{canMiss:true});
+        const landed=damageEnemy(enemy.id,hit.damage,player,hit.type,{noncriticalDamage:hit.noncriticalDamage,weaponId:'luminous-nova',canMiss:true});
         const living=getEnemy(enemy.id);
         if(landed!==false&&living&&luminousNovaLevelStats(player).knockback) {
           const distance=s.knockbackSpeed*s.knockbackSeconds*weaponKnockbackMultiplier(player);
@@ -88,7 +89,7 @@ export function createLuminousNovaAttack({random=Math.random}={}) {
     while(remaining>1e-8) {
       if(cooldown<=1e-8) {
         fire(player,aim);
-        cooldown=attackTimeFormula(luminousNovaLevelStats(player).interval*stationaryScale,ensureCombatStats(player).hastePercent);
+        cooldown=attackTimeFormula(luminousNovaLevelStats(player).interval*stationaryScale,totalHastePercent(player));
       }
       const step=Math.min(remaining,cooldown,s.hitCooldown/2);
       advance(step,player);cooldown=Math.max(0,cooldown-step);remaining-=step;
