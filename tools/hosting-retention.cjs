@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const quiet={skipLog:{reqBody:true,resBody:true}};
 async function retainCurrentHostingVersion(api,site='orbitrail'){
- if(site!=='orbitrail')throw Error('Unexpected Hosting site');
+ if(!['orbitrail','orbitrail-c6ff3'].includes(site))throw Error('Unexpected Hosting site');
  const livePath=`/sites/${site}/channels/live`;
  const current=(await api.get(livePath,quiet)).body.release?.version?.name;
  if(!current?.startsWith(`sites/${site}/versions/`))throw Error('Cannot identify current live version; no deletion performed');
@@ -21,7 +21,7 @@ async function retainCurrentHostingVersion(api,site='orbitrail'){
  const deleted=[];
  for(const version of versions){
   if(version.status!=='FINALIZED'||protectedVersions.has(version.name))continue;
-  if(!/^sites\/orbitrail\/versions\/[a-zA-Z0-9_-]+$/.test(version.name))throw Error('Unexpected version target');
+  if(!new RegExp('^sites/'+site+'/versions/[a-zA-Z0-9_-]+$').test(version.name))throw Error('Unexpected version target');
   const active=(await api.get(livePath,quiet)).body.release?.version?.name;
   if(active!==current)throw Error('Concurrent live release detected; cleanup stopped');
   await api.delete('/'+version.name,quiet);deleted.push(version.name);
@@ -37,8 +37,9 @@ async function main(){
  if(!base)throw Error('Cannot locate Firebase CLI library. Set FIREBASE_TOOLS_PATH to its package directory.');
  const {configstore}=require(path.join(base,'lib/configstore')),{requireAuth}=require(path.join(base,'lib/requireAuth')),{Client}=require(path.join(base,'lib/apiv2'));
  await requireAuth({project:'orbitrail-c6ff3',user:configstore.get('user'),tokens:configstore.get('tokens')});
- const result=await retainCurrentHostingVersion(new Client({urlPrefix:'https://firebasehosting.googleapis.com',apiVersion:'v1beta1'}));
- const out=path.join(__dirname,'../outputs');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'hosting-retention-result.json'),JSON.stringify(result,null,2)+'\n');
+ const site=process.argv[2]||'orbitrail';
+ const result=await retainCurrentHostingVersion(new Client({urlPrefix:'https://firebasehosting.googleapis.com',apiVersion:'v1beta1'}),site);
+ const out=path.join(__dirname,'../outputs');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,site==='orbitrail'?'hosting-retention-result.json':'hosting-retention-legacy-result.json'),JSON.stringify(result,null,2)+'\n');
  console.log(`Hosting retention: ${result.retained.length} active version(s), removed ${result.deleted.length} superseded version(s).`);
 }
 module.exports={retainCurrentHostingVersion};

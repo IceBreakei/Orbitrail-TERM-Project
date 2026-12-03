@@ -19,3 +19,5 @@ assert.equal(stat('ATK',{combatStats:{atkPercent:0}}),'+0%');
 assert.equal(stat('HP',{hp:70,maxHp:70}),'70/70');
 assert.equal(stat('CRT',{combatStats:{critPercent:10},equipmentSlots:[{id:'malkuth-hat',level:1}]}),'0%');
 console.log('PASS shared panel shows character base ATK/SPD plus bonuses, signed penalties, HP and item crit changes.');
+
+assert.equal(display({combatStats:{critPercent:10},attackSlots:[{id:'snow-queen-nagusa'}]}),'30%');assert.equal(display({combatStats:{critPercent:10},attackSlots:[]}),'10%');console.log('PASS Snow Queen global20Crit appears and disappears with equipped weapon');

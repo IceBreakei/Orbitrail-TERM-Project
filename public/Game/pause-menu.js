@@ -68,7 +68,7 @@ export function createPauseMenu({ canvas, getPlayer, releaseControls, onPause = 
         const angle=(index===0?45:index===4?0:-45)*Math.PI/180,extent=(crop.width+crop.height)/Math.SQRT2,scale=86/extent;
         const context=icon.getContext('2d');context.save();context.translate(48,48);if(index===11)context.scale(-1,1);context.rotate(angle);
         context.drawImage(image,crop.x,crop.y,crop.width,crop.height,-crop.width*scale/2,-crop.height*scale/2,crop.width*scale,crop.height*scale);context.restore();
-      };image.src=iconSources[index];
+      };image.src=divider.dataset?.weapon==='senseis-fury'?'../sprites/attacks/Senseis Fury.png':divider.dataset?.weapon==='cleaning-and-clearing'?'../sprites/attacks/C_26C_Icon.png':divider.dataset?.weapon==='multi-launch-rocket-system'?'../sprites/attacks/MP_Firearm.png':divider.dataset?.weapon==='snow-queen-nagusa'?'../sprites/attacks/Nagusa_Icon_2.png':divider.dataset?.weapon==='frosted-beach'?'../sprites/attacks/Equipment_Icon_Necklace_Tier2.png':divider.dataset?.weapon==='cheerleading-practice'?'../sprites/attacks/Kotori_Cheerleader_Portrait.png':divider.dataset?.weapon==='summer-vacation'?'../sprites/attacks/Azusa_Swimsuit_Portrait.png':iconSources[index];
     }
     button.addEventListener('click',()=>selectSkill(index));
     button.addEventListener('keydown',event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();const visible=weaponButtons.map((button,i)=>button.hidden?-1:i).filter(i=>i>=0);if(!visible.length)return;const next=visible[(visible.indexOf(index)+(event.key==='ArrowDown'?1:-1)+visible.length)%visible.length];selectSkill(next);weaponButtons[next].focus();}});

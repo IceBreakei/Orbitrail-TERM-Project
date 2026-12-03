@@ -1,0 +1,1297 @@
+[
+  {
+    "file": "tests\\clean-game-url.test.cjs",
+    "code": 0,
+    "output": "PASS root session/guest restoration, forced/admin login, clean game URL, popup marker, stable asset base and legacy routes\n"
+  },
+  {
+    "file": "tests\\developer-login.test.cjs",
+    "code": 0,
+    "output": "PASS dedicated Development sign-in rejects secondary login and accepts primary UID\n"
+  },
+  {
+    "file": "tests\\development-entry.test.cjs",
+    "code": 0,
+    "output": "PASS clean directory base resolves actual scripts/styles and authorized legacy entry opens full workspace; denied users never redirect into preview\n"
+  },
+  {
+    "file": "tests\\game-window-handoff.test.cjs",
+    "code": 0,
+    "output": "PASS parent blackout/pause, automatic close handback, focus/inert restoration, blocked popup and no child pop-out button\nPASS secondary Development button prompts for password, primary enters admin lab\nPASS closing popped-out game invokes run abandonment exactly once\nPASS clean-root popup retains child-window behavior without a visible query string\nPASS Development-only return-to-normal-game button invokes navigation callback\nPASS Nora Development click uses password, opens the lab directly and cancellation stays on the game\n"
+  },
+  {
+    "file": "tests\\guest-session.test.cjs",
+    "code": 0,
+    "output": "PASS: guest confirmation/cancel/Escape, guest workspace entry without Firebase, blocked admin access and successful account login clears guest mode.\n"
+  },
+  {
+    "file": "tests\\hosting-retention.test.cjs",
+    "code": 0,
+    "output": "PASS postdeploy retention removes superseded builds, protects current/preview/unfinished versions and aborts concurrent releases\n"
+  },
+  {
+    "file": "tests\\release-animation-assets.test.cjs",
+    "code": 0,
+    "output": "PASS 3850 release asset references, including 3380 generated animation frame references with PNG signatures\n"
+  },
+  {
+    "file": "tests\\secondary-dev-account.test.cjs",
+    "code": 0,
+    "output": "PASS Nora fixed alias uses Firebase credentials, wrong password rejected, content unlocks and password-gated Nora Development\n"
+  },
+  {
+    "file": "tests\\username-backend.test.cjs",
+    "code": 0,
+    "output": "PASS prepared username backend normalization, rate-limit hook, password verification, token gate and recent-login deletion guard\n"
+  },
+  {
+    "file": "Development\\tests\\account-menu.test.cjs",
+    "code": 0,
+    "output": "PASS account placement, guest/signed-in identity, safe text values, close and sign out\n"
+  },
+  {
+    "file": "Development\\tests\\account-service.test.cjs",
+    "code": 0,
+    "output": "PASS profile editing, password validation/reauthentication, reset email, Spark username gate and confirmed save/auth deletion\n"
+  },
+  {
+    "file": "Development\\tests\\account-settings.test.cjs",
+    "code": 0,
+    "output": "PASS account volume defaults/restores/mute/isolation, synchronized settings toggles, Shift gating and optional background pause\n"
+  },
+  {
+    "file": "Development\\tests\\account-unlocks.test.cjs",
+    "code": 0,
+    "output": "PASS account isolation, persistent unlocks, developer bypass, fresh simulation and no writes to real progress.\nPASS Saint Predator Stage1 boss objective, cross-run persistence, wrong-stage rejection and isolated developer simulation.\nPASS Supernova Stage2 boss unlock, account persistence, wrong-stage rejection and developer simulation.\n"
+  },
+  {
+    "file": "Development\\tests\\ace-of-spades-icon.test.cjs",
+    "code": 0,
+    "output": "PASS custom A/K/Q/J spade-face fan uses existing Throwing Cards silhouette; Shop Card stays assigned to Full House\n"
+  },
+  {
+    "file": "Development\\tests\\ace-of-spades-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS spade outline casts; heart and circle rejected\n"
+  },
+  {
+    "file": "Development\\tests\\ace-of-spades.test.cjs",
+    "code": 0,
+    "output": "PASS Ace of Spades3-card volleys,300% impact/175% pools/four0.5s ticks,EX56cards incl4Jokers and2x radius/duration/pool damage,Haste5-frame floor,Racer/split1,Phrenapates actual heal,MAX fusion/free slot/reset/both runtime ground-layer hooks\n"
+  },
+  {
+    "file": "Development\\tests\\achievements-menu.test.cjs",
+    "code": 0,
+    "output": "PASS achievement catalog, locked objectives, recorded completion, category navigation, scrolling and nested back\nPASS actual unlock store distinguishes earned progress, developer bypass and simulated account\n"
+  },
+  {
+    "file": "Development\\tests\\actually-a-bomb.test.cjs",
+    "code": 0,
+    "output": "PASS five staggered bombs, 125% Haste minimum, one-second impact fuse, 240% damage, five distributed nukes, 10x impact/5x wave/2x radiation, exactly fifteen radiation ticks, five-way enhancements, MAX fusion and both runtime hooks\nPASS original Bean Bag/default fuse and shared nuke drawing helpers execute\n"
+  },
+  {
+    "file": "Development\\tests\\actually-good-cooking.test.cjs",
+    "code": 0,
+    "output": "PASS100 flat MaxHP/idempotence/removal/shop/Hardcore/base HP isolation,stacking3HP food heals/Sports Drink/Soul Food,10s EX double heal/damage,80% projectile/pool damage and split counts,range400/size/speed,fusion/consumption/one Super and cached outlined art\nPASS Sugar Cubes pickup order, acquisition during Hardcore and solid green food silhouette\nPASS Curry for All4x throw rate and phase-preserving activation\nPASS4x throws stop at10seconds and normal timing returns\n"
+  },
+  {
+    "file": "Development\\tests\\admin-exp-drops.test.cjs",
+    "code": 0,
+    "output": "PASS EXP toggle blocks mob/elite/boss reports, re-enables drops and connects both admin previews\n"
+  },
+  {
+    "file": "Development\\tests\\admin-skills.test.cjs",
+    "code": 0,
+    "output": "PASS: drawn1-6, scaled digits, straight1, cooldown bypass and undefined-slot rejection.\n"
+  },
+  {
+    "file": "Development\\tests\\analyzed-data.test.cjs",
+    "code": 0,
+    "output": "PASS Analyzed Data exactly-three USB Stage unlock, single life/full heal, USB priority, active minute growth, stat/buff HUD, own-life-only reset, retained exhausted item, restart growth, end-run penalty once, Pharmaceuticals mitigation and runtime wiring\n"
+  },
+  {
+    "file": "Development\\tests\\animation-hurtbox.test.cjs",
+    "code": 0,
+    "output": "PASS: all four aligned poses contribute equally; one cached hurtbox remains identical across animation changes.\n"
+  },
+  {
+    "file": "Development\\tests\\animation-lineup.test.cjs",
+    "code": 0,
+    "output": "PASS: Mob fallback, boss GIFs, Arisu charge clip, Iroha actions, all finite draw coordinates and clean close.\n"
+  },
+  {
+    "file": "Development\\tests\\aris-weapon.test.cjs",
+    "code": 0,
+    "output": "PASS: Aris damage range/levels, piercing20targets, per-enemy hit cooldown, attack interval, knockback, rear beam and undefined-EX exclusion.\nPASS: overlapping Haste volleys respect shared per-enemy hit cooldown.\nPASS: Supernova EX starts on fresh owner, follows aim and expires after3seconds.\nPASS: EX1s per-enemy ticks and closest-edge sideways/forward knockback.\nPASS: weapon opening precedes EX damage;20%visual tail never extends the active damage window.\nPASS:20%larger weapon emerges on slower fade, persists through EX, and retracts/fades to center.\nPASS: EX cancels ongoing auto beam, freezes auto timer through presentation and resumes remaining interval; icon45degrees.\nPASS: beam starts10px beyond actual Plana collider for cardinal/diagonal aim.\nPASS: invisible beam extension fills player-to-muzzle gap without changing visual10px clearance.\nPASS: disabled automatic Supernova still permits EX casting and can re-enable auto fire.\n"
+  },
+  {
+    "file": "Development\\tests\\armed-supernova-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS octagon cast; circle/square/hexagon/decagon cannot activate it\n"
+  },
+  {
+    "file": "Development\\tests\\armed-supernova.test.cjs",
+    "code": 0,
+    "output": "PASS Armed Supernova four throws/range400,1s discharge/1s aimed beam,100%/300% damage,1s beam hit lock,shared-five immediate EX descendants/no projectile or expired triggers,12s EX,400% Haste floor,split4/Racer/MAX fusion/reset/disposal/runtime hooks\n"
+  },
+  {
+    "file": "Development\\tests\\armory-menu.test.cjs",
+    "code": 0,
+    "output": "PASS Armory counts 17/37/25/5 plus starting weapon, 85 slots, existing catalogs/icons, hover details, placeholders and close\nPASS red slash applies only to disabled unlocked equipment\nPASS equipment toggles both ways, item and weapon lists isolated, placeholders/synergies and locked Customize ignored\n"
+  },
+  {
+    "file": "Development\\tests\\attache-case.test.cjs",
+    "code": 0,
+    "output": "PASS Attache Sensei defeat unlock, three distance/SPD ranks, actual pickup penalty/Pharma/Super, Euclidean physical travel/no teleport/no idle/dead rewards, fractional shop/stage payouts without Red Packets, wallet and run accounting, Crafter/admin/Super Files\n"
+  },
+  {
+    "file": "Development\\tests\\bad-cooking-ex.test.cjs",
+    "code": 0,
+    "output": "PASS weapon/projectile aura follows live sources, EX damage, shared overlap cooldown, pause, expiry and unequip\n"
+  },
+  {
+    "file": "Development\\tests\\bad-cooking-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS cleaver blade/handle, screenshot outline, stroke order/direction, missing handle and rival symbols\n"
+  },
+  {
+    "file": "Development\\tests\\bad-cooking.test.cjs",
+    "code": 0,
+    "output": "PASS default weapon, miasma radius/movement, unlimited targets, fixed hit timing despite Haste, multiplicative levels, knockback, toggle, renewal and unequip.\n"
+  },
+  {
+    "file": "Development\\tests\\bandana-devil-hat.test.cjs",
+    "code": 0,
+    "output": "PASS Bandana single-hit unlock/no aggregation, 25/35/45s refresh/expiry, 1.3x ranged/multishot damage, melee/item exclusions, HUD and reset\n"
+  },
+  {
+    "file": "Development\\tests\\bayonet-charge-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS Charge triangle arrows, scale/order, wrong/missing pattern rejection and routing\nPASS screenshot-like arrows route to Charge without Umbrella fallback\n"
+  },
+  {
+    "file": "Development\\tests\\bayonet-charge.test.cjs",
+    "code": 0,
+    "output": "PASS Charge windback, 3x speed, 10x damage, stun/side push, invulnerability, ghosts, duration, walls and reset\nPASS windback moves backward while facing forward in both runtime builds\nPASS two-second continuous braking, smooth slowdown/reacceleration, release reset and vertical/diagonal input\nPASS rapid forward blade rendering/collision replaces body ram; damage/stun retained, normal attacks suppressed\nPASS Charge blade forward offset collision\nPASS Charge center-pivot transform and radial blade-gap collision\n"
+  },
+  {
+    "file": "Development\\tests\\bean-bag-bomb.test.cjs",
+    "code": 0,
+    "output": "PASS Bean Bag Bomb levels, fuse, single AoE detonation, no contact damage, count/cadence, Racer Pass, cleanup and both preview integrations\nPASS default acquisition, upgrade to MAX, Crafter enhancement and golden MAX glow\n"
+  },
+  {
+    "file": "Development\\tests\\boss-behaviors.test.cjs",
+    "code": 0,
+    "output": "PASS: Arisu 3s charge and locked direction; Iroha alternating cannon/artillery; Neru bullets/compress/leap; Shiroko chase fallback; dead-owner cleanup.\nPASS: translucent converging warning lane, stationary windup, locked dash and fixed20 damage.\nPASS: sprite-centered warning and deceleration after passing launch-time player position.\nPASS: three-second windup with aim frozen for the final second.\nPASS: continuous 1.5-second braking and chase fallback in cardinal and diagonal directions.\nPASS: full-speed launch, 1.5s braking, and no repeated charging.\nPASS: near-horizontal left dash has bounded range and hands back normal chase immediately.\nPASS: fleeing left player is crossed before braking, without changing locked dash direction.\nPASS: stationary 1s cannon warning, left/right lock, persistent warning and horizontal shell damage.\nPASS: cannon uses shared orange plasma bloom/tapered-tail renderer at2400px/s.\nPASS: warning extends behind muzzle into tank; visible bloom diameter matches72px lane.\nPASS: shell waits1.75s; horizontal alignment/entry favors cannon, vertical alignment or moving away selects artillery.\nPASS: shell release synchronized to cannon muzzle-flash frame2 at1.75seconds.\nPASS: weighted cast-time pool, equalY guarantees cannon, equalX favors artillery and cannon persists after hitting player.\nPASS: piercing shell cannot repeatedly damage the same player.\nPASS: unchanged horizontal/diagonal trajectories are hit with timed shell interception; unreachable trajectories rejected.\nPASS: horizontal100% cannon, vertical100% artillery, diagonal50/50 across all quadrants.\nPASS: quadrant sigmoid100% cannon at0deg, high but noncertain at10deg, gentle transition with10deg90percent,45deg50/50 and90deg100% artillery.\nPASS: Iroha continues chase during both cannon and artillery without replacing attack pose.\nPASS: +/X patterns,1.5s warning, falling-shell delay, impact-only damage and explosion lifetime cleanup.\nPASS: compact equal-circle +/X clusters with slight overlap and animated closing rings.\nPASS: angled artillery shells reuse orange tank plasma at55percent size.\nPASS: warnings follow impact stagger and each ring persists through descent until its own impact.\nPASS: artillery radius and arm spacing double; full + footprint1008px at1280x720.\nPASS: artillery only leads after5s uninterrupted direction; stopping/turning resets and ineligible casts stay centered.\nPASS: chance-based artillery before/after cannon chains immediately, then resets cooldown without infinite chaining.\nPASS: Neru shadow tracks3seconds, locks1second, hides sprite above screen and damages only on slam.\nPASS: takeoff-origin shadow moves smoothly,40% larger/no red outline, impact shake/squash recovery and enlarged orange plasma bullets.\nPASS: constant shadow opacity and1s squash/rise/fall/recovery phases.\nPASS: shadow hidden until offscreen,120ms fade-in and feet-aligned ground position.\nPASS: shadow grows in place at takeoff feet before starting chase.\nPASS: alternate shooting variation streams individual orange shots every80ms, retargets new shots, and ends after2s.\nPASS: orange stream alternates two offset lanes at20percent higher speed; enlarged piercing bullets persist without repeat hits.\nPASS: alternating stream originates at the lower sprite body center and aims from that center.\nPASS: frozen boss projectiles cannot damage the player.\n"
+  },
+  {
+    "file": "Development\\tests\\boss-map-bounds.test.cjs",
+    "code": 0,
+    "output": "PASS: bosses bypass map props, island bounds and strip edges in both game loops on all four maps.\nPASS: selected boss avatars and knockback ignore map limits; all four boss types identified, explicit miniboss overrides preserved.\n"
+  },
+  {
+    "file": "Development\\tests\\boss-squash.test.cjs",
+    "code": 0,
+    "output": "PASS: both renderers keep feet fixed while sprite top squashes downward.\n"
+  },
+  {
+    "file": "Development\\tests\\boundy-bloons-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS three nested circles, two-ring/plus/frame distinction and no unavailable-skill fallback\n"
+  },
+  {
+    "file": "Development\\tests\\boundy-bloons.test.cjs",
+    "code": 0,
+    "output": "PASS Boundy Bloons per-visible-target snapshot, shuffled one-second rain, varied sizes, pause, damage/bounce reuse and reset\n"
+  },
+  {
+    "file": "Development\\tests\\broken-regulations-icon.test.cjs",
+    "code": 0,
+    "output": "PASS composed Broken Regulations icon: two clipped handbook halves behind bayonet and slash frame, original assets cached\n"
+  },
+  {
+    "file": "Development\\tests\\broken-regulations.test.cjs",
+    "code": 0,
+    "output": "PASS Broken Regulations acceleration15/s to30, deceleration12/s to0, actual movement, 4s lifetime/Haste4s floor, 300% damage/10-frame lock/knockback, swept melee blade, Racer size, 10s EX max-speed5x/size5x, admin casting, fusion/reset/runtime hooks\n"
+  },
+  {
+    "file": "Development\\tests\\buff-hud.test.cjs",
+    "code": 0,
+    "output": "PASS buff HUD active-only icons, Phrenapates stack values, top-right transparent counters, unstacked buffs, Sports Drink food/crit, support buff, expiry/death/avatar cleanup and artwork caching\nPASS bottom-left placement, yellow duration below icon, simultaneous stacks/timer and cached artwork\n"
+  },
+  {
+    "file": "Development\\tests\\campaign-schedule.test.cjs",
+    "code": 0,
+    "output": "PASS: fullchart stats, clock anchors/freezes, Stage2Arisu-only clear,Stage4unfrozen/25minpool and no doubled Mega stats.\nPASS: exact0.5% Mega boundary during boss and direct chart overrides without legacy multipliers.\nPASS: Arisu alone clears Stage2; full-boss Iroha55000HP/25ATK/.75SPD/6000EXP clears Stage3.\nPASS: clock seek skips earlier encounters, triggers upcoming/exact encounters, rewinds and rejects invalid times.\nPASS: Neru57000HP/20ATK/216pxspeed/2000EXP remains Stage4boss.\n"
+  },
+  {
+    "file": "Development\\tests\\celestia.test.cjs",
+    "code": 0,
+    "output": "PASS Celestia separate three-level progression, 25% proc, five-stack ATK caps/display, crit refresh/expiry, 75px copied splash, nonrecursive noncritical metadata, correct yellow/orange display and single kill rewards\n"
+  },
+  {
+    "file": "Development\\tests\\certificate-scraps.test.cjs",
+    "code": 0,
+    "output": "PASS Certificate Scraps starter-only cooldown bonus, all levels/real crit/stat panel/buff icon/removal, death-only persistent unlock, Crafters/admin/max/disabled rewards and both runtimes\n"
+  },
+  {
+    "file": "Development\\tests\\cheering-balloons.test.cjs",
+    "code": 0,
+    "output": "PASS Cheering Balloons conditional persistent unlock, seven levels, five grade areas, on-screen falling target, bounce hits, lifetime, level4 knockback, Racer, MAX/Crafter and both runtimes\n"
+  },
+  {
+    "file": "Development\\tests\\chise-damage.test.cjs",
+    "code": 0,
+    "output": "PASS 1.5s debt timing with test rule, damage conservation, stacked hits, removal, zero-initial hit, shield-first debt, no double DR/negation and pending-rule safety.\n"
+  },
+  {
+    "file": "Development\\tests\\chise-unlock.test.cjs",
+    "code": 0,
+    "output": "PASS Chise definition/levels, locked reward eligibility, Arona-only active time, pause/death, account persistence and developer simulation isolation.\n"
+  },
+  {
+    "file": "Development\\tests\\cold-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:40percent boundary,4s safety,3s Frozen,50/60/70percent weapon damage once,no frozen retrigger,starting weapon only and icon/catalog.\n"
+  },
+  {
+    "file": "Development\\tests\\combat-hitboxes.test.cjs",
+    "code": 0,
+    "output": "PASS: centered circular player hitboxes and additional10% shrink for every enemy profile.\nPASS: normal and elite Mob hitboxes are circular.\nPASS: normal and elite Mob centers lowered6px with radii unchanged.\nPASS: Shiroko circular hitbox centers lower on the visible body.\n"
+  },
+  {
+    "file": "Development\\tests\\cool-glasses.test.cjs",
+    "code": 0,
+    "output": "PASS Cool Glasses default acquisition/single level, multiplicative weapon/EX damage, derived Haste/shop stacking/removal and real cadence, Pharmaceuticals ranks, Chise no double-amplification, Hardcore and disabled/admin behavior\n"
+  },
+  {
+    "file": "Development\\tests\\corporation-pin.test.cjs",
+    "code": 0,
+    "output": "PASS Corporation Pin ranks, full 40% steps, all pickup sources/penalties, shared size/display, Racer stacking, unlock threshold/paused guard, Super Spool instant unlock and removal\n"
+  },
+  {
+    "file": "Development\\tests\\crafter-glass-panels.test.cjs",
+    "code": 0,
+    "output": "PASS old/new Crafter snapshots, successful enhancement unlock, two uses, close/reentry, cancel and failed use\nPASS retroactive 2/2.5/3 enhancement damage, projectile splitting, unchanged level modifiers/ranks, removal and Golden Crafter exclusion\n"
+  },
+  {
+    "file": "Development\\tests\\crafter-menu.test.cjs",
+    "code": 0,
+    "output": "PASS: six weapon/six equipment slots, selection before purchase, matching details/action, keyboard navigation, viewport alignment and cancellation.\nPASS: Golden Crafter can select a weapon plus equipment for a Super Synnergy.\n"
+  },
+  {
+    "file": "Development\\tests\\crafter-rules.test.cjs",
+    "code": 0,
+    "output": "PASS: Crafter costs/chances, one-use success/failure, no-charge rejection, capped item upgrades, umbrella-only awakening and additive projectile-split enhancements.\nPASS: synergy stays LV1 and only gains Crafter enhancement ranks.\n"
+  },
+  {
+    "file": "Development\\tests\\crafter-system.test.cjs",
+    "code": 0,
+    "output": "PASS: walk-over menu, cancellation/full leave plus1.5s reentry, free upgrade consumption, 20-ground cap, map clear, drop roll and safe placement.\n"
+  },
+  {
+    "file": "Development\\tests\\critical-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS: Critical Tuning10/20/30points add to base/buff/target crit,clamp100%,starting weapon only,weight2 and asset.\n"
+  },
+  {
+    "file": "Development\\tests\\damage-aggregation.test.cjs",
+    "code": 0,
+    "output": "PASS: consecutive same-type hits stack; switches start fresh popups without reviving earlier runs; old numbers continue fading;0.3s timeout and target/source isolation.\nPASS shield blue, HP red, and MISS style precedence.\n"
+  },
+  {
+    "file": "Development\\tests\\damage-formula.test.cjs",
+    "code": 0,
+    "output": "PASS: shared damage variance thresholds, ATK ordering, post-roll modifiers and rounding.\nPASS: multiplicative weapon bonuses, rank-based flat Growth, eligibility, projectile split and 80% tick reduction cap.\nPASS: frame-rounded Haste/one-frame minimum, additive pickup range and normal1.5x crit.\nPASS: independent base ATK plus additive bonus percentages.\nPASS: additive critical damage modifier percentages.\nPASS: critical-only damage bonus, character/weapon stacking and weapon base override.\nPASS: additive target vulnerability debuffs and integration before final rounding.\nPASS: additive attacker DB sources, independent character arrays and separate target vulnerability multiplier.\nPASS: multiplicative target DR, empty defaults and complete reduction.\nPASS: player DR precedes shield absorption/HP loss and fully reduced hits cause no damage.\nPASS: Halo inactive default, strict near/inclusive far threshold, all ranks and shared hit integration.\nPASS: explicit full modifier composition and all categories in a single rounded damage roll.\nPASS: opt-in spawn-time special profiles, hour/component semantics, seconds EXP and bomber boss formulas.\nPASS: supplied enemy time examples, base stats, endgame increment, SPD cap and optional endless clock adaptation.\nPASS: score coefficients, distinct boss bonuses, timer components and Hardcore bonus rounding.\nPASS: new EXP curve with explicit79first level and ties-to-even rounding.\nPASS: supplied enemy-level base stats, knockback immunity, independent copies and invalid-level rejection.\n"
+  },
+  {
+    "file": "Development\\tests\\decagrammaton.test.cjs",
+    "code": 0,
+    "output": "PASS individual stagger, alternating colors, frame-independent cadence, blue-only 20% size reduction and soft lifetime fade.\nPASS Dec normal fire continues through windup, pauses only during retained EX spray and resumes without deleting in-flight rounds.\nPASS homing blue muzzle faces rear/all-quadrant targets with bloom clearance; pink and no-target fallback retain player aim.\nPASS target death releases homing into straight flight until normal lifetime expiry.\nPASS Protocol SUPERNOVA weapon name, icon, activation name and both preview menus with stable gameplay IDs.\nPASS special logo is the top heading only; text activation title and full description remain below pattern.\nPASS Decagrammaton fusion, paired homing fire, enhancement split, passive DB, retained EX, independent ultimate, boss immunity and star recognition.\n"
+  },
+  {
+    "file": "Development\\tests\\destroyer-of-taste.test.cjs",
+    "code": 0,
+    "output": "PASS independent two-second bubbles/8-frame rain, 1100% Haste floor, 100%/120% damage, six-way enhancements, 30% nonstacking slow/bubble-only, five-target piercing, map-wide EX/4x damage/10 seconds/450 missiles, cleanup, fusion and shared drawing\n"
+  },
+  {
+    "file": "Development\\tests\\dev-session.test.cjs",
+    "code": 0,
+    "output": "PASS reload ignores legacy saved weapons/items/skills/tuning, keeps character default loadout and resets map state to default\nPASS manual/live reload persistence, Skills sidebar/Instant Start, distinct unnamed controls, settled toggles, panels without runtime map state, path isolation and new-session defaults\n"
+  },
+  {
+    "file": "Development\\tests\\development-access.test.cjs",
+    "code": 0,
+    "output": "PASS Nora-only password gate, wrong/cancelled password isolation, tab-session grant, primary admin preservation, logout/other-user isolation and direct Development routing\n"
+  },
+  {
+    "file": "Development\\tests\\dorm-credits.test.cjs",
+    "code": 0,
+    "output": "PASS Dorm bounded roaming, no duplicate loop, close cancels animation, home button order and requested credits\nPASS Credits open/reset and keyboard return\n"
+  },
+  {
+    "file": "Development\\tests\\drawing-aim.test.cjs",
+    "code": 0,
+    "output": "PASS: idle drawing screen tracks cursor, held stroke uses facing, release/cancel restores unchanged cursor-aim preference.\n"
+  },
+  {
+    "file": "Development\\tests\\duel-trigger-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:+1/+2onlyrangedMultishotstarter,enhancement/Growthsplitcount,LV2max andicon.\n"
+  },
+  {
+    "file": "Development\\tests\\elite-cooking.test.cjs",
+    "code": 0,
+    "output": "PASS pool damage/.5s ticks/5s duration/stacking/no knockback,35-frame casts/250% Haste10-frame floor,projectile-only Size enchants/Racer pool size,six-way split,5s10x EX/post-floor rate/cooldown transition, cached miasma/artwork/fusion and both runtimes\n"
+  },
+  {
+    "file": "Development\\tests\\enemy-hurtbox.test.cjs",
+    "code": 0,
+    "output": "PASS: rendered sprite bounds receive attacks while original small contact ellipse is unchanged.\nPASS: alpha silhouette rejects transparent regions and mirrors with the sprite.\n"
+  },
+  {
+    "file": "Development\\tests\\enemy-roster.test.cjs",
+    "code": 0,
+    "output": "PASS:9new templates/assets/layouts,3variants perstage,stage-only selection and disabledautomatic events.\n"
+  },
+  {
+    "file": "Development\\tests\\event-death.test.cjs",
+    "code": 0,
+    "output": "PASS: event deaths fade in place; normal deaths retain knockback; remnants expire.\n"
+  },
+  {
+    "file": "Development\\tests\\explosive-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:10/20/30percent,one proc per projectile,30percent nearby splash,critical/on-hit inheritance,Growth exclusion and finite small artillery animation.\nPASS: Explosive Tuning splash invokes Luxery Tuning with its own hit damage.\n"
+  },
+  {
+    "file": "Development\\tests\\firing-rings.test.cjs",
+    "code": 0,
+    "output": "PASS: three muzzle rings grow progressively outward and expire.\n"
+  },
+  {
+    "file": "Development\\tests\\first-boss.test.cjs",
+    "code": 0,
+    "output": "PASS: first boss waits until360s, respects automatic toggle and spawns Shiroko only once.\nPASS: automatic triggers disabled by default, explicit admin boss wave remains available.\n"
+  },
+  {
+    "file": "Development\\tests\\flattening-mustache.test.cjs",
+    "code": 0,
+    "output": "PASS two falling medals/one impact,220% direct/100% blast,10-target cap,Flat20%size/damage,Racer area,300% Haste floor,range200,10s EX four medals/6s Flatten then normal2s,fusion/cleanup/runtime hooks\n"
+  },
+  {
+    "file": "Development\\tests\\food-delivery.test.cjs",
+    "code": 0,
+    "output": "PASS Cake 1/200 base, all five Delivery intervals/rates, additive shop bonus/removal, pause/death/removal timers, nearby delivery, 20% healing/cap/Soul Food/Sports Drink, real pickup/magnet and Crafter/admin/runtime wiring\n"
+  },
+  {
+    "file": "Development\\tests\\fox-wraith-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS three joined petals, single continuous stroke, direction/order independence, missing petals and rival patterns\n"
+  },
+  {
+    "file": "Development\\tests\\fox-wraith.test.cjs",
+    "code": 0,
+    "output": "PASS three-second pull/body centers/new arrivals/all visible enemies including bosses, real damage immunity, one10x blast, random edge ejection,10-second flatten/full heal at end, pause/reset/unequip/control/iframe cleanup and drawing\n"
+  },
+  {
+    "file": "Development\\tests\\frozen-status.test.cjs",
+    "code": 0,
+    "output": "PASS: visible-only3s freeze, paused timer, held knockback/attacks, thaw, translucent overlay and no contact damage.\nPASS: frozen enemies still receive normal weapon damage.\nPASS: frozen sprites animate and turn toward player without moving or advancing boss gameplay actions.\nPASS: frozen overlay covers full sprite size with65percent extra coverage.\nPASS: overlay centers on sprite origin regardless of enemy-specific hurtbox offsets, with10percent larger coverage.\nPASS stun/flatten visual clocks, looping attack poses and unchanged boss action timers\n"
+  },
+  {
+    "file": "Development\\tests\\full-house.test.cjs",
+    "code": 0,
+    "output": "PASS Full House six books/two outer cards, permanence/Haste immunity, separate damage, 8-way enhancements, Racer size/orbit, card healing eligibility, MAX fusion, no undefined EX and cleanup\nPASS Full House kills actually trigger Phrenapates healing\nPASS Growth uses eight-way splitting for both book and card tick rates when eligible\nPASS restored single six-book ring, wider 180/300 orbit spacing and same rotation direction\nPASS longer book trail, card afterimages exceed half an orbit with/without Racer Pass, bounded history\n"
+  },
+  {
+    "file": "Development\\tests\\gacha-file-ui.test.cjs",
+    "code": 0,
+    "output": "PASS: File overlay follows scroll/resize; Credit count-up uses bitmap canvas and awards once.\n"
+  },
+  {
+    "file": "Development\\tests\\gacha-files.test.cjs",
+    "code": 0,
+    "output": "PASS: exact Credit ranges, shadow inventory, triple slot restrictions, accepted vs dropped, super fallback and empty-pool Credits.\nPASS Supers Ban downgrades Super Files and item limit rejects new equipment\n"
+  },
+  {
+    "file": "Development\\tests\\game-over-menu.test.cjs",
+    "code": 0,
+    "output": "PASS death overlay idempotence, staged reveal, frozen gameplay wiring, earned-Credits display, keyboard actions, duplicate prevention and one-shot fresh-run navigation\n"
+  },
+  {
+    "file": "Development\\tests\\game-pause-scope.test.cjs",
+    "code": 0,
+    "output": "PASS: upgrade keys scoped to menu, shortcuts/admin input untouched, paused render reused and normal redraw resumes.\n"
+  },
+  {
+    "file": "Development\\tests\\global-cosmetic-tunings.test.cjs",
+    "code": 0,
+    "output": "PASS: Reverse leaves weaponaim normal whileRGB stillcoversallweaponsandEXs.\n"
+  },
+  {
+    "file": "Development\\tests\\golden-wristband.test.cjs",
+    "code": 0,
+    "output": "PASS Wristband no-damage unlock/reset/death, full-HP ramp-before-grant, caps, HP versus shield damage, Opera EXP multiplier, fractional EXP, removal and exact level threshold\nPASS regular EXP pickups safely cross a threshold containing fractional wristband progress\n"
+  },
+  {
+    "file": "Development\\tests\\harmless-enemies.test.cjs",
+    "code": 0,
+    "output": "PASS: harmless HP, scheduled one-shot rolls, Sensei lifetime and offscreen escape.\nPASS: harmless hit requirement equals player level, minimum1.\n"
+  },
+  {
+    "file": "Development\\tests\\hasty-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS: Hasty Tuning15/20/25percent time reductions multiply with weapon levels and Haste,starting weapon only.\n"
+  },
+  {
+    "file": "Development\\tests\\holy-resonance-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS screenshot-style tall missile, broad base and imperfect open tip\nPASS upward missile casting, downward/other pattern rejection and safe Holy Resonance routing\n"
+  },
+  {
+    "file": "Development\\tests\\holy-resonance.test.cjs",
+    "code": 0,
+    "output": "PASS Holy Resonance staggered12 barrage, aimed impact/AoE2x damage, no double hit, screen-edge detonation and cleanup\n"
+  },
+  {
+    "file": "Development\\tests\\jtf-armband.test.cjs",
+    "code": 0,
+    "output": "PASS JTF ranks, unlock at 500 HP damage, shields excluded from unlock, ATK-based ranged counter, Super radius, Pharma and run reset\nPASS real damage pipeline: normal/Super DR, 130% ATK counter damage, ranged attacker identity and live SPD/Pharma\n"
+  },
+  {
+    "file": "Development\\tests\\kit-selection-menu.test.cjs",
+    "code": 0,
+    "output": "PASS two kits, hover preview, unfinished Arona label, confirm character, cancel preserves choice and animation lifecycle\nPASS kit-to-mode-to-stage flow, Endless-only route and one-level back navigation\nPASS Preparation gates, developer access, no invented items and Back to stage\nPASS chosen Support is carried through GO into the run configuration\nPASS continuous running frames, animation through selection phases and RAF cleanup on close\n"
+  },
+  {
+    "file": "Development\\tests\\knockback-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS: knockback frames5/8/12,speed5/8/12,existing strength1.3/1.5/2,starting weapon scope and EX multiplier.\nPASS Racer Pass scales existing Tuning knockback strength.\n"
+  },
+  {
+    "file": "Development\\tests\\knockback.test.cjs",
+    "code": 0,
+    "output": "PASS: linear speed,10%stack/90%cap,10secondreset/base resistance,bypass/immunity,swept enemy collision stops both,wall stop and independent stun preservation.\n"
+  },
+  {
+    "file": "Development\\tests\\koyuki-ball.test.cjs",
+    "code": 0,
+    "output": "PASS stationary pulses300%, rolling400%/knockback, kick direction/cooldown/+1s, reflection/deceleration, size grades/pulse independence, 5s Haste floor, off-map replacement, six3x/100s EX balls/3x damage, cleanup/fusion/render/runtime hooks\n"
+  },
+  {
+    "file": "Development\\tests\\late-midori-handoff.test.cjs",
+    "code": 0,
+    "output": "PASS thirteen endless regular types end30:00; Midori-only arrivals30:00 onward, sparse-to-full ramp30:00->32:00, no chart fallback, invasion2min ramp and2x special sprite sizes in both runtimes\n"
+  },
+  {
+    "file": "Development\\tests\\leaderboard-menu.test.cjs",
+    "code": 0,
+    "output": "PASS nav order, character portrait swap, real score sorting/filtering, empty state and Back\nPASS settings layering, show names, local username and close-to-home\nPASS local score deletion requires confirmation and refreshes empty state\n"
+  },
+  {
+    "file": "Development\\tests\\lemonade.test.cjs",
+    "code": 0,
+    "output": "PASS Lemonade default acquisition/three flat HP tiers, dynamic whole MaxHP scaling, main/all EX once, secondary/passive exclusions, stored finisher cap, shop/Racer/Hardcore/removal, no healing amplification/revive and upgrades/admin\n"
+  },
+  {
+    "file": "Development\\tests\\level-stat-upgrades.test.cjs",
+    "code": 0,
+    "output": "PASS Stat Up amounts/weights, actual combat/pickup/crit/Haste/HP, displays, no healing/admin mutation, shop stacking, Sugar/Pharma, Hardcore and run reset\nPASS clearing run HP also reconciles Sugar Cubes snapshot before/after HP picks\n"
+  },
+  {
+    "file": "Development\\tests\\level-up-actions.test.cjs",
+    "code": 0,
+    "output": "PASS purchased ranks, developer caps, spent uses, simulation locks and held choice ordering.\nPASS weighted level-up order honors defined reward weights.\nPASS account-scoped gameplay uses purchased ranks rather than free developer action caps\n"
+  },
+  {
+    "file": "Development\\tests\\level-up-selection.test.cjs",
+    "code": 0,
+    "output": "PASS upgrade arrow/outline share one selected card after mouse hover, retained old focus and keyboard focus changes\nPASS Eliminate removes only its target, preserves remaining choices and pending level without rolling again\n"
+  },
+  {
+    "file": "Development\\tests\\level-upgrades.test.cjs",
+    "code": 0,
+    "output": "PASS: one weapon choice, level7cap, queued spending, no awakening via level-up, guaranteed3x crit and cumulative bonuses.\nPASS: Aris acquisition beside Umbrella, levels2-7 and no unimplemented awakening.\nPASS: synergy ingredients excluded while owned and stale acquisitions rejected.\nPASS: current-to-next upgrade labels and MAX endpoint.\nPASS Bad Cooking default acquisition, all levels, MAX, elimination, disable and full inventory restrictions.\nPASS Molotov default acquisition, levels and MAX cap.\nPASS Saint Predator acquisition, all levels/MAX and eliminate/disable restrictions.\nPASS Safety Helmet level-up acquisition and five-level cap.\nPASS Life Jacket level-up acquisition and five-level cap.\nPASS disabled weapons including Supernova and Luminous Nova excluded, re-enabled weapons return\n"
+  },
+  {
+    "file": "Development\\tests\\life-jacket.test.cjs",
+    "code": 0,
+    "output": "PASS Life Jacket capacities, shield/HP distinction,15s refresh,multiplicative DR,Super3s full-shield heals,reset after damage,low-HP capacity,Super File replacement and negation.\nPASS shield/HP overflow creates separate blue-shield and red-HP popup requests.\n"
+  },
+  {
+    "file": "Development\\tests\\live-crit-display.test.cjs",
+    "code": 0,
+    "output": "PASS: level-up shares live stat rows; CRT includes active buffs, handles removed buffs, clamps100%, and keeps clean decimals.\nPASS shared panel shows character base ATK/SPD plus bonuses, signed penalties, HP and item crit changes.\n"
+  },
+  {
+    "file": "Development\\tests\\loading-screen.test.cjs",
+    "code": 0,
+    "output": "PASS: automatic loading completion, real task progress, and manual game-ready gate.\n"
+  },
+  {
+    "file": "Development\\tests\\loadout-admin.test.cjs",
+    "code": 0,
+    "output": "PASS manual Hat LV1/MAX/awakened equips, unlock bypass without persistence, slot cap/replacement, and separate equip/skill panels in both previews.\nPASS repeat weapon equip levels to MAX without duplicates, spending levels, enhancement changes or synergy upgrades; full inventory supports owned upgrades.\nPASS item Equip clicks progress LV1=>2=>MAX=>Super/Awakened, no instant-MAX buttons, no duplicates or Super downgrade, full-slot upgrades and actual-level feedback.\nPASS Safety Helmet admin equip progresses through five ranks to Super.\nPASS Life Jacket admin five ranks to Super without shortcut buttons.\nPASS clear-all loadout includes starter/synergy, synchronizes item stats/shield, preserves skills/support/tuning and is wired in both previews\n"
+  },
+  {
+    "file": "Development\\tests\\luminous-nova-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS: circle/diamond recognition, flexible stroke order/scale/aspect, missing-symbol rejection and three-weapon routing.\n"
+  },
+  {
+    "file": "Development\\tests\\luminous-nova-skill.test.cjs",
+    "code": 0,
+    "output": "PASS: 25s damage/crit buff, source-specific HP bank, exact finisher/cap, opening/charge, one hit per target, cleanup and no stacking.\nPASS: player-centered noncritical stored-charge AoE; aim locks at launch; unlimited piercing without homing or repeat hits.\n"
+  },
+  {
+    "file": "Development\\tests\\luminous-nova.test.cjs",
+    "code": 0,
+    "output": "PASS: Luminous damage/levels, exact1-4x staggered cadence, frame independence,20-target piercing, hit cooldown, knockback, lifetime and autoattack toggle.\nPASS: blue plasma palette recolors both bloom and tail while retaining transparency.\nPASS red plasma bloom/tail palette preserves alpha\n"
+  },
+  {
+    "file": "Development\\tests\\luxery-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:3/4/5percent,whole10damage scaling,capped+10points,1..11Credits,inclusive bounds,starting weapon restriction and icon.\n"
+  },
+  {
+    "file": "Development\\tests\\magusa-figuring.test.cjs",
+    "code": 0,
+    "output": "PASS Magusa Figuring unlock, ranks, level scaling, normal attack exclusion, Character Skill and EX damage, max rank and removal\nPASS Celestia copied damage receives item bonus and remains nonrecursive\n"
+  },
+  {
+    "file": "Development\\tests\\maid-force.test.cjs",
+    "code": 0,
+    "output": "PASS Maid Force Stage3 boss unlock, seven levels, aimed one-hit scents, chance/range chaining, per-chain cooldown, MAX base scaling/enhancement inheritance, Racer, Crafter/glow and runtime integration\n"
+  },
+  {
+    "file": "Development\\tests\\malkuth-hat.test.cjs",
+    "code": 0,
+    "output": "PASS Malkuth levels, additive DB, crit penalty, Crafter awakening, Super File replacement and account-local unlocks.\nPASS disabled rewards preserve permanent unlock; re-enabling restores eligibility.\n"
+  },
+  {
+    "file": "Development\\tests\\map-audio.test.cjs",
+    "code": 0,
+    "output": "PASS looping menu music, gesture start, volume, stage/alternate crossfade, return home and cleanup\n"
+  },
+  {
+    "file": "Development\\tests\\map-exp-persistence.test.cjs",
+    "code": 0,
+    "output": "PASS EXP IDs/values retained on map switch, playable positions unchanged, invalid/airborne landings relocated safely, unplaceable EXP retained/retried, fresh-run clear and both runtime hooks\n"
+  },
+  {
+    "file": "Development\\tests\\mastery-certificate.test.cjs",
+    "code": 0,
+    "output": "PASS Mastery Certificate 5000-kill persistent unlock, exact spawn/stat tiers, untouched-only rescale, one-HP override, retroactive stage-only Credits once, Scraps death unlock and real upgrades\n"
+  },
+  {
+    "file": "Development\\tests\\menu-font.test.cjs",
+    "code": 0,
+    "output": "PASS: updated-font2 single-line title/button heights and existing font metric bounds.\n"
+  },
+  {
+    "file": "Development\\tests\\midori-events.test.cjs",
+    "code": 0,
+    "output": "PASS: Midori speed/SPD tracking, 5% close-range dodge, elite HP/damage, boss-or-Midori outcome, event duration/pause, manual triggers and stop.\nPASS: miss popup with no damage/flash/rewards; admin damage bypasses evasion.\nPASS: Midori chase aligns foot hitbox with player center.\nPASS: specific-event animated cleanup without loot/kills/notifications, natural expiry and manual End Event callback.\nPASS: boss and mini-boss instant-KO immunity without HP loss.\nPASS: configurable harmless hit threshold counts different damage equally and emits a normal defeat.\n"
+  },
+  {
+    "file": "Development\\tests\\mini-bosses.test.cjs",
+    "code": 0,
+    "output": "PASS: Mega Mob bases, size, mini-boss identity, no elite conversion,120second trigger/retry/one-shot.\nPASS: previous elite Mob is Mega Mob, matching scheduled stats/size without double multipliers.\nPASS: Mega Sweeper1800/10/180pxspeed/600EXP, once at240s and no extra elite multipliers.\n"
+  },
+  {
+    "file": "Development\\tests\\mint-choco-parfait.test.cjs",
+    "code": 0,
+    "output": "PASS Mint ranks, crit modifiers, Plana unlock, ready-gauge penalty, elapsed recharge preservation, Pharma/Super removal, successful-hit counter, miss/secondary exclusions and reset\n"
+  },
+  {
+    "file": "Development\\tests\\molotov-cocktail.test.cjs",
+    "code": 0,
+    "output": "PASS Molotov flight/impact, fixed ground fire, area targets, tick cadence, expiration, multishot levels, default unlock, weight and low-Z integration.\nPASS viewport-wide/offscreen throws persist to impact with independent ground lifetime.\nPASS weighted throw range: middle most common, close moderate, furthest rare: {\"close\":3000,\"middle\":6333,\"far\":667}\nPASS nearest mid-range enemy targeting; no eligible enemy falls back to weighted random landing.\nPASS larger reference footprint: level4 diameter216px; MAX diameter259.2px.\nPASS explicit 30/60/10 fallback bands and independently randomized no-enemy multishot landings.\n"
+  },
+  {
+    "file": "Development\\tests\\molotov-ex.test.cjs",
+    "code": 0,
+    "output": "PASS Molotov EX8-16 staggered throws, doubled damage/bottle/fire size/duration/range, MAX inheritance and enhancement split, existing fire preservation, reset, effect wiring and admin shortcut\nPASS ARSON name, near-pack center targeting, reservation spacing, distant exclusion and nonoverlapping empty-field fallback\n"
+  },
+  {
+    "file": "Development\\tests\\molotov-multishot-regression.test.cjs",
+    "code": 0,
+    "output": "PASS Lv1/3/6/MAX create1/2/3/4 visibly separated bottles and distinct fires with a single eligible target\n"
+  },
+  {
+    "file": "Development\\tests\\molotov-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS Molotov circle/flame reference, matching across order/scale/aspect, missing component/wrong pattern rejection, routing and active EX effect\n"
+  },
+  {
+    "file": "Development\\tests\\mooncakes.test.cjs",
+    "code": 0,
+    "output": "PASS Mooncakes ranks/Haste, 0.75x damage/Pharma, repeat chance/33% resolved damage/no recursion, misses, successful Haste picks and persistent unlock\n"
+  },
+  {
+    "file": "Development\\tests\\moustache-medal.test.cjs",
+    "code": 0,
+    "output": "PASS Moustache Medal ten-minute persistent unlock, seven levels, rear/side-only walls, doubled travel, lifetime/cadence/cooldown, Flat/Racer multipliers, knockback immunity, MAX enhancement/glow and both runtimes\n"
+  },
+  {
+    "file": "Development\\tests\\mustache-ointment.test.cjs",
+    "code": 0,
+    "output": "PASS Ointment stats, locked pool, HP reconciliation, timed capped recovery, shield exclusion, minimum heal, resets and death unlock\nPASS recovery persists across stage transitions and resets for scene resets\n"
+  },
+  {
+    "file": "Development\\tests\\mustache-wall-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS mustache outline, reversed/scaled/noisy strokes, other-pattern rejection and equipped-weapon routing\n"
+  },
+  {
+    "file": "Development\\tests\\mustache-wall.test.cjs",
+    "code": 0,
+    "output": "PASS Mustache Wall MAX fusion, four permanent aimable sides, half-second hit cooldown, Flat size/damage, no Haste respawn, projectile erase cooldown/boss immunity and removal\nPASS 12 EX mustaches bounce within the viewport, expire after 12 seconds and retain four normal walls\n"
+  },
+  {
+    "file": "Development\\tests\\mysterious-health-goods.test.cjs",
+    "code": 0,
+    "output": "PASS Health Goods kill chance, all levels/Super shared 12-frame cap, post-hit 4% threshold, shields/misses/drain/debt/lethal exclusions, caps/removal, Crafter/admin/rewards and disposal\n"
+  },
+  {
+    "file": "Development\\tests\\neutralization-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:10/20/30percent1s stun,20/30/40percent erasure,1s attack cooldown after success/failure and all listed immunities.\n"
+  },
+  {
+    "file": "Development\\tests\\ninja-earrings.test.cjs",
+    "code": 0,
+    "output": "PASS Ninja Earrings all ranks, retrospective drop count, live crit/haste and stat display, HUD stacks, 30% drop increase, guaranteed drops, 10-sale unlock, removal and fresh-run reset\n"
+  },
+  {
+    "file": "Development\\tests\\nuclear-bean-bag.test.cjs",
+    "code": 0,
+    "output": "PASS Nuclear Bean Bag landing blast5x, expanding shock2x, radius separation, independent ten-second poison, minimum tick and refresh\nPASS doubled shockwave reach, longer travel, bright layered visible rings\n"
+  },
+  {
+    "file": "Development\\tests\\nuclear-bean-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS single-stroke mushroom outline without internal cap seam\nPASS mushroom cap/stem pattern, incomplete/other symbols rejected and safe routing\n"
+  },
+  {
+    "file": "Development\\tests\\one-hundred-ghost-tales.test.cjs",
+    "code": 0,
+    "output": "PASS 280%/20-frame vortex damage,4s lifetime,225% Haste2s floor,30% nonstacking slow,180px placement/Racer scaling,30% heal up to5%MaxHP on any owned kill inside,one roll across overlaps/cap/cleanup/dispose,fusion and both runtimes\n"
+  },
+  {
+    "file": "Development\\tests\\opera-glass.test.cjs",
+    "code": 0,
+    "output": "PASS Opera Decked Out unlock/persistence, all EXP tiers/additive shop/Spool, no retroactive levels, overflow levels, additive weapon-only damage, retained EX, passive/removal exclusion,999-display cap, Super/admin/Crafter/File preservation\n"
+  },
+  {
+    "file": "Development\\tests\\optimized-projectiles.test.cjs",
+    "code": 0,
+    "output": "PASS: 1000 seeded sweeps, no omitted overlapping bounds; 7903/400000 candidate checks (2.0%).\nPASS: live fusion, 80 bullets/s independent of Haste/frame step, 3-7 damage, four-hit limit, small knockback, lifetime and autoattack disable.\nPASS: staggered single rounds and viewport-edge range beyond the original lifetime.\nPASS: full bloom/tail offscreen cleanup on both axes and moving cameras.\nPASS: continuous spray and in-flight rounds persist through EX start/end, with60/s EX and80/s normal cadence.\nPASS: blue EX rounds have unlimited pierce; normal rounds retain four-hit cap.\nPASS Dec EX: same60/s straight blue cone and pierce; emitter tracks visible enemy, original weapon keeps manual aim, no normal duplicate rounds.\nPASS tracked cone selects an aimed visible target and resolves damage enhancements from Decagrammaton.\n"
+  },
+  {
+    "file": "Development\\tests\\orbital-compass-ex-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS Compass Saturn/circular ring, scale/stroke order, rejection and no umbrella fallback\n"
+  },
+  {
+    "file": "Development\\tests\\orbital-compass.test.cjs",
+    "code": 0,
+    "output": "PASS Orbital Compass seven levels, target launch, return, hit-limit single explosion, per-target cooldown, Racer scaling, MAX glow and runtime integration\nPASS Compass EX kill bonus bypasses cooldown, double size, ten-second lifetime and missing weapon\nPASS EX rebounds repeatedly and follows player movement\nPASS EX acceleration, piercing and This Direction? title\nPASS instant rebound at Plana while initial launch still accelerates\nPASS one normal throw per accepted EX hit, two total per kill, no recursion\n"
+  },
+  {
+    "file": "Development\\tests\\overheated-overclocking.test.cjs",
+    "code": 0,
+    "output": "PASS Overclocking achievement/persistence, ranks and ATK display, nondamage MaxHP drain/floor, exact Luminous+Jacket shielding, Super no-drain/Skill damage, charge cap, future negation and Super File replacement.\n"
+  },
+  {
+    "file": "Development\\tests\\pause-menu.test.cjs",
+    "code": 0,
+    "output": "PASS: right-click backs out of EX/Settings and resumes only at pause root.\nPASS: pause affects canvas only, leaves sidebar enabled and ignores browser shortcuts/outside-page keys.\nPASS Exit confirmation, No/right-click stay paused, Yes restores canvas before home callback\nPASS Yes invokes return-home callback exactly once\n"
+  },
+  {
+    "file": "Development\\tests\\phrenapates.test.cjs",
+    "code": 0,
+    "output": "PASS Phrenapates separate progression, ranks/caps/refresh/expiry, shared CRT, card+umbrella heal eligibility/probability/clamp, owner-attributed real kills, cleanup exclusion, file/Crafter exclusions and both runtimes\n"
+  },
+  {
+    "file": "Development\\tests\\pickup-reentry.test.cjs",
+    "code": 0,
+    "output": "PASS per-drop reentry: leave required,1.5s continuous clearance, paused timer, recontact reset, independent drops and cleanup.\n"
+  },
+  {
+    "file": "Development\\tests\\pipe-bomb-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS boxed TNT separate/joined Ts, reverse stroke order/direction and missing-box rejection\n"
+  },
+  {
+    "file": "Development\\tests\\pipe-bomb.test.cjs",
+    "code": 0,
+    "output": "PASS Pipe Bomb attach/contact damage/follow/persist, any-source carrier death/lethal contact, four 300% blast ticks, fixed radius, knockback/shake, single animation, EX visible non-boss filtering/stacking, size/Haste floors/misses/fusion/reset/disposal/runtime hooks\n"
+  },
+  {
+    "file": "Development\\tests\\plana-base-stats.test.cjs",
+    "code": 0,
+    "output": "PASS Plana HP/ATK/SPD/CRT, additive bonuses, flat SIZE metadata and both previews.\nPASS original 240 px/s preserved at base 1.3x SPD; bonuses apply from normalized movement base.\nPASS character CRT defaults survive stat reset without overwriting explicit admin edits.\n"
+  },
+  {
+    "file": "Development\\tests\\plana-skill.test.cjs",
+    "code": 0,
+    "output": "PASS:composite pattern,stroke order/split circle,missing/reversed parts,opening delay,swept1.5x damage,onehit perenemy,boss stun,sideways knockback,5second recovery,crop bounds.\nPASS: actual projectile minimum/maximum damage and multiplier clamping.\nPASS: fade-in opening, prelaunch hold, reduced visual size, dense blurred trail and eventual cleanup.\nPASS: dodged projectile applies no stun.\nPASS: EX aim locks at fade-in completion and ignores arrow changes during hold and flight.\nPASS:three isolated AI calls,composite mapping,invalid pattern rejection,cancelled recognition stops component jobs.\n"
+  },
+  {
+    "file": "Development\\tests\\plasma-trail.test.cjs",
+    "code": 0,
+    "output": "PASS curved plasma follows actual traveled positions, retains shared gradients/bloom, preserves ordinary straight trails and bounds history.\n"
+  },
+  {
+    "file": "Development\\tests\\poison-tint.test.cjs",
+    "code": 0,
+    "output": "PASS transparent cached poison-green sprite tint, expiry/player/death guards and pause-aware control-independent status ticking\n"
+  },
+  {
+    "file": "Development\\tests\\power-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS: all three levels apply only to starting base damage, leave enhancement damage/other weapons unchanged, provide crit bonuses and weighted rolls; icon exists.\nPASS: splash can inherit enhancement damage while explicitly excluding Growth.\n"
+  },
+  {
+    "file": "Development\\tests\\princess-key-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS: linked-frame EX pattern tolerates scale/order/aspect changes, rejects circle-diamond and routes to synergy.\n"
+  },
+  {
+    "file": "Development\\tests\\princess-key-skill.test.cjs",
+    "code": 0,
+    "output": "PASS: amplifier stats, five0.6second beam ticks, increasing bank amplification, four-second stationary residue AoE, expiration and reset.\nPASS: residue gradually fades, collapses inward before4seconds and releases a fading detonation ring.\nPASS: blue spray persists half a second beyond the3second laser.\nPASS:10?20?40growth; simultaneous targets share10damage then40nexttick; residue uses the full accumulated total.\n"
+  },
+  {
+    "file": "Development\\tests\\princess-key.test.cjs",
+    "code": 0,
+    "output": "PASS: live fusion, 80 bullets/s independent of Haste/frame step, 3-7 damage, four-hit limit, small knockback, lifetime and autoattack disable.\nPASS: staggered single rounds and viewport-edge range beyond the original lifetime.\nPASS: full bloom/tail offscreen cleanup on both axes and moving cameras.\nPASS: continuous spray and in-flight rounds persist through EX start/end, with60/s EX and80/s normal cadence.\nPASS: blue EX rounds have unlimited pierce; normal rounds retain four-hit cap.\nPASS Dec EX: same60/s straight blue cone and pierce; emitter tracks visible enemy, original weapon keeps manual aim, no normal duplicate rounds.\nPASS tracked cone selects an aimed visible target and resolves damage enhancements from Decagrammaton.\n"
+  },
+  {
+    "file": "Development\\tests\\progress-runtime.test.cjs",
+    "code": 0,
+    "output": "PASS runtime account/guest wiring, wallet, audio, purchased unlock/rank and score persistence\n"
+  },
+  {
+    "file": "Development\\tests\\prophet-core-recognition.test.cjs",
+    "code": 0,
+    "output": "PASS real EX recognition accepts stored extra during cooldown, rejects exhausted timer and exposes HUD extra-ready state\n"
+  },
+  {
+    "file": "Development\\tests\\prophet-core.test.cjs",
+    "code": 0,
+    "output": "PASS Prophet all five cooldown tiers, multiplicative shop stacking, locked/secondary/personal unlock and persistence, first-use recharge plus non-resetting extra, independent EXs, failed/cancelled casts, removal, recharge reset, Crafter/admin/Super File\n"
+  },
+  {
+    "file": "Development\\tests\\prst-honars.test.cjs",
+    "code": 0,
+    "output": "PASS PRST Honars four outward walls, viewport edges, flatten/push/damage, pause and eight-second lifetime\n"
+  },
+  {
+    "file": "Development\\tests\\racer-pass.test.cjs",
+    "code": 0,
+    "output": "PASS default Racer Pass, three ranks, additive size family, knockback/pickup, Super File replacement, +20HP once/removal, slot preservation and disable.\nPASS umbrella, cooking and Molotov share item size; pickup radius receives additive percentage.\nPASS golden Super item glow and clean removal on normal icons.\nPASS item icon fit metadata removes transparent padding for normal and Super forms.\n"
+  },
+  {
+    "file": "Development\\tests\\rate-up-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:1/2/3percent2s killwindow,lethalfirsthit,otherweaponfinisher,expiry,bonusdropchance,weight2 andfuturefooddisabled.\n"
+  },
+  {
+    "file": "Development\\tests\\receipt-bundle.test.cjs",
+    "code": 0,
+    "output": "PASS Receipt unlock on appearance, all five discounts/drop denominators/intervals, timed spawns/map continuity/removal/Super/cap retry, Golden exclusion and actual enhancement charges\n"
+  },
+  {
+    "file": "Development\\tests\\red-packets.test.cjs",
+    "code": 0,
+    "output": "PASS Red Packets final-wallet unlock, all pickup-only additive bonus tiers, Super object-count ATK and run retention, real far-coin-only magnet collection, direct reward exclusion and Subscriptions Stage Mode prerequisite\n"
+  },
+  {
+    "file": "Development\\tests\\red-winter-maids.test.cjs",
+    "code": 0,
+    "output": "PASS directional volley cadence, fixed intra-volley timing, 200% Haste floor, component damage/piercing, six-way split, EX chaining/knockback/boss immunity/erasure hooks, 10-second cleanup and both runtimes\nPASS actual MAX ingredient fusion, freed slot and consumed ingredient IDs\nPASS all rear and EX spread bullets use red plasma\n"
+  },
+  {
+    "file": "Development\\tests\\repair-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:15percent chance,5/10/15percent HP caps,1s attempt gate,paused timer,no overheal,starting weapon scope and asset.\n"
+  },
+  {
+    "file": "Development\\tests\\return-this-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS Return This circle/eight-spoke pattern, missing marks rejected and no Strict Rules/Umbrella confusion\n"
+  },
+  {
+    "file": "Development\\tests\\return-this.test.cjs",
+    "code": 0,
+    "output": "PASS Return This one aimed double-size slower ball, expiry-only blast, screen extent, ball-thick arms and current explosion damage\nPASS EX beach ball cannot expire early from enemy hit count\nPASS main EX kills spawn normal-size balls, + and X child blasts reach offscreen targets, no recursive spawns\n"
+  },
+  {
+    "file": "Development\\tests\\reverse-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS: LV1/3upside-down wielder,LV2normal,all weapon aim unchanged andnew icon exists.\nPASS: both renderers flip only the wearer around sprite center with unchanged bounds.\n"
+  },
+  {
+    "file": "Development\\tests\\rgb-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS: RGB cosmetic at all3levels,7-color trail-only tint,all-weapon cosmetic scope,no damage/interval changes and asset.\nPASS: actual plasma renderer recolors head/bloom as well as trail, preserving alpha.\n"
+  },
+  {
+    "file": "Development\\tests\\riding-waves-collision.test.cjs",
+    "code": 0,
+    "output": "PASS both Riding Waves runtimes bypass props, preserve strip walls/island boundary resolver and enforce left/right standing sprites\n"
+  },
+  {
+    "file": "Development\\tests\\riding-waves-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS one/two/three wave casting, no circle-plus confusion, loadout and cancellation routing\n"
+  },
+  {
+    "file": "Development\\tests\\riding-waves.test.cjs",
+    "code": 0,
+    "output": "PASS Riding Waves icon flip, facing travel/speed, 10s duration, 3-character wave, flatten/independent slow, braking/recovery, reset and both builds\nPASS steerable ride, left/right-only sprite facing and surfboard rendering\nPASS live mouse steering priority and slight nose-up board tilt\nPASS Riding Waves weapon damage and repeated normal hit interval, curling crest/wake draw\nPASS surfing blocks ordinary contact only, preserves boss/projectile damage and restores normal contact on exit\n"
+  },
+  {
+    "file": "Development\\tests\\run-abandonment.test.cjs",
+    "code": 0,
+    "output": "PASS quit/close discard active run, fresh navigation contains no checkpoint, permanent account state preserved and storage failure cannot resume old run\n"
+  },
+  {
+    "file": "Development\\tests\\run-score.test.cjs",
+    "code": 0,
+    "output": "PASS: real defeat categories, stage snapshots, one endless result and protected counter snapshots.\n"
+  },
+  {
+    "file": "Development\\tests\\running-spawns.test.cjs",
+    "code": 0,
+    "output": "PASS: moving-direction arrivals cap at3/s, perpendicular overflow, vertical routing, stationary balance and bounded-map fallback.\nPASS: one-slot elite headcount, offscreen exclusion and crowded slowdown.\nPASS Customer Service adds mobs to actual arrivals and respects crowd capacity\nPASS only 50 actual visible enemies trigger crowd slowdown, regardless of elite/Mega flags\n"
+  },
+  {
+    "file": "Development\\tests\\runtime-character-reset.test.cjs",
+    "code": 0,
+    "output": "PASS both real runtime callbacks reset keyed character registries without startup iterable errors\n"
+  },
+  {
+    "file": "Development\\tests\\safety-helmet.test.cjs",
+    "code": 0,
+    "output": "PASS Helmet levels/chances, negation before shield/HP, 140px knockback/ripple, resistance/immunity, no cooldown, Super heal/cap, effect expiry, Super File same-slot upgrade and disable.\nPASS Safety Helmet uses existing Crafter item upgrades.\n"
+  },
+  {
+    "file": "Development\\tests\\saint-predator.test.cjs",
+    "code": 0,
+    "output": "PASS Saint Predator levels, damage/cadence/speed/count, one-hit collision, lifetime, frame-step parity, Racer Pass geometry and removal.\n"
+  },
+  {
+    "file": "Development\\tests\\save-store.test.cjs",
+    "code": 0,
+    "output": "PASS stable flags, guest refresh, UID separation, cloud patches, remote merge, offline pending/recovery and normalization\n"
+  },
+  {
+    "file": "Development\\tests\\school-rules-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS rectangle/center circle, stroke order/direction, scale/noise tolerance, missing-symbol rejection and correct weapon route\n"
+  },
+  {
+    "file": "Development\\tests\\sea-shells-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS opposing arrows with separate stems/heads, reverse drawing order/direction and two connected arrows\n"
+  },
+  {
+    "file": "Development\\tests\\sea-shells.test.cjs",
+    "code": 0,
+    "output": "PASS Seashells: eight staggered directions, 175%/393.75% damage, unlimited piercing, hit locks/single waves, small knockback, 200% Haste floor, 8-way split, Racer size, finite two-generation EX (8/16/32 then waves), eight-second expiry, fusion/reset and both runtimes\n"
+  },
+  {
+    "file": "Development\\tests\\seaside-chaos.test.cjs",
+    "code": 0,
+    "output": "PASS aimed sweep, 3x board crit/additive modifiers, normal shell crits, 40% proc path, 1.5s cadence/Haste, five-target sprite piercing, no recursive drops or extra bonus splitting, 13s EX/2x board drops, fusion, sprites and both runtimes\nPASS exact 40% proc boundary and Shell.png sprite rendering\n"
+  },
+  {
+    "file": "Development\\tests\\seeded-events.test.cjs",
+    "code": 0,
+    "output": "PASS:27chart rows, shared22s ring cleanup/378total, repeat windows during freeze, real lifetimes, absoluteSPD/defaults, deterministic all-variant generation after17min.\nPASS: blocked-wave retry without duplication, one group expiration and frame-independent seeded event identities.\n"
+  },
+  {
+    "file": "Development\\tests\\sensei-umbrella.test.cjs",
+    "code": 0,
+    "output": "PASS Sensei Umbrella Stage5 unlock/persistence, upgrades, continuous aimed slashes, unlimited targets, MAX double hit, minimum interval, autoattack toggle, enhancements and runtime wiring\n"
+  },
+  {
+    "file": "Development\\tests\\serve.test.cjs",
+    "code": 0,
+    "output": "PASS Serve! persistent ten-minute Plana unlock, seven levels, viewport bounce, lifetime X blast shape/damage, cooldown, Racer size, MAX enhancement/glow and runtime integration\n"
+  },
+  {
+    "file": "Development\\tests\\shell-core-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS horizontal opposing arrows with separate stems/heads, reverse drawing order/direction and two connected arrows\n"
+  },
+  {
+    "file": "Development\\tests\\shell-core.test.cjs",
+    "code": 0,
+    "output": "PASS Shell Core staged 8/50/90 attack, returning conches, EX16/100/triple damage/10s, component damage/split10, all-EX30% cooldown, six-stat10s buff/30s lock, clean HP/shop/Sugar/Hardcore removal, MAX Prophet fusion/free slot/one Super\n"
+  },
+  {
+    "file": "Development\\tests\\shop-effects.test.cjs",
+    "code": 0,
+    "output": "PASS sheet stat values/caps at every rank, live crit 10->12->10, non-stacking/refunds, regeneration, defense, cooldown, skill/EXP/Credits/enhancement modifiers, limits/bans/Hardcore and unlock gates\n"
+  },
+  {
+    "file": "Development\\tests\\shop-gameplay-integration.test.cjs",
+    "code": 0,
+    "output": "PASS real combat and stat panel agree on 12% Crit; refund restores 10%; ATK, Skill Up, defense, EXP, Growth and collected Credits use purchased bonuses\nPASS run-earned Credits excludes account balance restoration and shop refunds\nPASS passive healing cannot resurrect a defeated player\n"
+  },
+  {
+    "file": "Development\\tests\\shop-menu.test.cjs",
+    "code": 0,
+    "output": "PASS shop opens, upgrades accessible, home return and future sections gated\n"
+  },
+  {
+    "file": "Development\\tests\\shop-upgrades-menu.test.cjs",
+    "code": 0,
+    "output": "PASS all three saved catalogs, correct counts, selection details, category changes, keyboard navigation and Back\nPASS 32 distinct inline icons without separate image assets\nPASS Supports ability purchases once at catalog cost and unlocks support selection\nPASS escalating costs, rank caps, refunds/refund-all, stat purchases and insufficient funds\nPASS undefined future systems cannot consume Credits\n"
+  },
+  {
+    "file": "Development\\tests\\simulate-game.test.cjs",
+    "code": 0,
+    "output": "PASS simulate enters focused preview, opens home repeatedly, exit restores dev controls\n"
+  },
+  {
+    "file": "Development\\tests\\size-up-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS: size1.15/1.2/1.25,multiplicative weapon-level stacking,orbit multiplier,starting weapon isolation and asset.\n"
+  },
+  {
+    "file": "Development\\tests\\skill-accuracy.test.cjs",
+    "code": 0,
+    "output": "PASS: local cancellation matcher returns no empty target and chooses Supernova over first-slot Umbrella.\nPASS: Supernova selects closest skill in either slot order despite misleading Umbrella AI prediction.\nPASS: open-bottom3spike crown accepted and missing diamond rejected.\nPASS: Supernova reference, small/reversed strokes, and rejection of Umbrella symbol.\nPASS: circle-arrow-X order and equivalent casting/damage for tiny, huge and squashed patterns.\nPASS: CLIP and QuickDraw cooperation, rough-symbol rescue, empty/incorrect rejection, offline fallback, cancellation, reference invariance, accuracy damage anchors and limits.\n"
+  },
+  {
+    "file": "Development\\tests\\skill-casting.test.cjs",
+    "code": 0,
+    "output": "PASS: blank timeout, five-second cap, multi-stroke idle reset, early submission, cancellation penalties, stale AI results, three-minute per-weapon cooldown, recognition errors, sketch bounds.\nPASS: positive ink has no raw-pixel size threshold; recognition checks the normalized shapes.\nPASS: ready-weapon fallback, optional ultimate fallback, all-cooling block and independent deduplicated cooldowns.\nPASS: drawing resolves the matching weapon independently of HUD selection; only that skill cools down.\nPASS: failed Supernova recognition leaves every skill ready.\nPASS: empty right-click/pause cancel has no cooldown; ink penalty uses supplied matching skill.\nPASS: ambiguous/explicitly invalid results cannot apply a cooldown even with a high score.\nPASS purchased special cooldown reduction affects the actual cast timer\n"
+  },
+  {
+    "file": "Development\\tests\\skill-drawing-safety.test.cjs",
+    "code": 0,
+    "output": "PASS 156 canonical/rough mouse patterns against 39 skills, full rival pool, missing/cooling skill no fallback, cancellation safety, missing components and mixed/blank ink\n"
+  },
+  {
+    "file": "Development\\tests\\skilled-throw-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS Skilled Throw diagonal L outline matching, scale/order tolerance, empty/line/wrong-symbol rejection and weapon routing\n"
+  },
+  {
+    "file": "Development\\tests\\skilled-throw.test.cjs",
+    "code": 0,
+    "output": "PASS Skilled Throw three kill-rethrow cards, double damage rather than instantKO, triple upgraded timeout, eight-card finishes, reset/unequip and runtime/admin integration\n"
+  },
+  {
+    "file": "Development\\tests\\slowdown-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:20/25/30percent proc,15/20/25percent slow5s,30/40/50percent one-time damage,no periodic hits,expiry/pause and icon.\n"
+  },
+  {
+    "file": "Development\\tests\\slowed-tint.test.cjs",
+    "code": 0,
+    "output": "PASS slow tint status/expiry/player/death rules, transparent source-in sprite masks, cached sheets/GIF frames and shared renderer in both previews\n"
+  },
+  {
+    "file": "Development\\tests\\solo-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:5/10/15percent perempty slot,dynamic occupied slots,flat enhancement/Growth exclusion,startingweapon scope,future sword optout,weight9 andasset.\n"
+  },
+  {
+    "file": "Development\\tests\\soul-food-of-all.test.cjs",
+    "code": 0,
+    "output": "PASS Soul Food default single-level acquisition, shared healing, Phrenapates/potion/Repair/Super Jacket/Helmet/Goods, regen and maxHP exclusions, death/cap/removal and admin/disabled behavior\n"
+  },
+  {
+    "file": "Development\\tests\\soviet-cleanliness-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS circle + six-pointed star, stroke order/direction, missing components and competing patterns\n"
+  },
+  {
+    "file": "Development\\tests\\special-pharmaceuticals.test.cjs",
+    "code": 0,
+    "output": "PASS Pharmaceuticals survival unlock, persistent eligibility, ranks, penalty reduction, benefits preserved and MAX cap\n"
+  },
+  {
+    "file": "Development\\tests\\speed-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS: Speed Tuning20/30/40SPD,20percent main-base penalty,additive SPD/product damage stacking,shared stat display and clean removal.\n"
+  },
+  {
+    "file": "Development\\tests\\spiked-serve-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS circle with three vertical slices casts Critical Hit; incomplete patterns rejected\n"
+  },
+  {
+    "file": "Development\\tests\\spiked-serve.test.cjs",
+    "code": 0,
+    "output": "PASS staggered five balls, permanent target ignition until death, timed pools, EX double pool size/damage/duration, Haste floor and fusion\nPASS boss/elite/Mega ignition threshold10-25% Max HP, ordinary unlimited and live burn stops after threshold\n"
+  },
+  {
+    "file": "Development\\tests\\splash-ex.test.cjs",
+    "code": 0,
+    "output": "PASS Splash EX screen-length pierce, aimed shape, all surviving targets slow80% for5s, independent slow timer, death/immunity handling, water spray and integration\n"
+  },
+  {
+    "file": "Development\\tests\\splash-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS Splash droplet/up-arrow reference, stroke/scale tolerance, missing/wrong pattern rejection and loadout routing\n"
+  },
+  {
+    "file": "Development\\tests\\sports-drink.test.cjs",
+    "code": 0,
+    "output": "PASS Sports Drink timed ranks, HP-only penalty, shield/drain exclusions, food expiry, Super crit and mitigated aim instability\n"
+  },
+  {
+    "file": "Development\\tests\\sprite-oval.test.cjs",
+    "code": 0,
+    "output": "PASS: ellipse fit meets90%coverage/5%empty on oval sprites and reports diagnostics.\n"
+  },
+  {
+    "file": "Development\\tests\\squeeky-clean.test.cjs",
+    "code": 0,
+    "output": "PASS Squeeky Clean guaranteed existing/new chain spread, ten seconds, pause, expiry and unequip\n"
+  },
+  {
+    "file": "Development\\tests\\stage-enemy-stats.test.cjs",
+    "code": 0,
+    "output": "PASS: campaign/endless mapping, exact bases, immunity,eliteHP and minute-based endless scaling.\n"
+  },
+  {
+    "file": "Development\\tests\\stat-highlights.test.cjs",
+    "code": 0,
+    "output": "PASS: important stats/effects highlighted and dark bitmap outlines preserved.\nPASS Mastery strength/warnings red, rewards green and caution yellow without recoloring dark outlines\n"
+  },
+  {
+    "file": "Development\\tests\\stationary-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:stationarymain+20/25/30percent,allweaponinterval-.30/.40/.50,actualAris/Nova/synergyfiring andmovementremovesbonuses.\n"
+  },
+  {
+    "file": "Development\\tests\\status-effects-admin.test.cjs",
+    "code": 0,
+    "output": "PASS admin Flattened/80% Slow buttons, five-second statuses, viewport/dead filtering, bosses and both previews\n"
+  },
+  {
+    "file": "Development\\tests\\strict-rules-pattern.test.cjs",
+    "code": 0,
+    "output": "PASS Strict Rules circle/plus recognition, flexible order/scale/aspect, missing component/wrong pattern rejection and routing\nPASS rough offset/tilted plus cannot become Umbrella even with biased AI or Handbook cooldown\n"
+  },
+  {
+    "file": "Development\\tests\\strict-rules.test.cjs",
+    "code": 0,
+    "output": "PASS Strict Rules three tiered rings/counts, size/radius/damage, ten-second persistence beyond hit budget, normal suppression/resume, reset and integration\n"
+  },
+  {
+    "file": "Development\\tests\\student-handbook.test.cjs",
+    "code": 0,
+    "output": "PASS Student Handbook levels, count/duration/damage, orbit geometry, independent seven-hit budgets/cooldowns, five-second Haste floor, resistance-aware knockback, Racer Pass, acquisition/enhancement/MAX glow and both runtimes\nPASS reduced handbook dimensions, enclosing circle, emergence/retraction scaling and shrinking fade trails\n"
+  },
+  {
+    "file": "Development\\tests\\stunned-status.test.cjs",
+    "code": 0,
+    "output": "PASS: onscreen-only3s stun,head-centered proportional stars,expiry hiding and admin button.\nPASS: stun stars use elapsed gameplay time to select decoded GIF frames.\n"
+  },
+  {
+    "file": "Development\\tests\\subscriptions.test.cjs",
+    "code": 0,
+    "output": "PASS Subscriptions pending lock, three real ATK/DR tiers, live wallet/stat/HUD switching, exact drain/zero/pause/removal, fractional Pharmaceuticals/MAX, multiplicative DR and actual upgrades/admin\nPASS real shared Credit wallet/spending integration and immediate restoration after pickup income\n"
+  },
+  {
+    "file": "Development\\tests\\sugar-cubes.test.cjs",
+    "code": 0,
+    "output": "PASS Sugar unlock, all Haste/SPD ranks and shared stats, stable pickup HP penalty, before/after Lemonade, Pharma tiers/no healing, shop HP growth/refunds, Hardcore acquisition/exit, Super/removal/admin and Super File\n"
+  },
+  {
+    "file": "Development\\tests\\summer-sunglasses.test.cjs",
+    "code": 0,
+    "output": "PASS Summer Sunglasses ranks, ranged/multishot crit thresholds, Plana 10-minute unlock, separate five-tick stacks, exact 500% totals, exclusions and reset\nPASS separate stack start times retain five-second timing through the next-tick queue\nPASS noncritical damage metadata reuses the same variance roll and avoids critical-rounding drift\n"
+  },
+  {
+    "file": "Development\\tests\\super-synergy.test.cjs",
+    "code": 0,
+    "output": "PASS: half/fullshaft,3synergy instant hammer,LV50ground/pickup,MAX/Super item,atomic fusion,one perrun,no placeholder recipes.\nPASS admin hammer pieces: half-shaft, shaft, held hammer; no duplicate grants or recipe bypass; both previews wired.\n"
+  },
+  {
+    "file": "Development\\tests\\supercharged-bayonet-icon.test.cjs",
+    "code": 0,
+    "output": "PASS charged bayonet icon combines cached original bayonet and electric lightning artwork\n"
+  },
+  {
+    "file": "Development\\tests\\supercharged-bayonet.test.cjs",
+    "code": 0,
+    "output": "PASS Supercharged Bayonet four homing projectiles/range250/life4s,80%/176% damage,shared20-frame proc gate,normal10-target lightning versus EX all-visible/boss/offscreen filtering,0.5s lightning hit lock,16s expiry,Haste4s floor,Racer/split4,fusion/reset/runtime hooks\n"
+  },
+  {
+    "file": "Development\\tests\\supply-boxes.test.cjs",
+    "code": 0,
+    "output": "PASS Supply loot probability boundaries/counts, locked upgrade conversion, 10-20s/500-1000px/4-cap spawning, valid placement, 2-4 hit durability even with 1HP admin, no enemy defeat/procs, no distance despawn, refill, stage reset and reserved boosters\n"
+  },
+  {
+    "file": "Development\\tests\\support-items.test.cjs",
+    "code": 0,
+    "output": "PASS support gate, healing, cooldowns, projectile-only shield, dash invulnerability, net cone/loot and No Support\nPASS real loot collection excludes Secret Tech Notes\nPASS C input respects pause/forms and cooldown timers freeze during menus\n"
+  },
+  {
+    "file": "Development\\tests\\sweepers.test.cjs",
+    "code": 0,
+    "output": "PASS: both Sweepers60% of Mob, standard/elite stats, 5frames/8directions, crop bounds and spawn weights.\nPASS: Sweepers share Mob circular hitbox and sprite-center offsets.\nPASS: Mob8HP/2ATK/6EXP, Mega600HP and exclusive3minute automatic spawn cutoff.\nPASS: distinct Sweeper bases/rewards, shared96pxspeed and exclusive300s end.\nPASS: Heavy Sweeper starts exactly180s and stops at300s.\nPASS: Shiroko25000HP/20ATK/288pxspeed/5000EXP.\n"
+  },
+  {
+    "file": "Development\\tests\\swipe-skill.test.cjs",
+    "code": 0,
+    "output": "PASS Swipe rank proc/damage/block odds, random rotations, two-second life, 7+3+3 hit limits, 0.5s cooldown, critical chaining, Racer exclusion, FLAT baseline, movement-only Flattened/contact damage, progression and five-second Umbrella hold\n"
+  },
+  {
+    "file": "Development\\tests\\synergy-icon.test.cjs",
+    "code": 0,
+    "output": "PASS Koyuki Ball icon circle clips the white sprite corners\nPASS medal icon over small procedural explosion\nPASS: both colored glow passes render and first-MAX weapon is drawn last.\n"
+  },
+  {
+    "file": "Development\\tests\\target-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS: first target per projectile,marked-only20/25/30percent sharing,no recursive hooks,dead mark cleanup,weight9 and icon.\n"
+  },
+  {
+    "file": "Development\\tests\\thread-spool.test.cjs",
+    "code": 0,
+    "output": "PASS Thread Spool unlock at 600 active Plana seconds, normal/Super levels, admin progression, pickup display/stacking, EXP/Credits gains/removal and reward lock/disable gates\n"
+  },
+  {
+    "file": "Development\\tests\\throwing-cards.test.cjs",
+    "code": 0,
+    "output": "PASS Throwing Cards spiral speed/growth, seven levels, ten-hit/unlimited limits, 50-frame cooldown, lifetime/cadence, Racer size, actual Phrenapates healing, default upgrades, enhancement/MAX glow and both runtimes\nPASS enemy-seeking moving spiral center, smooth direction changes/retargeting, 10% smaller orbit and retained speed/spin settings\nPASS ten fading afterimages plus live card, oldest-first opacity and independent trail cleanup\n"
+  },
+  {
+    "file": "Development\\tests\\time-to-surf.test.cjs",
+    "code": 0,
+    "output": "PASS Time to Surf unlock persistence, seven levels, opposite vertical waves, world-space drift, lifetime/cooldown/unlimited hits, Racer scaling, MAX enhancement/glow and both runtimes\n"
+  },
+  {
+    "file": "Development\\tests\\timed-enemy-events.test.cjs",
+    "code": 0,
+    "output": "PASS:5second15Mob cluster, unique points, default/no-timeout config, capacity retry without duplicates and invalid-anchor retry.\nPASS:65second30Sweeper horde fires once, default/no-timeout config and fixed straight heading.\nPASS:90second140HeavySweeper two-wall formation,120HP/4EXP/defaultATK and98second expiry cutoff.\nPASS:155second50Sweeper ring, full circular geometry, default stats and163second expiry.\nPASS:165second10Mob stampede, single direction warning, perpendicular line,500HP/doubleATKSPD/8EXP and185s expiry.\n"
+  },
+  {
+    "file": "Development\\tests\\title-menu.test.cjs",
+    "code": 0,
+    "output": "PASS title menu blocks game until Play, settings, volume, keyboard and canvas handoff\nPASS simulated entry reopens home and Play resumes\nPASS instant testing bypasses all menu phases\nPASS chosen-kit and instant/retry starts fill final Max HP\n"
+  },
+  {
+    "file": "Development\\tests\\true-infinite-handbooks.test.cjs",
+    "code": 0,
+    "output": "PASS 18 permanent alternating-ring books, 115% damage, 8-way enhancement, weapon-only20% crit, inherited50% crit damage, normal/Super Mint fusion and every tenth-hit inheritance\nPASS blue/maroon cached recoloring restores original alpha and removal clears retained bonuses/projectiles\nPASS Haste immunity and Racer Pass ring/sprite scaling\nPASS graduated ring sizes, fourth alternating ring, 4x damage/cannot-miss, own-player 100-kill lifetime, remaining counter, recast without duplicates and cleanup\nPASS stage visual reset preserves EX counter and fourth ring\n"
+  },
+  {
+    "file": "Development\\tests\\trumpet-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:8/6/4frame cooldown,increasing volume,independent overlapping nonloop voices,natural cleanup,starting weapon scope and assets.\nPASS: volume slider scales new and overlapping doots live,including mute,without cutting/restarting playback.\nPASS: LV1effectivegain3.125 (5x2.5xoriginal0.25),scaledbyslider.\nPASS: LV2/LV3 gains derive from the shared LV1 variable at2x/3x.\n"
+  },
+  {
+    "file": "Development\\tests\\tuning-admin.test.cjs",
+    "code": 0,
+    "output": "PASS: per-part spawn buttons, level3 manual spawn, invalid level guard and safe-placement failure feedback.\nPASS: Duel Trigger admin spawn clamps to its ownLV2 cap.\n"
+  },
+  {
+    "file": "Development\\tests\\tuning-menu.test.cjs",
+    "code": 0,
+    "output": "PASS: attachment diagram, shared stats, three slots, equip/remove/sell and strengthen actions retain mechanics.\nPASS: no Tuning Part lighting; only offscreen drops display a directional marker.\nPASS: connectors join actual box edges, transparent bitmap surfaces and64px ground icons.\nPASS: centered slot row, angled weapon preview and tuning HUD anchored below HP numbers.\nPASS: white sprite glow on ground and menu/HUD icons, without restoring ground lighting.\nPASS: choosing third box directs Equip/Swap there and keeps selection visibly highlighted.\nPASS: pressing empty box2 keeps Found description and enabled Equip, and equips into box2.\nPASS: Cold Tuning ground icon preserves its original304:240 proportions.\nPASS: equipped Tuning Part HUD icons stack vertically below HP numbers.\nPASS: capped stamps showMAX,includingDuelTriggerLV2;lowerlevelsretainLVnumber.\nPASS: Finish requires full-body clearance plus1.5s off-item; premature recontact resets it; consumed Found does not block another pickup.\nPASS returned parts do not double count, stage cleanup preserves run history, real Sell actions unlock Part Hunter at ten\n"
+  },
+  {
+    "file": "Development\\tests\\tuning-parts.test.cjs",
+    "code": 0,
+    "output": "PASS: normal/Yuuka rolls, three slots, duplicate prevention, swap-level retention, exclusions, max3, one-level consumption and sale multipliers.\n"
+  },
+  {
+    "file": "Development\\tests\\umbrella-stats.test.cjs",
+    "code": 0,
+    "output": "PASS: umbrella10-14range,120%nominal12damage,1.5sinterval and0.5shit cooldown under Haste.\nPASS: umbrella invisible handle extension hits close targets while retaining direction/outer range.\nPASS: admin autoattack toggle suppresses Umbrella and re-enables normally.\n"
+  },
+  {
+    "file": "Development\\tests\\upgrade-description-fit.test.cjs",
+    "code": 0,
+    "output": "PASS long descriptions fit available width/height and restore original size on resize\n"
+  },
+  {
+    "file": "Development\\tests\\usb-menu.test.cjs",
+    "code": 0,
+    "output": "PASS automatic revive before Game Over, one charge per death, exhaustion, both runtimes and removed in-game EX tooltip\n"
+  },
+  {
+    "file": "Development\\tests\\usb.test.cjs",
+    "code": 0,
+    "output": "PASS USB cumulative charge accounting, boss protection/mini clear, three levels/Super, persistent run-only ATK/SPD, exhaustion/no refill, Hardcore, doubled healing, unlock and runtime wiring\n"
+  },
+  {
+    "file": "Development\\tests\\wakamo-bayonet.test.cjs",
+    "code": 0,
+    "output": "PASS Wakamo Bayonet Stage4 unlock, seven upgrades, proximity-only activation/reach, unlimited swept hits, MAX two-hit combo, knockback, sprite afterimages, Racer and runtime integration\nPASS normal Bayonet forward visual/collision offset and all-direction origins\n"
+  },
+  {
+    "file": "Development\\tests\\warm-home.test.cjs",
+    "code": 0,
+    "output": "PASS Quit/home never captures or displays stretched arena, account-gated real home appears before assets finish and becomes interactive automatically without Esc\n"
+  },
+  {
+    "file": "Development\\tests\\warm-retry.test.cjs",
+    "code": 0,
+    "output": "PASS direct game retry route, preserved preview/seed, one-shot frame handoff, cold loader and fresh-run destination path for Retry, Quit, Character Select and Scores\nPASS dev Quit/home returns normal shell, explicit normal return works and Retry stays in selected test runtime\n"
+  },
+  {
+    "file": "Development\\tests\\water-dousing.test.cjs",
+    "code": 0,
+    "output": "PASS Water Dousing levels, aimed cone/front-back collision, all-target damage, immunity-aware knockback, movement-only MAX hold, cadence, disable and Sports Drink clear unlock\nPASS Water Dousing unlock gating, acquisition, LV1 through MAX upgrade choices and Crafter enhancement\nPASS progressive water release, outward age ordering, curved swing, finite droplet lifetime and stream rendering\nPASS active curved water sweep follows player displacement without resetting emission\n"
+  },
+  {
+    "file": "Development\\tests\\weak-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:Weak20/25/30percent proc/ATK,5/7/10percent additive vulnerability,3s expiry,no base mutation and both icons.\n"
+  },
+  {
+    "file": "Development\\tests\\weapon-glow.test.cjs",
+    "code": 0,
+    "output": "PASS golden MAX glow for all basic weapons, existing blue/pink colors, Plana awakened CSS, Super items and lower-level cleanup.\n"
+  },
+  {
+    "file": "Development\\tests\\weapon-tuning.test.cjs",
+    "code": 0,
+    "output": "PASS:main-30/40/50percent,otherweapons+4/6/8percent,independent stacking,clean removal andcustom main weapon.\n"
+  },
+  {
+    "file": "Development\\tests\\winter-season.test.cjs",
+    "code": 0,
+    "output": "PASS Winter Season: permanent five books, fixed Haste-independent firing/orbit, 25%/70% damage, seven-hit icicles, strongest-only 30% slow, five-way enhancement split, Racer size/orbit, ten-book EX/triple total shots for 15s, expiry/cleanup, MAX fusion and both runtimes\n"
+  },
+  {
+    "file": "Development\\tests\\yuuka-headband.test.cjs",
+    "code": 0,
+    "output": "PASS Headband all ranks, live SPD/display, melee and starter damage, ranged/multishot exclusions, JTF stacking/removal and Plana-only paused survival unlock\n"
+  },
+  {
+    "file": "Development/tests/golden-crafter.test.cjs",
+    "code": 0,
+    "output": "PASS: real MAX-pair eligibility, atomic fusion, free slot, duplicate enchantment inheritance, invalid-output rejection and no invented live recipes.\nPASS: first MAX weapon determines the top crossed icon layer regardless of inventory order.\nPASS Synnergy Ban blocks fusion eligibility\n"
+  },
+  {
+    "file": "Development/tests/ex-skill-reference.test.cjs",
+    "code": 0,
+    "output": "PASS loadout-only EX IDs, no-skills loadout, Supernova inherited/ultimate, pristine independent reference clones\nPASS equipped-only EX visibility survives authored flex display rules\n"
+  },
+  {
+    "file": "tests/runtime-sync.test.cjs",
+    "code": 0,
+    "output": "PASS 231 runtime files synchronized to both build targets, including production transformations\n"
+  },
+  {
+    "file": "tests/alpha-release.test.cjs",
+    "code": 0,
+    "output": "PASS Alpha build isolation/defaults, guest/account login gate, hidden-until-ready and pop-out/session/blocked-popup behavior\n"
+  }
+]

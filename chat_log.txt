@@ -11729,3 +11729,85 @@ User: Pause EX tab only active equipped weapons. Move full skills/pattern compil
 Assistant: Implemented equipped-only pause filtering and keyboard navigation, shared pristine reference cache, Armory left preview with description/EX/pattern, and Plana umbrella reference entry. Existing ordering preserved. Menu/reference regressions passed. Publishing Alpha2.25.2.
 
 Alpha2.25.2 deployed. Alpha release checks passed and four changed live reference/menu/layout files matched generated release. Hosting retention kept one active version.
+
+User: fix any bugs or failed syncs during Development-to-main merge.
+Assistant: Audited same-commit branches, generated source sync, all tests and ESM graphs. Fixed authored CSS overriding hidden EX weapon buttons. Corrected stale recipe-count regression and added full runtime sync check. Final259 tests passed;231 runtime files synchronized to both targets;3850 assets validated;6 ESM graphs linked. Publishing Alpha2.25.3.
+
+Alpha2.25.3 deployed successfully. Post-deploy runtime sync recheck passed, live stylesheet/runtime/manifest matched generated build; one active Hosting version retained.
+
+User: Added Summer Vacation (Serve! + Time to Surf), supplied stats, Azusa swimsuit portrait icon. Hot sunny day EX50% vulnerability and mild red screen10seconds;8-ray sun drawing. Clarification: normal20% lasts until death;EX50% replaces20%.
+Assistant: Implemented bouncing volleyballs and explosion, lasting20% marks, visible-only50% EX replacement/additive other debuffs/red overlay, recipe/save/admin/pause/Armory references and both runtimes. Using explicit130% explosion table instead of conflicting1.8x note. Targeted regressions and both225-module graphs passed; full pattern safety check pending.
+
+Summer Vacation full drawing safety passed160cases across40skills. Build validated3854 asset references. Runtime sync and Alpha release checks passed. Publishing Alpha2.26.0.
+Alpha2.26.0 deployed. Live weapon, combat debuffs, recipe, drawing, both runtime modules and version verified against generated build. Hosting retention kept one active version.
+Final Summer Vacation release check caught missing pause icon index for the newly added entry. Added explicit Azusa portrait mapping, pause tests passed, rebuilt/redeployed same release and verified live mapping/runtime sync.
+
+User: Added Cheerleading Practice (Cheering Balloons + Saint Predator), supplied stats, Kotori portrait. EX One, Two! One two three four!3x firing2x damage10seconds;3overlapping circles in triangle.
+Assistant: Implemented15-ball rings with screen/terrain/enemy bounces,grade/Racer/Flat scaling,EX with HUDtimer,recipe/icon/save/admin/pause/Armory/both runtimes. Fixed recognition collision with3-box Princess/Key pattern. Tests passed including164drawing cases/41skills. Publishing Alpha2.27.0.
+
+Alpha2.27.0 deployed. Runtime sync and Alpha checks passed;live weapon/recipe/pattern/pause/both runtimes and version matched build. Retention kept one active version.
+
+User: Added Frosted Beach (Splash! + Orbital Compass), suppliedstats,30%2secondfreeze withconstantdamage;EX Last Winter freezesvisibleenemies10seconds;3crossinglines60degreespattern. User provided Equipment_Icon_Necklace_Tier2.png icon in reply;cold damage unspecified.
+Assistant: Implemented with announced temporary200%weapon damage1/seccoldticks,3staggeredshells,fixedsnowflakegeometry,size-scaledcircularshellhitboxes,normal/EXfreeze,recipe/save/admin/pause/Armory/bothruntimes. Weapon/freeze/coldexisting/menu/fusiontests pass,227-modulegraphslinked;fullpatterncheckpending.
+
+Frosted Beach full recognition safety passed168cases across42skills. Runtime sync234files,Alpha release checks and3866asset references passed. Publishing Alpha2.28.0.
+Final Frosted Beach check: retained snowflake hit detection for its full0.5second life so later entrants are damaged once. Added late-entry regression; passed. Completing same release build.
+Late-entry test initially counted the other two active shells in its volley as extra hits. Isolated one snowflake and reran: passed, late entrants hit once per snowflake. Earlier premature test-pass note is superseded by this exact result.
+Alpha2.28.0 deployed. Final late-entry snowflake regression,234-file sync and Alpha checks passed; live six integration modules and version match build.
+
+User: Added Snow Queen Nagusa (Frosted Beach + Sports Drink), suppliedstats/icon,global20Crit,constantfreeze;EX Nagoos10secondwindow permanentnonbossfreeze,bossthaw10sec. Clarified5fullcrossinglines and40%chanceonlyextra75%coldwhileallmisthitsfreeze.
+Assistant: ImplementedSuperrecipe,itemconsumption,fixedmist/normalfreeze/coldproc,global20Critincombatandpanels,Nagooscontinuousvisiblefreeze/permanentnonboss/limitedboss,bufftimer,icon/save/admin/pause/Armory,bothruntimes. Tests passed172drawingcases43skills plusrealcraft/crit/freeze/timing. PublishingAlpha2.29.0.
+
+Alpha2.29.0 deployed. Runtime sync235files and Alpha release checks passed;8liveintegrationmodules/version matchedbuild. Hostingretentiononeactiveversion. Earlier probes for nonexistent character-stats-panel/combat-stats test filenames were replaced with actual live-crit-display and weapon tests, which passed.
+
+User: Added Multi Launch Rocket System,Supernova+SaintPredator,MP_Firearm.png,275%damage,twoopposingpermanentCCWmissilestreams,Hasteindependent.ICBMEXmissileup/crashkillallnonbossmapenemies,crosshairpattern.
+Assistant: Implementedone6secondrevolution,26x400baselinebeams,reusedmissileart,.5secondhitcooldown,sizebonuses;ICBM1.5seconddelayedmapwidekill,bossprotection;crosshairoutsidecirclepreventsStrictRulesconflict.Recipe/save/admin/pause/Armory/bothruntimes.Tests176drawingcases44skills andtargetedweapon/EX/fusionpassed.PublishingAlpha2.30.0.
+
+Alpha2.30.0 deployed.236runtimefiles synchronized,Alphachecks passed;live6integrationmodules/versionmatchedgeneratedrelease.Retentiononeactiveversion.
+
+User: Sensei umbrella notunlockedinArmoryondevaccount. Clarification:Not yet revealed.
+Assistant: InspectedopenChrome(UIviaComputerUse)andHTTP:oldorbitrail-c6ff3.web.appsitehas26/84catalogandmissingSensei;canonicalorbitrail.web.appcontainscurrentcatalog. FoundstalealternateHostingorigin,notaccountlock. Implementedlegacyredirectdeploymentandretention;keptdeveloperunlockandStage5normalunlockunchanged. PublishingAlpha2.30.1.
+
+Alpha2.30.1publishedtobothHosting sites. Verifiedoldoriginroot,Development/game/playroutes302tothecanonicalpath;Firebase reservedinitroute200unaffected.CanonicalArmory/manifestmatchbuild,236runtimesyncandAlphacheckspassed. ExplicitSenseiArmorydevtiletestpassed.
+
+User: Added Cleaning and Clearing,MaidForce+Senseiumbrella,C_26C_Icon.png,110%damage4secattack1framefloor,.5secgas,1sechitcooldown,65%chance,smallinstantKOchance. Answered1toinstantKOclarification.
+Assistant: Interpreted65%spreadand1%KO;implementedblueinitial/blackchildgascascades,globalper-targetcooldownandKOimmunity,fullrecipe/source/save/Armory/admincatalog/bothruntimeintegration.NoEXinvented.Targetedtests/230modulegraphs passed.PublishingAlpha2.31.0.
+
+Alpha2.31.0published.Runtime-sync237filesandAlphacheckspassed.Livegas/recipe/save/bothruntimes/versionmatchbuild;legacyDevelopmentURLredirectstocurrentorigin.BothHostingretentionskeptoneactiveversion.
+
+User: EXSkillPureCleaniness,single sparkleicon,applybluegas everyenemy;replaceallblackgaswithblueforthisweapon.
+Assistant: Implementedall-targetbluegasEXincloffscreenandbosses,allbluevisuals,EXchildscalingandexistingnormalrules,noinventedbuffduration. Addedsparklepattern/EX/admin/pause/Armory/bothruntimes.Targetedtestsand180drawingcases45skillspassed.PublishingAlpha2.32.0.
+
+Alpha2.32.0deployed.Runtime237filesync/Alphacheckspassed;7liveintegrationmodulesandversionmatchedbuild.BothHostingretentionhookskeptoneactiveversion.
+
+User: Added Sensei's Fury (Senseis Fury.png), Throwing Cards + Sensei's Umbrella Synnergy; 85% damage, 5-frame attack / 3-frame floor, infinite hits, 60-frame hit cooldown, 160% area, speed 15, range 320, enhancement split 4. EX 'It was supposed to be my win!' gives map-edge slashes at 10x damage for 10 seconds; draw rectangle around a circle with X. User: please continue.
+Assistant: Implemented weapon, card-heal eligibility, MAX fusion, save/admin/Armory/pause references and both runtimes; verified combat, range, cadence, split, EX, colors and UI hooks. Detected rough-drawing overlap with TNT and added explicit structural exclusion. Preparing Alpha 2.33.0; full drawing safety rerun pending.
+
+Assistant validation: Sensei's Fury combat/fusion/size/render-color/runtime-hook tests, menus, 231-module graphs for both runtimes, 184 drawing cases across 46 skills, 238 runtime synchronization and Alpha release checks passed. Published Alpha 2.33.0; seven live integration modules and release manifest match build. Legacy redirect works; both sites retain one active version.
+
+User: All Synnergy and Super Synnergy weapons complete; push 3.0.0. Add admin Development Drumbarka spawn/control using existing joint sprite sheets, direct spawn plus disabled animation-spawn until assets supplied. Basic horizontal top-of-map movement first; final map and raid stats later. Future attacks: Cannon, Oil Breath, Claw smash, Waves, single/double/triple swing, Beating smashes, Dash, Leap, destructible Map Blocker, Roar/reinforcements, Tsunami. Random raid normal-mob events only, no bosses; time-scaled HP with normal TTK target 1-3s and elites/Megas 30-60s.
+Assistant: Added articulated transparent-part rig, shared arm/leg joints, cannon/head/core/turret, horizontal acceleration/braking/reversal and J/L/hold controls. Added Development-only first-map preview, direct spawn and disabled animated spawn, optional mob events with damage-adaptive/time-scaled health, seed-0 HP bypass/restore, and boss/campaign suppression. Final map, attacks and stats remain pending. 22 parts and 18 limb segments visually inspected in headless Chrome. Unit/integration-hook, spawn-routing, character-reset, dev-session, 234-module graphs, 241 runtime synchronization and Alpha release checks passed. Alpha 3.0.0 build prepared.
+
+Browser validation: local-only harness initially used a relocated import and hidden 1px canvas; fixed harness, not game source. Headless Chrome then confirmed actual Development module initialization, direct Drumbarka spawn and horizontal movement with zero errors. Standalone rig screenshot confirms source assembly. Publishing Alpha 3.0.0.
+
+Alpha 3.0.0 published and verified. Both Hosting sites retain only current active build. Browser integration confirmed 52 raid mobs, zero bosses, no errors; remove/reset cleared every raid mob and Drumbarka. Seven live Development modules, manifest, source asset, production guard and legacy redirect verified. Controls: Development > Drumbarka raid / movement prototype > Spawn Drumbarka; J/L or hold left/right. Animated spawn unavailable pending assets. Raid attacks/map/final stats pending.
+
+User: cannon is off center from its post, claws need to be like 5 times bigger, needs a transparent background. Whole boss itself needs to be significantly bigger, at least as big as the whole playarea.
+Assistant: Corrected cannon source attachment to turret socket, increased claws 5x around wrists, removed opaque test backdrop and replaced capped height scaling with playarea-spanning scale. Verified joint/movement/raid tests, explicit 5x length/scale/socket/background checks, checkerboard browser render, 241 runtime sync and Alpha checks. Publishing Alpha 3.0.1.
+
+Alpha 3.0.1 published. Live rig/controller/header match generated files and manifest reports Alpha 3.0.1. Both Hosting retention hooks kept one active version and removed superseded copies. Local visual-test server stopped.
+
+User: supernovaEX.gif is a future first-cast cutscene example: on first successful skill cast pause game, show cutscene, then return to game. Clarified: Supernova's beam EX; first time interpreted once per run.
+Assistant: Added reusable cutscene catalog and first-success gate in both runtimes. First Supernova beam cast shows full 3880ms GIF before running existing EX effect; later casts and unrelated skills immediate. Game/cooldown pause only, browser-native GIF and sidebar remain responsive. Reset clears per-run marker; map/quit cancel deferred effects, failures resume accepted casts safely. Tests cover timing, once-only, reset, cancellation, failed assets and timeout. Existing cast, aim, pause, Aris and admin tests passed. Browser confirmed unchanged clock/cooldown during GIF, resumption afterward, no second cutscene or errors. Publishing Alpha 3.1.0.
+
+Alpha 3.1.0 published. Live cutscene module, both game runtimes, CSS and header match generated files; GIF SHA256 matches supplied asset and manifest reports Alpha 3.1.0. Both sites retain only current active build. Local test browser and server stopped. Activity archive refreshed.
+
+User: also have a option in settings to disable cutscenes.
+Assistant: Added EX cutscenes checkbox to home and pause settings, saved per account as setting:ex-cutscenes, enabled by default. Unchecking bypasses cutscene and pause; accepted skill starts immediately. Re-enabling preserves eligibility if no cutscene was shown. Home checkbox keyboard interaction supported. Settings/cutscene/runtime sync/Alpha checks passed. Publishing Alpha 3.1.1.
+
+Alpha 3.1.1 published. Six live settings/schema/cutscene/runtime/menu modules match build; release manifest verified. Account settings and disabled playback tests passed, plus 242 runtime synchronization and Alpha checks.
+
+User: The Drumbarka boss will appear at the very bottem of the screen. A massive bar with 999x (on the very right) bars, a total hp of 1 million (displayed in the middle of the bar) for the current moment.
+Assistant: Added large bottom Drumbarka HP HUD:1,000,000 centered,999x far right,999 layers dividing one million total. Rig initializes hp/maxHp; no new boss combat/damage routing. Bar shows with raid actor and hides on remove/reset. Buffs shifted above bar. Transparent bitmap text sizing verified visually; health/layer/HUD tests and243runtime sync/Alpha checks passed. Publishing Alpha3.1.2.
+
+Alpha 3.1.2 published; five live HUD/rig/controller/style/header files and release manifest verified. Both Hosting sites keep only current active version. Local test server stopped.

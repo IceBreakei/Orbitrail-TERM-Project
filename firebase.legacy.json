@@ -1,0 +1,44 @@
+{
+  "hosting": {
+    "site": "orbitrail-c6ff3",
+    "public": "hosting-redirect",
+    "ignore": [
+      "**/.*"
+    ],
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "https://orbitrail.web.app/",
+        "type": 302
+      },
+      {
+        "regex": "^/(index|project)(\\.html)?$",
+        "destination": "https://orbitrail.web.app/",
+        "type": 302
+      },
+      {
+        "source": "/Development",
+        "destination": "https://orbitrail.web.app/Development/",
+        "type": 302
+      },
+      {
+        "source": "/play",
+        "destination": "https://orbitrail.web.app/play",
+        "type": 302
+      },
+      {
+        "source": "/Development/:path*",
+        "destination": "https://orbitrail.web.app/Development/:path",
+        "type": 302
+      },
+      {
+        "source": "/Game/:path*",
+        "destination": "https://orbitrail.web.app/Game/:path",
+        "type": 302
+      }
+    ],
+    "postdeploy": [
+      "node tools/hosting-retention.cjs orbitrail-c6ff3"
+    ]
+  }
+}

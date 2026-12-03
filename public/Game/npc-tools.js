@@ -28,7 +28,7 @@ import { updateBossCatchup } from './boss-catchup.js';
 import { pointerToCanvas } from './aiming.js';
 
 /** Install session-only NPC spawning, inspection, deletion, and basic test AI. */
-export function createNpcTools({ canvas, characters, camera, getPlayer, getPlayerDamage = () => 23, getSurvivalSeconds = () => 0, getEndlessSeconds = () => null, getEliteChance, campaignActive = () => false, getCampaignSpawn = () => null, getCampaignProfile = () => null, getStageId = () => null, getInternalSeconds = getSurvivalSeconds, getEventStage = getStageId, getStageSeconds = getSurvivalSeconds, timedSpawnsEnabled = () => true, isVertical = () => false,
+export function createNpcTools({ canvas, characters, camera, getPlayer, bossesEnabled = () => true, getPlayerDamage = () => 23, getSurvivalSeconds = () => 0, getEndlessSeconds = () => null, getEliteChance, campaignActive = () => false, getCampaignSpawn = () => null, getCampaignProfile = () => null, getStageId = () => null, getInternalSeconds = getSurvivalSeconds, getEventStage = getStageId, getStageSeconds = getSurvivalSeconds, timedSpawnsEnabled = () => true, isVertical = () => false,
   isFreeScroll = () => false, isPlacementClear: placementAllowed = () => true, canKnockbackStand = () => true,
   updateCharacter, drawCharacter, baseMovementSpeed = 180, allowMultipleBosses = () => false, getBossLimit }) {
   const panel = document.querySelector('#npc-tools');
@@ -178,6 +178,7 @@ export function createNpcTools({ canvas, characters, camera, getPlayer, getPlaye
     const type = options.type ?? field('npc-type').value;
     const template = characters[type];
     if(!template) return false;
+    if(!bossesEnabled() && isBossEnemy({...template,type}))return false;
     const campaignEntry=options.campaignEntry || (!options.automatic && getCampaignProfile(type)?{row:getCampaignProfile(type),mega:false,scheduled:false}:null);
     if (type === 'yuuka' && options.automatic && !canSpawnYuuka(records())) {
       feedback.textContent = 'Only one Yuuka can be alive at a time. Remove or defeat her before spawning another.';
@@ -191,7 +192,7 @@ export function createNpcTools({ canvas, characters, camera, getPlayer, getPlaye
         return false;
       }
     }
-    const variant = enemyVariant(type, template, options.variant ?? field('npc-variant').value, Math.random, getSurvivalSeconds(), getEndlessSeconds(), getEliteChance?.());
+    const variant = enemyVariant(type, template, options.variant ?? field('npc-variant').value, Math.random, getSurvivalSeconds(), options.raid?getSurvivalSeconds():getEndlessSeconds(), getEliteChance?.());
     if (['yuuka','sensei'].includes(type)) {
       variant.hp = variant.maxHp = yuukaHealth(getPlayerDamage());
       variant.hitsToDefeat = harmlessEnemySettings[`${type}HitsToDefeat`] ??
@@ -506,6 +507,7 @@ export function createNpcTools({ canvas, characters, camera, getPlayer, getPlaye
       return spots.some(([x,y])=>spawn(x,y,{type,variant:'normal',ai:true,behavior:'chase',automatic:true,
         campaignEntry:{row,mega:false,scheduled:true}}));
     },
+    spawnRaidEnemy: (x,y,type,eliteChance=.05) => {const template=characters[type];if(!template||isBossEnemy({...template,type})||!(['mob','megaMob','megaSweeper'].includes(type)||template.standard))return false;return spawn(x,y,{type,variant:Math.random()<eliteChance?'elite':'normal',raid:true,ai:true,behavior:'chase',automatic:true});},
     spawnBoss: (type, x, y) => spawn(x, y, { type, variant: 'normal', ai: true, behavior: 'chase', automatic: true }),
     spawnEnemy: (x, y, forcedType, eventKey) => {
       if(campaignActive() && !forcedType) {

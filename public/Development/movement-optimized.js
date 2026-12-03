@@ -1,3 +1,12 @@
+import {createSkillCutscenes} from './skill-cutscenes.js';
+import {createDrumbarkaTest} from './drumbarka-test.js';
+import {createSenseisFuryAttack} from './senseis-fury.js';
+import {createCleaningClearingAttack} from './cleaning-and-clearing.js';
+import {createMultiLaunchRocketSystemAttack} from './multi-launch-rocket-system.js';
+import {createSnowQueenNagusaAttack} from './snow-queen-nagusa.js';
+import {createFrostedBeachAttack} from './frosted-beach.js';
+import {createCheerleadingPracticeAttack} from './cheerleading-practice.js';
+import {createSummerVacationAttack} from './summer-vacation.js';
 import {createSpikedServeAttack} from './spiked-serve.js';
 import {createAceOfSpadesAttack} from './ace-of-spades.js';
 import {createSuperchargedBayonetAttack} from './supercharged-bayonet.js';
@@ -210,6 +219,13 @@ const princessSkill = authorized ? createPrincessKeySkill() : null;
 const decagrammatonAttack=authorized?createDecagrammatonAttack():null;
 const decagrammatonUltimate=authorized?createDecagrammatonUltimate():null;
 const infiniteHandbookAttack = authorized ? createInfiniteHandbookAttack() : null;
+const senseisFuryAttack = authorized ? createSenseisFuryAttack() : null;
+const cleaningClearingAttack = authorized ? createCleaningClearingAttack() : null;
+const multiLaunchRocketAttack = authorized ? createMultiLaunchRocketSystemAttack() : null;
+const snowQueenNagusaAttack = authorized ? createSnowQueenNagusaAttack() : null;
+const frostedBeachAttack = authorized ? createFrostedBeachAttack() : null;
+const cheerleadingPracticeAttack = authorized ? createCheerleadingPracticeAttack() : null;
+const summerVacationAttack = authorized ? createSummerVacationAttack() : null;
 const spikedServeAttack = authorized ? createSpikedServeAttack() : null;
 const aceOfSpadesAttack = authorized ? createAceOfSpadesAttack() : null;
 const superchargedBayonetAttack = authorized ? createSuperchargedBayonetAttack() : null;
@@ -312,7 +328,7 @@ const analyzedData=createAnalyzedDataSystem();
 const attacheCase=createAttacheCaseSystem();
 const foodDrops=createFoodDrops();
 /** Share one gameplay pause condition across movement, clocks, transitions and casting. */
-function isGameplayPaused() { return Boolean(abandoningRun || isPlayerDefeated(characters[selected]) || gameOver?.active || gameDetached || titleMenu?.active || pauseMenu?.paused || levelUpMenu?.active || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active); }
+function isGameplayPaused() { return Boolean(skillCutscenes?.active || abandoningRun || isPlayerDefeated(characters[selected]) || gameOver?.active || gameDetached || titleMenu?.active || pauseMenu?.paused || levelUpMenu?.active || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active); }
 let mapAudio;
 let supportControls;
 let hud;
@@ -506,10 +522,14 @@ let currentMap = 'first';
 let stageEnteredAt = 0;
 const cameraAnchor = { x: canvas.width / 2, y: canvas.height / 2 };
 const cameraRecenterSpeed = 2.5; // EDIT catch-up rate: lower gives gentler, slower centering.
+const skillCutscenes = authorized ? createSkillCutscenes({canvas,releaseControls,isEnabled:()=>accountSave?.snapshot.flags['setting:ex-cutscenes']!==0}) : null;
+const drumbarkaTest = authorized && document.documentElement.dataset.runtime!=='live' ? createDrumbarkaTest({canvas,camera,getPlayer:()=>characters[selected],getTop:()=>stripMapBounds(maps.first,canvas.width,canvas.height,topMovementPadding,bottomMovementPadding).top,getTypes:()=>Object.keys(characters).filter(type=>type==='mob'||characters[type].standard),spawnEnemy:(...args)=>npcTools?.spawnRaidEnemy(...args),isPaused:isGameplayPaused,getDamage:()=>Math.max(1,umbrellaSettings.damage*statMultiplier(characters[selected],'atkPercent')),beforeSpawn:()=>{if(pauseMenu?.paused)document.querySelector('#pause-resume').click();titleMenu?.startTesting();if(currentMap!=='first')switchMap('first');if(currentMap!=='first')return false;pendingStageTransition=null;endlessBuildup.stop();bossSpawner?.reset?.();const p=characters[selected],top=stripMapBounds(maps.first,canvas.width,canvas.height).top;p.y=top+canvas.height*.16;releaseControls();return true;}}) : null;
 const mapTransition = authorized ? createMapTransition(canvas) : null;
 
 /** Switch only the background/scrolling axis; entities keep their world positions. */
 function switchMap(targetMap = null) {
+  skillCutscenes?.cancel();
+  drumbarkaTest?.reset();
   const carryStageFiles=Boolean(pendingStageTransition&&targetMap===pendingStageTransition);
   if (!mapTransition || mapTransition.active || !maps.first.image) return;
   planaSkill?.reset();
@@ -531,6 +551,13 @@ function switchMap(targetMap = null) {
   ghostTalesAttack?.reset();
   eliteCookingAttack?.reset();
   goodCookingAttack?.reset();
+  senseisFuryAttack?.reset();
+  cleaningClearingAttack?.reset();
+  multiLaunchRocketAttack?.reset();
+  snowQueenNagusaAttack?.reset();
+  frostedBeachAttack?.reset();
+  cheerleadingPracticeAttack?.reset();
+  summerVacationAttack?.reset();
   spikedServeAttack?.reset();
   aceOfSpadesAttack?.reset();
   superchargedBayonetAttack?.reset();
@@ -608,6 +635,8 @@ document.querySelector('#switch-map').addEventListener('click', switchMap);
 
 /** Reset character positions and horizontal camera without changing sprite settings. */
 function resetScene() {
+  skillCutscenes?.reset();
+  drumbarkaTest?.reset();
   expPickups?.clear();
   pendingStageTransition=null;stageTransitionDelay=0;
   planaSkill?.reset();
@@ -629,6 +658,13 @@ function resetScene() {
   ghostTalesAttack?.reset();
   eliteCookingAttack?.reset();
   goodCookingAttack?.reset();
+  senseisFuryAttack?.reset();
+  cleaningClearingAttack?.reset();
+  multiLaunchRocketAttack?.reset();
+  snowQueenNagusaAttack?.reset();
+  frostedBeachAttack?.reset();
+  cheerleadingPracticeAttack?.reset();
+  summerVacationAttack?.reset();
   spikedServeAttack?.reset();
   aceOfSpadesAttack?.reset();
   superchargedBayonetAttack?.reset();
@@ -827,6 +863,7 @@ function directionForKey(key) {
 /** Clear held input when focus is lost so characters cannot get stuck moving. */
 function releaseControls() {
   heldDirections.clear();
+  drumbarkaTest?.releaseInput();
 }
 
 window.addEventListener('keydown', event => {
@@ -1195,6 +1232,7 @@ function drawCharacter(character) {
 
 /** Score and queue one campaign transition after its full checkpoint/clock conditions are met. */
 function advanceStageAfterClear() {
+  if(drumbarkaTest?.active)return;
   if(gachaFiles?.active){awaitingFileStageAdvance=true;return;}
   if(pendingStageTransition) return;
         if (!endlessMode) {
@@ -1217,6 +1255,7 @@ function advanceStageAfterClear() {
 /** Quitting abandons the run; only permanent account state is flushed. */
 async function leaveActiveRun(action,run={kit:selected}){
  if(abandoningRun)return;
+ skillCutscenes?.cancel();
  masteryCertificate?.settle(characters[selected]);
  analyzedData.settle(characters[selected]);
  abandoningRun=true;releaseControls();skillCasting?.cancel('pause');
@@ -1296,21 +1335,23 @@ function animate(time) {
     const playerMotion = { x: activeCharacter.x - playerBefore.x, y: activeCharacter.y - playerBefore.y };
     activeCharacter.stationaryForTuning=Math.hypot(playerMotion.x,playerMotion.y)<1e-6;
     updateCamera(delta);
+    if(drumbarkaTest?.active){const p=characters[selected],top=stripMapBounds(maps.first,canvas.width,canvas.height).top;camera.y=maps.first.originY-canvas.height*.52;p.y=Math.max(top+35,Math.min(camera.y+canvas.height-45,p.y));drumbarkaTest.update(delta);}
+
     npcTools?.cleanup(); // Reclaim distant/invalid NPC slots before the next spawn batch.
-    if (campaignSettings.enabled && !endlessMode && !pendingStageTransition && !isPlayerDefeated(activeCharacter)) {
+    if (!drumbarkaTest?.active && campaignSettings.enabled && !endlessMode && !pendingStageTransition && !isPlayerDefeated(activeCharacter)) {
       campaignSchedule.update(delta, row=>Boolean(playtestSpawner?.running)&&npcTools.spawnCampaignEncounter(row));
       if(campaignSchedule.readyToAdvance) advanceStageAfterClear();
     }
     const campaignStatus=document.querySelector('#campaign-clock-status');
     if(campaignStatus) campaignStatus.textContent=`Internal chart: ${Math.floor(campaignSchedule.seconds/60)}:${String(Math.floor(campaignSchedule.seconds)%60).padStart(2,'0')}${campaignSchedule.frozen?' (frozen)':''}`;
-    endlessBuildup.update(delta, { endless: endlessMode && eventTriggerSettings.enabled,
+    endlessBuildup.update(delta, { endless: !drumbarkaTest?.active && endlessMode && eventTriggerSettings.enabled,
       bossAlive: getAllEnemies().some(isBossEnemy), spawning: Boolean(playtestSpawner?.running) });
     const buildupStatus = document.querySelector('#endless-buildup-status');
     if (buildupStatus) buildupStatus.textContent = endlessMode || endlessBuildup.active
       ? `Event: ${endlessBuildup.name} (${endlessBuildup.phase}). Cycle time: ${Math.floor(endlessBuildup.seconds)}s. Elite chance: ${(endlessBuildup.eliteChance * 100).toFixed(1)}%.`
       : 'Endless buildup: available after Stage 4.';
-    bossSpawner?.update(delta);
-    playtestSpawner?.update(delta, playerMotion);
+    if(!drumbarkaTest?.active)bossSpawner?.update(delta);
+    if(!drumbarkaTest?.active)playtestSpawner?.update(delta, playerMotion);
     npcTools?.update(delta, playerMotion);
     if(isPlayerDefeated(activeCharacter)){hud?.update(activeCharacter);requestAnimationFrame(animate);return;}
     const attackFacing = activeCharacter.horizontalFacingOnly
@@ -1353,6 +1394,13 @@ function animate(time) {
     ghostTalesAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     eliteCookingAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     goodCookingAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    senseisFuryAttack?.update(delta,activeCharacter,aimAngle,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height},currentMap==='fourth'?{left:maps.fourth.originX,right:maps.fourth.originX+islandWidth,top:maps.fourth.originY,bottom:maps.fourth.originY+islandHeight}:stripMapBounds(maps[currentMap],canvas.width,canvas.height,topMovementPadding,bottomMovementPadding));
+    cleaningClearingAttack?.update(delta,activeCharacter);
+    multiLaunchRocketAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    snowQueenNagusaAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    frostedBeachAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    cheerleadingPracticeAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height},isLootLandingClear);
+    summerVacationAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     spikedServeAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     aceOfSpadesAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     superchargedBayonetAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
@@ -1375,7 +1423,7 @@ function animate(time) {
     decagrammatonAttack?.update(delta,activeCharacter,aimAngle,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     decagrammatonUltimate?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     planaSkill?.update(delta,npcTools?.eraseProjectiles);
-    if(badCookingAttack?.exRemaining>0)badCookingAttack.updateAuras(delta,activeCharacter,[umbrellaAttack,arisAttack,luminousAttack,princessAttack,decagrammatonAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,infiniteHandbookAttack,spikedServeAttack,aceOfSpadesAttack,superchargedBayonetAttack,armedSupernovaAttack,brokenRegulationsAttack,pipeBombAttack,shellCoreAttack,seaShellsAttack,winterSeasonAttack,flatteningMustacheAttack,goodCookingAttack,eliteCookingAttack,ghostTalesAttack,koyukiBallAttack,seasideChaosAttack,destroyerTasteAttack,actuallyBombAttack,redWinterMaidsAttack,fullHouseAttack,mustacheWallAttack,moustacheMedalAttack,senseiUmbrellaAttack,wakamoBayonetAttack,cheeringBalloonsAttack,maidForceAttack,timeToSurfAttack,serveAttack,orbitalCompassAttack,molotovAttack,saintPredatorAttack].flatMap(attack=>attack?.getAuraSources?.()||[]));
+    if(badCookingAttack?.exRemaining>0)badCookingAttack.updateAuras(delta,activeCharacter,[umbrellaAttack,arisAttack,luminousAttack,princessAttack,decagrammatonAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,infiniteHandbookAttack,senseisFuryAttack,cleaningClearingAttack,multiLaunchRocketAttack,snowQueenNagusaAttack,frostedBeachAttack,cheerleadingPracticeAttack,summerVacationAttack,spikedServeAttack,aceOfSpadesAttack,superchargedBayonetAttack,armedSupernovaAttack,brokenRegulationsAttack,pipeBombAttack,shellCoreAttack,seaShellsAttack,winterSeasonAttack,flatteningMustacheAttack,goodCookingAttack,eliteCookingAttack,ghostTalesAttack,koyukiBallAttack,seasideChaosAttack,destroyerTasteAttack,actuallyBombAttack,redWinterMaidsAttack,fullHouseAttack,mustacheWallAttack,moustacheMedalAttack,senseiUmbrellaAttack,wakamoBayonetAttack,cheeringBalloonsAttack,maidForceAttack,timeToSurfAttack,serveAttack,orbitalCompassAttack,molotovAttack,saintPredatorAttack].flatMap(attack=>attack?.getAuraSources?.()||[]));
     updateTuningExplosions(delta);
     superSynergy?.update(activeCharacter,playerBefore);
     expPickups?.update(activeCharacter, playerBefore, delta);
@@ -1396,6 +1444,7 @@ function animate(time) {
   context.save();
   const shake=npcTools?.screenShake||{x:0,y:0},bombShake=pipeBombAttack?.screenShake||{x:0,y:0};context.translate(shake.x+bombShake.x,shake.y+bombShake.y);
   drawPlayarea();
+  drumbarkaTest?.draw(context);
   spikedServeAttack?.drawGround(context,camera);
   aceOfSpadesAttack?.drawGround(context,camera);
   molotovAttack?.drawGround(context,camera);
@@ -1456,6 +1505,13 @@ function animate(time) {
   koyukiBallAttack?.draw(context,camera);
   eliteCookingAttack?.draw(context,camera);
   goodCookingAttack?.draw(context,camera);
+  senseisFuryAttack?.draw(context,camera);
+  cleaningClearingAttack?.draw(context,camera);
+  multiLaunchRocketAttack?.draw(context,camera);
+  snowQueenNagusaAttack?.draw(context,camera);
+  frostedBeachAttack?.draw(context,camera);
+  cheerleadingPracticeAttack?.draw(context,camera);
+  summerVacationAttack?.draw(context,camera);
   spikedServeAttack?.draw(context,camera);
   aceOfSpadesAttack?.draw(context,camera);
   superchargedBayonetAttack?.draw(context,camera);
@@ -1500,6 +1556,7 @@ function animate(time) {
   supportControls?.draw(context,camera);
   umbrellaAttack?.draw(context, camera);
   context.restore(); // Shake world rendering only; HUD and world positions remain stable.
+  summerVacationAttack?.drawOverlay(context,canvas.width,canvas.height);
   survivalDisplay?.draw(context, survivalClock.seconds, canvas.width, canvas.height);
   drawDamageNumbers(context, camera, canvas.width, canvas.height);
   const facing = activeCharacter.horizontalFacingOnly ? activeCharacter.facing : activeCharacter.direction;
@@ -1594,7 +1651,7 @@ if (authorized) {
   document.querySelector('#spawn-crafter').addEventListener('click',()=>{
     const player=characters[selected];crafters.spawn(player.x+80,player.y);
   });
-  Promise.all([...Object.values(characters), ...Object.values(maps).filter(map => map.source && !map.disabled), ...maps.first.tiles, ...maps.second.tiles, ...maps.third.tiles].map(loadSheet).concat(superSynergy.ready,stunnedReady,frozenReady,artilleryExplosionReady,swipeSkill.ready,gachaFiles.ready,goldenCrafters.ready,crafters.ready, infiniteHandbookAttack.ready, fullHouseAttack.ready, redWinterMaidsAttack.ready, actuallyBombAttack.ready, destroyerTasteAttack.ready, seasideChaosAttack.ready, koyukiBallAttack.ready, ghostTalesAttack.ready, eliteCookingAttack.ready, goodCookingAttack.ready, spikedServeAttack.ready,aceOfSpadesAttack.ready, superchargedBayonetAttack.ready, armedSupernovaAttack.ready, brokenRegulationsAttack.ready, pipeBombAttack.ready, shellCoreAttack.ready, seaShellsAttack.ready, winterSeasonAttack.ready, flatteningMustacheAttack.ready, bayonetCharge.ready, senseiUmbrellaAttack.ready,wakamoBayonetAttack.ready, cheeringBalloonsAttack.ready, maidForceAttack.ready, ridingWaves.ready, timeToSurfAttack.ready, serveAttack.ready, orbitalCompassAttack.ready, moustacheMedalAttack.ready, studentHandbookAttack.ready, throwingCardsAttack.ready, beanBagBombAttack.ready, molotovAttack.ready, aiming.ready, expPickups.ready, loadEnemyDeathGraphics(), umbrellaAttack.ready, arisAttack.ready,luminousAttack.ready,luminousSkill.ready,princessSkill.ready, planaSkill.ready, loadDamageNumberGraphics()).map(task => window.pageLoading?.track(task) || task))
+  Promise.all([...Object.values(characters), ...Object.values(maps).filter(map => map.source && !map.disabled), ...maps.first.tiles, ...maps.second.tiles, ...maps.third.tiles].map(loadSheet).concat(skillCutscenes.ready,superSynergy.ready,stunnedReady,frozenReady,artilleryExplosionReady,swipeSkill.ready,gachaFiles.ready,goldenCrafters.ready,crafters.ready, infiniteHandbookAttack.ready, fullHouseAttack.ready, redWinterMaidsAttack.ready, actuallyBombAttack.ready, destroyerTasteAttack.ready, seasideChaosAttack.ready, koyukiBallAttack.ready, ghostTalesAttack.ready, eliteCookingAttack.ready, goodCookingAttack.ready, drumbarkaTest?.ready||Promise.resolve(), senseisFuryAttack.ready,cleaningClearingAttack.ready,multiLaunchRocketAttack.ready,snowQueenNagusaAttack.ready,frostedBeachAttack.ready,cheerleadingPracticeAttack.ready,summerVacationAttack.ready,spikedServeAttack.ready,aceOfSpadesAttack.ready, superchargedBayonetAttack.ready, armedSupernovaAttack.ready, brokenRegulationsAttack.ready, pipeBombAttack.ready, shellCoreAttack.ready, seaShellsAttack.ready, winterSeasonAttack.ready, flatteningMustacheAttack.ready, bayonetCharge.ready, senseiUmbrellaAttack.ready,wakamoBayonetAttack.ready, cheeringBalloonsAttack.ready, maidForceAttack.ready, ridingWaves.ready, timeToSurfAttack.ready, serveAttack.ready, orbitalCompassAttack.ready, moustacheMedalAttack.ready, studentHandbookAttack.ready, throwingCardsAttack.ready, beanBagBombAttack.ready, molotovAttack.ready, aiming.ready, expPickups.ready, loadEnemyDeathGraphics(), umbrellaAttack.ready, arisAttack.ready,luminousAttack.ready,luminousSkill.ready,princessSkill.ready, planaSkill.ready, loadDamageNumberGraphics()).map(task => window.pageLoading?.track(task) || task))
     .then(async () => {
       setupGameWindow({releaseControls,developer:developerAccount,developmentLogin,onReturnToGame:()=>leaveActiveRun('home',{kit:selected,normalScreen:true}),onPopupClosed:()=>leaveActiveRun('home'),onDetachedChange:detached=>{gameDetached=detached;mapAudio?.setSuspended(detached);}});
       observeViewport(canvas, () => {
@@ -1618,10 +1675,17 @@ if (authorized) {
           const facing = player.horizontalFacingOnly ? player.facing : player.direction;
           return aiming.getAngle(player, camera.x, directionVectors[facing] || directionVectors.down, camera.y);
         },
-        onRecognized: detail => {
+        onRecognized: detail => skillCutscenes.play(detail,()=>{
           if(detail.skillId==='squeeky-clean')maidForceAttack.cast(detail.player);
           if(detail.skillId==='bad-cooking-ex')badCookingAttack.cast(detail.player);
           if(detail.skillId==='follow-school-rules')infiniteHandbookAttack.cast(detail.player);
+          if(detail.skillId==='senseis-fury-ex')senseisFuryAttack.cast(detail.player);
+          if(detail.skillId==='pure-cleaniness')cleaningClearingAttack.cast(detail.player);
+          if(detail.skillId==='icbm')multiLaunchRocketAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+          if(detail.skillId==='nagoos')snowQueenNagusaAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+          if(detail.skillId==='last-winter')frostedBeachAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+          if(detail.skillId==='one-two-ex')cheerleadingPracticeAttack.cast(detail.player);
+          if(detail.skillId==='hot-sunny-day')summerVacationAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
           if(detail.skillId==='critical-hit-ex')spikedServeAttack.cast(detail.player);
           if(detail.skillId==='slight-of-hand')aceOfSpadesAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
           if(detail.skillId==='thunder-spell-ex')superchargedBayonetAttack.cast(detail.player);
@@ -1671,7 +1735,7 @@ if (authorized) {
             princessSkill.cast(detail.player,detail.angle,detail.damageMultiplier,()=>aiming.getAngle(detail.player,camera.x,directionVectors[detail.player.direction]||directionVectors.down,camera.y));
           }
           window.dispatchEvent(new CustomEvent('skill-drawing-recognized' , { detail }));
-        }
+        })
       });
       document.querySelector('#disable-exp-drops').addEventListener('change',event=>setEnemyExpDropsEnabled(!event.target.checked));
       document.querySelector('#disable-autoattack').addEventListener('change', event => {
@@ -1704,6 +1768,13 @@ if (authorized) {
         ghostTalesAttack.setAutoattackEnabled(enabled);
         eliteCookingAttack.setAutoattackEnabled(enabled);
         goodCookingAttack.setAutoattackEnabled(enabled);
+        senseisFuryAttack.setAutoattackEnabled(enabled);
+        cleaningClearingAttack.setAutoattackEnabled(enabled);
+        multiLaunchRocketAttack.setAutoattackEnabled(enabled);
+        snowQueenNagusaAttack.setAutoattackEnabled(enabled);
+        frostedBeachAttack.setAutoattackEnabled(enabled);
+        cheerleadingPracticeAttack.setAutoattackEnabled(enabled);
+        summerVacationAttack.setAutoattackEnabled(enabled);
         spikedServeAttack.setAutoattackEnabled(enabled);
         aceOfSpadesAttack.setAutoattackEnabled(enabled);
         superchargedBayonetAttack.setAutoattackEnabled(enabled);
@@ -1750,7 +1821,7 @@ if (authorized) {
       document.querySelector('#admin-clear-loadout').addEventListener('click',()=>{
         skillCasting?.cancel('admin-clear-loadout');
         clearAdminLoadout(characters[selected]);
-        for(const effect of [ridingWaves,bayonetCharge,umbrellaAttack,arisAttack,luminousAttack,badCookingAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,infiniteHandbookAttack,spikedServeAttack,aceOfSpadesAttack,superchargedBayonetAttack,armedSupernovaAttack,brokenRegulationsAttack,pipeBombAttack,shellCoreAttack,seaShellsAttack,winterSeasonAttack,flatteningMustacheAttack,goodCookingAttack,eliteCookingAttack,ghostTalesAttack,koyukiBallAttack,seasideChaosAttack,destroyerTasteAttack,actuallyBombAttack,redWinterMaidsAttack,fullHouseAttack,mustacheWallAttack,moustacheMedalAttack,orbitalCompassAttack,serveAttack,timeToSurfAttack,maidForceAttack,cheeringBalloonsAttack,senseiUmbrellaAttack,wakamoBayonetAttack,molotovAttack,saintPredatorAttack,princessAttack,decagrammatonAttack,decagrammatonUltimate,princessSkill,luminousSkill,planaSkill,safetyHelmetEffects])effect?.reset();
+        for(const effect of [ridingWaves,bayonetCharge,umbrellaAttack,arisAttack,luminousAttack,badCookingAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,infiniteHandbookAttack,senseisFuryAttack,cleaningClearingAttack,multiLaunchRocketAttack,snowQueenNagusaAttack,frostedBeachAttack,cheerleadingPracticeAttack,summerVacationAttack,spikedServeAttack,aceOfSpadesAttack,superchargedBayonetAttack,armedSupernovaAttack,brokenRegulationsAttack,pipeBombAttack,shellCoreAttack,seaShellsAttack,winterSeasonAttack,flatteningMustacheAttack,goodCookingAttack,eliteCookingAttack,ghostTalesAttack,koyukiBallAttack,seasideChaosAttack,destroyerTasteAttack,actuallyBombAttack,redWinterMaidsAttack,fullHouseAttack,mustacheWallAttack,moustacheMedalAttack,orbitalCompassAttack,serveAttack,timeToSurfAttack,maidForceAttack,cheeringBalloonsAttack,senseiUmbrellaAttack,wakamoBayonetAttack,molotovAttack,saintPredatorAttack,princessAttack,decagrammatonAttack,decagrammatonUltimate,princessSkill,luminousSkill,planaSkill,safetyHelmetEffects])effect?.reset();
         hud.update(characters[selected]);playerStatsTools?.update();
         status.textContent='Removed all equipped weapons and items.';window.saveDevSession?.();
       });
@@ -1763,16 +1834,16 @@ if (authorized) {
       }
       playerStatsTools = createPlayerStatsTools(() => characters[selected], character => hud.update(character));
       hud.update(characters[selected]);
-      npcTools = createNpcTools({ canvas, characters, camera,
+      npcTools = createNpcTools({ canvas, characters, camera, bossesEnabled:()=>!drumbarkaTest?.active,
         getPlayer: () => characters[selected],
         getEliteChance: () => endlessMode || endlessBuildup.active ? endlessBuildup.eliteChance : undefined,
         getSurvivalSeconds: () => survivalClock.seconds,
         getInternalSeconds: () => campaignSchedule.seconds + (endlessMode ? Math.max(0, survivalClock.seconds - endlessStartedAt) : 0), getEventStage: () => campaignSchedule.stage,
         getCampaignSpawn: () => campaignSettings.enabled ? pickCampaignEnemy(campaignSchedule,campaignSchedule.seconds + (endlessMode ? Math.max(0, survivalClock.seconds - endlessStartedAt) : 0)) : null,
-        campaignActive: () => campaignSettings.enabled,
-        getCampaignProfile: type => campaignSettings.enabled && !endlessMode ? campaignSchedule.profileFor(type) : null,
+        campaignActive: () => !drumbarkaTest?.active && campaignSettings.enabled,
+        getCampaignProfile: type => !drumbarkaTest?.active && campaignSettings.enabled && !endlessMode ? campaignSchedule.profileFor(type) : null,
         getStageId: () => currentMap, getStageSeconds: () => survivalClock.seconds-stageEnteredAt,
-        timedSpawnsEnabled: () => Boolean(playtestSpawner?.running),
+        timedSpawnsEnabled: () => !drumbarkaTest?.active && Boolean(playtestSpawner?.running),
         getEndlessSeconds: () => endlessMode ? Math.max(0, survivalClock.seconds - endlessStartedAt) : null,
         getPlayerDamage: () => Math.max(1, Math.round(umbrellaSettings.damage * umbrellaSettings.damageMultiplier * umbrellaLevelStats(characters[selected]).damageMultiplier * statMultiplier(characters[selected], 'atkPercent'))),
         isVertical: () => maps[currentMap].axis === 'vertical',
@@ -1825,9 +1896,10 @@ if (authorized) {
         getSurvivalSeconds: () => survivalClock.seconds, automaticEnabled: () => Boolean(playtestSpawner?.running),
         getEndlessSeconds: () => endlessMode ? Math.max(0, survivalClock.seconds - endlessStartedAt) : null,
         spawnBoss: npcTools.spawnBoss, slotsRemaining: npcTools.slotsRemaining,
-        canSpawnWave: () => !(campaignSettings.enabled && !endlessMode) && !pendingStageTransition && (!(endlessMode || endlessBuildup.active) || endlessBuildup.allowsBossWave),
+        canSpawnWave: () => !drumbarkaTest?.active && !(campaignSettings.enabled && !endlessMode) && !pendingStageTransition && (!(endlessMode || endlessBuildup.active) || endlessBuildup.allowsBossWave),
         onSpawn: npcTools.refresh, isEndless: () => endlessMode,
         getBossTypes: () => Object.keys(characters).filter(type => characters[type].boss) });
+      drumbarkaTest?.bind();
       onEnemyDefeat(({ enemy }) => {
         unlockAttacheCaseReward(enemy);
         if(enemy.type==='arisu'&&isBossEnemy(enemy))unlockItem('malkuth-hat');
@@ -1845,18 +1917,18 @@ if (authorized) {
         foodDrops.roll(enemy,characters[selected]);
         runScore.recordDefeat(enemy);
         campaignSchedule.recordDefeat(enemy);
-        if(pendingStageTransition) return;
+        if(drumbarkaTest?.active || pendingStageTransition) return;
         if(campaignSettings.enabled && !endlessMode) {
           if(!campaignSchedule.readyToAdvance) return;
         } else if(!bossWaveIsDefeated(enemy,getAllEnemies(),bossSpawner.hasPendingWave)) return;
         advanceStageAfterClear();
       });
       levelUpMenu = createLevelUpMenu({ canvas, getPlayer: () => characters[selected],
-        isPauseMenuOpen: () => Boolean(abandoningRun || gameOver?.active || isPlayerDefeated(characters[selected]) || titleMenu?.active || pauseMenu?.paused || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active), releaseControls,
+        isPauseMenuOpen: () => Boolean(skillCutscenes?.active || abandoningRun || gameOver?.active || isPlayerDefeated(characters[selected]) || titleMenu?.active || pauseMenu?.paused || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active), releaseControls,
         onOpen: () => skillCasting?.cancel('levelup'),
         onChoose: player => { hud.update(player); playerStatsTools.update();window.saveDevSession?.(); }
       });
-      pauseMenu = createPauseMenu({ canvas, isBlocked: () => Boolean(abandoningRun || gameOver?.active || isPlayerDefeated(characters[selected]) || titleMenu?.active || levelUpMenu?.active || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active), getPlayer: () => characters[selected], releaseControls,
+      pauseMenu = createPauseMenu({ canvas, isBlocked: () => Boolean(skillCutscenes?.active || abandoningRun || gameOver?.active || isPlayerDefeated(characters[selected]) || titleMenu?.active || levelUpMenu?.active || crafters?.active || goldenCrafters?.active || gachaFiles?.active || tuningParts?.active), getPlayer: () => characters[selected], releaseControls,
         onPause: () => skillCasting?.cancel('pause'),onQuit:()=>leaveActiveRun('home') });
       document.querySelector('#run-seed-status').textContent = `Run seed: ${runSeed} | Started: ${runStartedAt.toLocaleString()}`;
       // Persist test configuration, not the live run, enemies, timers or action buttons.

@@ -2,7 +2,7 @@ import {createBitmapText} from './bitmap-font.js';
 
 /** Account-owned UI settings use stable 0/1 flag IDs, alongside content flags. */
 export function initializeAccountSettings(save){
- const definitions=[['setting:shift-back','Shift to go back'],['setting:pause-on-tab-leave','Pause when leaving tab']];
+ const definitions=[['setting:shift-back','Shift to go back'],['setting:pause-on-tab-leave','Pause when leaving tab'],['setting:ex-cutscenes','EX cutscenes']];
  const controls=[];
  for(const panel of document.querySelectorAll('.title-settings, #pause-settings')){
   const group=document.createElement('div');group.className='account-setting-toggles';

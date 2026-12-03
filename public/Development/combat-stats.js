@@ -1,4 +1,4 @@
-import {ninjaEarringsStats,mooncakesStats,yuukaHeadbandStats,yuukaHeadbandDamageMultiplier,summerSunglassesCritBonus,crafterGlassPanelsStats,bandanaDevilHatMultiplier,mintChocoParfaitStats,jtfArmbandStats,operaGlassWeaponMultiplier,attacheCaseStats,sugarCubesStats,analyzedDataAttackBonus,lemonadeDamageMultiplier,redPacketsAttackBonus,subscriptionsStats,coolGlassesBonuses,certificateScrapsCritBonus, sportsDrinkCritBonus, itemCritPenalty, itemDamageBonus, overclockingStats, itemSkillDamageMultiplier } from './item-catalog.js';
+import {snowQueenCritBonus,ninjaEarringsStats,mooncakesStats,yuukaHeadbandStats,yuukaHeadbandDamageMultiplier,summerSunglassesCritBonus,crafterGlassPanelsStats,bandanaDevilHatMultiplier,mintChocoParfaitStats,jtfArmbandStats,operaGlassWeaponMultiplier,attacheCaseStats,sugarCubesStats,analyzedDataAttackBonus,lemonadeDamageMultiplier,redPacketsAttackBonus,subscriptionsStats,coolGlassesBonuses,certificateScrapsCritBonus, sportsDrinkCritBonus, itemCritPenalty, itemDamageBonus, overclockingStats, itemSkillDamageMultiplier } from './item-catalog.js';
 import { tuningPerk, startingWeaponProjectileCount, emptyWeaponSlotCount, weaponTuningDamageBonus, stationaryTuningActive } from './tuning-parts.js';
 import { percentBonusFormula, attackDamageFormula, weaponDamageFormula, growthSettings, totalATKFormula, attackStatSettings, totalCritModFormula, bonusDamageTakenFormula, damageBonusFormula, damageReductionFormula, haloDamageFormula, damageModifiersFormula } from './game-config.js';
 import { defaultCombatStats, combatBalance } from './game-config.js';
@@ -28,11 +28,11 @@ export function rollAttackDamage(character, totalWeaponDamage, random = Math.ran
   const stats = ensureCombatStats(character);
   const buffs=Object.values(character.combatBuffs||{}).filter(Boolean);
   const bonusCrit=buffs.reduce((sum,buff)=>sum+(Number(buff.critPercent)||0),0);
-  const critical = forceCritical || random() < Math.max(0, Math.min(100, stats.critPercent + (Number(character.attackSlots?.find(w=>w?.id===weaponId)?.critChancePercent)||0) + (character.levelUpStats?.critPercent||0) + summerSunglassesCritBonus(character,weaponId) + bonusCrit + targetCritBonus + certificateScrapsCritBonus(character) + sportsDrinkCritBonus(character) + ninjaEarringsStats(character).crit - itemCritPenalty(character) + startingWeaponTuning(character,weaponId,'critChancePercent'))) / 100;
+  const critical = forceCritical || random() < Math.max(0, Math.min(100, stats.critPercent + (Number(character.attackSlots?.find(w=>w?.id===weaponId)?.critChancePercent)||0) + (character.levelUpStats?.critPercent||0) + summerSunglassesCritBonus(character,weaponId) + bonusCrit + targetCritBonus + certificateScrapsCritBonus(character) + sportsDrinkCritBonus(character) + snowQueenCritBonus(character) + ninjaEarringsStats(character).crit - itemCritPenalty(character) + startingWeaponTuning(character,weaponId,'critChancePercent'))) / 100;
   const critMultiplier=critical?characterCriticalMultiplier(character,criticalMultiplier,weaponCritDamagePercent+startingWeaponTuning(character,weaponId,'critDamagePercent')):1;
   const combinedModifier = damageModifiersFormula({
     criticalMultiplier:critMultiplier,
-    bonusDamageTaken: bonusDamageTakenFormula([].concat(target?.bonusDamageTakenPercent??[],target?.weakRemaining>0?target.weakDefensePercent:0)),
+    bonusDamageTaken: bonusDamageTakenFormula([].concat(target?.bonusDamageTakenPercent??[],target?.weakRemaining>0?target.weakDefensePercent:0,target?.summerVacationEX?50:target?.summerVacationMarked?20:0)),
     DB: damageBonusFormula([...stats.damageBonusMultipliers,itemDamageBonus(character),operaGlassWeaponMultiplier(character,weaponId),...buffs.map(buff=>buff.damageBonusMultiplier).filter(Number.isFinite)]),
     DR: damageReductionFormula(target?.damageReductionPercent ?? []),
     halo: characterHaloMultiplier(character, target),

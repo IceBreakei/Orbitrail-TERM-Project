@@ -1,6 +1,6 @@
 import {getFirebaseAuth} from '../firebase-client.js';
 import {unlockNoraDevelopment,promptDevelopmentPassword} from './development-access.js';
-export const releaseVersion='Alpha 2.25.2';
+export const releaseVersion='Alpha 3.1.2';
 /** Same-origin window.open copies tab session credentials/guest marker into the new window. */
 export function openGameWindow(url=window.location.href){
  const target=new URL(url,window.location.href);

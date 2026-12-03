@@ -33,7 +33,8 @@
       }
     ],
     "postdeploy": [
-      "node tools/hosting-retention.cjs"
+      "node tools/hosting-retention.cjs",
+      "firebase deploy --config firebase.legacy.json --only hosting --project orbitrail-c6ff3 --non-interactive"
     ],
     "redirects": [
       {

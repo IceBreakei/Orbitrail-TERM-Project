@@ -1,4 +1,4 @@
-export const musicAssetVersion='2.25.2';
+export const musicAssetVersion='3.1.2';
 import { trackVolumeScale } from './game-config.js';
 export { trackVolumeScale } from './game-config.js';
 // Stream only the current and fading-out music; never decode whole long tracks.

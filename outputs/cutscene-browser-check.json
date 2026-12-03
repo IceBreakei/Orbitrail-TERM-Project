@@ -1,0 +1,21 @@
+{
+  "first": {
+    "active": true,
+    "clock": 0,
+    "cooldown": 180
+  },
+  "during": {
+    "active": true,
+    "clock": 0,
+    "cooldown": 180,
+    "image": 600
+  },
+  "after": {
+    "active": false,
+    "clock": 0.7165999999999982,
+    "seen": true,
+    "overlay": false
+  },
+  "secondCastActive": false,
+  "errors": []
+}

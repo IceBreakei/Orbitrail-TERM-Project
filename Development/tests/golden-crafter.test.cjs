@@ -11,7 +11,7 @@ assert.equal(run('player.attackSlots[0].id'),'fusion');assert.equal(run('player.
 assert.equal(run('goldenCrafterChoices(player,[recipe]).length'),0);
 run('player.attackSlots=[{id:"b",maxLevel:2,level:2},{id:"a",maxLevel:3,level:3}];var bad={...recipe,createWeapon:()=>({id:"wrong"})}');
 assert.equal(run('applyGoldenCrafterChoice(player,"synergy:example:0:1",[bad]).consumed'),false);assert.equal(run('player.attackSlots[0].id'),'b');
-assert.equal(run('synergyRecipes.length'),18); // Test recipes never enter the live registry.
+assert.equal(run('synergyRecipes.length'),25);assert.equal(run("synergyRecipes.filter(r=>r.id==='spiked-serve').length"),1); // Test recipes never enter the live registry.
 console.log('PASS: real MAX-pair eligibility, atomic fusion, free slot, duplicate enchantment inheritance, invalid-output rejection and no invented live recipes.');
 
 
