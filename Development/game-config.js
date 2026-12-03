@@ -55,7 +55,7 @@ export const stageProgressionSettings = {
 export const endlessEventSettings = { enabledEvents: ['eliteSurge'], midoriAfterEliteChance: 0.5 };
 // Midori replaces the boss outcome for this duration; speed follows current player SPD.
 export const specialEnemyAnimationSettings = { yuuka: 3, midori: 3 };
-export const midoriSettings = { eventSeconds: 180, speedRatio: 0.81225, closeRange: 160, missChance: 0.05 };
+export const midoriSettings = { eventSeconds: 180, rampSeconds:120, initialSpawnRate:.5, speedRatio: 0.81225, closeRange: 160, missChance: 0.05 };
 export const endlessEliteSettings = { rampStartSeconds: 5 * 60,
   rampEndSeconds: 10 * 60, targetChance: 1, constantEliteSeconds: 3 * 60, maxSpawnRate: 10 };
 
@@ -89,7 +89,7 @@ export const expIncreasePerLevel = 15;
 export const defaultCombatStats = { atkPercent: 0, spdPercent: 0, critPercent: 0, critDamagePercent: 0, pickupPercent: 0, hastePercent: 0 };
 // yuuka settings (see FORMULAS.md for meanings).
 export const yuukaSettings = { speed: playerSettings.speed * 2.5, protectedSeconds: 25, protectedOffscreenLimit: 300,
-  escapeDistance: 100, escapeChance: 0.1, sizeRatio: 0.9, contactDamage: 0, contactHitInterval: 3, hitCredits: 1, deathCredits: 100,
+  escapeDistance: 100, escapeChance: 0.1, sizeRatio: 1.8, contactDamage: 0, contactHitInterval: 3, hitCredits: 1, deathCredits: 100,
   burstRadiusMultiplier: 1.3, turnMin: 0.12, turnMax: 0.35, roamRadius: 500 };
 // While a boss lives, special-enemy odds are reduced by 80% (keep 20%).
 export const specialEnemySettings = { bossSpawnMultiplier: 0.2 };
@@ -185,7 +185,7 @@ export const playtestSpawnSettings = {
   forwardPerSecond: 3, // While running, overflow uses the perpendicular axis.
   distribution: 'balanced', // 'balanced' = equal arrivals per legal edge; 'leastCrowded' = density priority.
   perSecond: 5, maxPerSecond: 8, nearbyRadius: 400, nearbyTarget: 40,
-  crowdedPerSecond: 2, visibleLimit: 50, eliteVisibleSlots: 3,
+  crowdedPerSecond: 2, visibleLimit: 50, eliteVisibleSlots: 1,
   offscreenMargin: 100, placementAttempts: 30, leastCrowdedChance: 0.9, streamJitter: 0.15
 };
 // boss-spawner settings (see FORMULAS.md for meanings).
@@ -689,7 +689,7 @@ export function racerPassBonuses(player){
 export function totalPickupBonus(player){
  const items=player.equipmentSlots||[],spool=items.find(i=>i?.id==='thread-spool'),attache=items.find(i=>i?.id==='attache-case'),pharma=items.find(i=>i?.id==='special-pharmaceuticals');
  const mitigation=pharma?[.67,.34,0][Math.max(0,Math.min(2,(pharma.level||1)-1))]:1;
- return (Number(player.combatStats?.pickupPercent)||0)+(player.levelUpStats?.pickupPercent||0)+racerPassBonuses(player).pickup+(spool?(spool.isSuper||spool.awakened?500:100*Math.max(1,Math.min(3,spool.level||1))):0)-(attache&&!attache.isSuper&&!attache.awakened?30*mitigation:0);
+ return Object.values(player.combatBuffs||{}).reduce((sum,b)=>sum+(Number(b?.pickupPercent)||0),0)+(Number(player.combatStats?.pickupPercent)||0)+(player.levelUpStats?.pickupPercent||0)+racerPassBonuses(player).pickup+(spool?(spool.isSuper||spool.awakened?500:100*Math.max(1,Math.min(3,spool.level||1))):0)-(attache&&!attache.isSuper&&!attache.awakened?30*mitigation:0);
 }
 export function corporationPinAreaBonus(player){const item=player.equipmentSlots?.find(i=>i?.id==='corporation-pin');return item?Math.floor(Math.max(0,totalPickupBonus(player))/40)*[2,2.5,3][Math.max(0,Math.min(2,(item.level||1)-1))]:0;}
 /** Racer Pass, Corporation Pin and skill size bonuses share an additive family. */
@@ -802,3 +802,6 @@ export const senseiUmbrellaSettings={damage:1.2,interval:1,minimumFrames:10,hitC
 export function createSenseiUmbrellaWeapon(){return {id:'sensei-umbrella',name:"Sensei's Umbrella",level:1,maxLevel:7,weight:2,attackType:'Melee',ranged:false,defaultUnlocked:false,unlockObjective:'Defeat the boss in Stage 5',icon:'../sprites/attacks/Mini Event - Long Umbrella.png',iconFit:true,iconCrop:{x:18,y:12,width:270,height:216},iconRotation:180};}
 export function senseiUmbrellaLevelStats(level=1){level=Math.max(1,Math.min(7,level));return {count:level>=7?2:1,interval:senseiUmbrellaSettings.interval*(level>=2?.8:1)*(level>=5?.7:1)*(level>=7?.7:1),size:level>=4?1.2:1,damageBonuses:[...(level>=3?[20]:[]),...(level>=6?[20]:[])]};}
 export const senseiUmbrellaDescriptions={1:'A very fast umbrella that slashes continuously in front.',2:'Reduce time between attacks by 20%.',3:'Increase damage by 20%.',4:'Increase attack area by 20%.',5:'Reduce time between attacks by 30%.',6:'Increase damage by 20%.',7:'Reduce time between attacks by another 30% and slash twice each time.'};
+
+/** Ease a Midori stream from sparse arrivals to its ordinary invasion rate over two minutes. */
+export function midoriSpawnRate(normalRate,elapsed,rampSeconds=midoriSettings.rampSeconds){const t=Math.max(0,Math.min(1,elapsed/Math.max(1,rampSeconds))),ease=t*t*(3-2*t),start=Math.min(normalRate,midoriSettings.initialSpawnRate);return start+(normalRate-start)*ease;}

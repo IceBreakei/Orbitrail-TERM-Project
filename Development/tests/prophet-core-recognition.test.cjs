@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const enemies=new Map(),hits=[],controls=[];
 const c=vm.createContext({getAllEnemies:()=>[...enemies.values()],getEnemy:id=>enemies.get(id),isBossEnemy:e=>e.boss===true,
  damageEnemy:(id,damage,p,type)=>{hits.push({id,damage,type});const e=enemies.get(id);if(e){e.hp-=damage;if(e.hp<=0)enemies.delete(id);}return e;},applySkillControl:(...args)=>controls.push(args)});
-for(const name of ['game-config','item-catalog','tuning-parts','combat-stats','combat-hitboxes','enemy-spatial-index','luminous-nova','decagrammaton','decagrammaton-ultimate','skill-cast-state','skill-drawing','plana-pattern','skill-accuracy','skill-pattern-recognition','super-synergy-recipes','super-synergy-rules'])vm.runInContext(fs.readFileSync(`Development/${name}.js`,'utf8').replace(/^import .*;\r?\n/gm,'').replace(/^export \{.*\}.*;\r?\n/gm,'').replaceAll('export ',''),c);
+for(const name of ['game-config','item-catalog','tuning-parts','combat-stats','combat-hitboxes','enemy-spatial-index','luminous-nova','decagrammaton','decagrammaton-ultimate','skill-cast-state','skill-drawing','plana-pattern','skill-accuracy','skill-pattern-recognition','true-infinite-handbooks','super-synergy-recipes','super-synergy-rules'])vm.runInContext(fs.readFileSync(`Development/${name}.js`,'utf8').replace(/^import .*;\r?\n/gm,'').replace(/^export \{.*\}.*;\r?\n/gm,'').replaceAll('export ','').replaceAll('import.meta.url',"'file:///Development/true-infinite-handbooks.js'"),c);
 const run=s=>vm.runInContext(s,c);
 (async()=>{
 run("var extra={id:'decagrammaton-ultimate',icon:'ultimate.png',skillCooldownRemaining:100,prophetExtraReady:true}");

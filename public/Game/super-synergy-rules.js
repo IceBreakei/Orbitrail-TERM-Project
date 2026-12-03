@@ -53,6 +53,8 @@ export function applySuperSynergyChoice(player,id,state=superSynergyRun,recipes=
   let result;try{result=choice.recipe.createWeapon?choice.recipe.createWeapon():{...choice.recipe.result};}catch{return {consumed:false,success:false,message:'Super Synnergy unavailable.'};}
   if(result?.id!==choice.recipe.result.id)return {consumed:false,success:false,message:'Super Synnergy unavailable.'};
   const [weaponSlot,itemSlot]=choice.slots;
+  const ingredient=player.equipmentSlots[itemSlot-6];
+  if(choice.recipe.itemId==='mint-choco-parfait')result.inheritedSuperMint=Boolean(ingredient.isSuper||ingredient.awakened||ingredient.super||ingredient.superItem);
   player.attackSlots[weaponSlot]={...result,level:result.level||1,isSynergy:true,isSuperSynergy:true,consumedWeaponIds:[...new Set([...(result.consumedWeaponIds||[]),choice.recipe.synergyId,...(player.attackSlots[weaponSlot].consumedWeaponIds||[])])],consumedItemIds:[choice.recipe.itemId]};
   player.equipmentSlots[itemSlot-6]=null;
   state.hammer='used';state.crafted=true;state.hammerCreated=true;state.groundPosition=null;

@@ -1,5 +1,6 @@
 /** Achievement rows follow the actual equipment unlock objectives, including temporary ones. */
 const named={
+ 'corporation-pin':['Big Hoarder','big-hoarder'],
  'ninja-earrings':['Part Hunter','part-hunter'],
  'magusa-figuring':['Skill Issue','skill-issue'],
  'mooncakes':['Yum~','yum'],

@@ -1,0 +1,31 @@
+from pathlib import Path
+root=Path('Development')
+p=root/'synergy-recipes.js';s=p.read_text();s=s.replace('\n}];',"\n},{\n id:'winter-season',ingredients:['student-handbook','water-dousing'],\n result:{id:'winter-season',name:'Winter Season',attackType:'Multishot',ranged:true,level:1,maxLevel:1,isSynergy:true,exSkill:true,skillName:'Cascade of Winter',consumedWeaponIds:['student-handbook','water-dousing'],icon:'../sprites/attacks/Winter Season.png',iconFit:true},\n description:'A Synnergy of Student Handbook and Splash!. Endless waves of ice that slow targets. Five permanent books fire rapid piercing icicles. Unaffected by Haste.'\n}];");p.write_text(s)
+p=root/'save-schema.js';s=p.read_text().replace('"flattening-mustache":"weapon",','"winter-season":"weapon",\n  "flattening-mustache":"weapon",');p.write_text(s)
+p=root/'admin-skills.js';s=p.read_text().replace("const skillIds = {","const skillIds = { 'winter-season':'cascade-of-winter',");p.write_text(s)
+for name in ['movement.js','movement-optimized.js']:
+ p=root/name;s=p.read_text();s="import {createWinterSeasonAttack} from './winter-season.js';\n"+s
+ line=next(l for l in s.splitlines() if l.startswith('const flatteningMustacheAttack'))
+ s=s.replace(line,"const winterSeasonAttack = authorized ? createWinterSeasonAttack() : null;\n"+line)
+ s=s.replace('  flatteningMustacheAttack?.reset();','  winterSeasonAttack?.reset();\n  flatteningMustacheAttack?.reset();')
+ s=s.replace('    flatteningMustacheAttack?.update(delta,activeCharacter);','    winterSeasonAttack?.update(delta,activeCharacter);\n    flatteningMustacheAttack?.update(delta,activeCharacter);')
+ s=s.replace('  flatteningMustacheAttack?.draw(context,camera);','  winterSeasonAttack?.draw(context,camera);\n  flatteningMustacheAttack?.draw(context,camera);')
+ s=s.replace('infiniteHandbookAttack,flatteningMustacheAttack','infiniteHandbookAttack,winterSeasonAttack,flatteningMustacheAttack')
+ s=s.replace('flatteningMustacheAttack.ready,','winterSeasonAttack.ready, flatteningMustacheAttack.ready,')
+ s=s.replace("          if(detail.skillId==='glory-to-mustaches')", "          if(detail.skillId==='cascade-of-winter')winterSeasonAttack.cast(detail.player);\n          if(detail.skillId==='glory-to-mustaches')")
+ s=s.replace('        flatteningMustacheAttack.setAutoattackEnabled(enabled);','        winterSeasonAttack.setAutoattackEnabled(enabled);\n        flatteningMustacheAttack.setAutoattackEnabled(enabled);')
+ p.write_text(s)
+p=root/'pause-menu.js';s=p.read_text().replace("'../sprites/attacks/Moustache Medal.png'];","'../sprites/attacks/Moustache Medal.png','../sprites/attacks/Winter Season.png'];");p.write_text(s)
+p=root/'skill-pattern-recognition.js';s=p.read_text();s=s.replace("  if (weapon?.id === 'flattening-mustache')","  if (weapon?.id === 'winter-season') return recognizeCascadeWinterPattern(strokes,isCurrent);\n  if (weapon?.id === 'flattening-mustache')")
+s=s.replace("gloryMustachesReferenceStrokes,boxedMushroomEvidence]\n", "gloryMustachesReferenceStrokes,boxedMushroomEvidence],\n  [['winter-season'],'cascade-of-winter','Cascade of Winter',cascadeWinterReferenceStrokes,cascadeWinterEvidence]\n")
+s=s.replace("signature:entry.skillId==='glory-to-mustaches'?", "signature:entry.skillId==='cascade-of-winter'?cascadeWinterEvidence(clean):entry.skillId==='glory-to-mustaches'?")
+s=s.replace("confidence:entry.skillId==='glory-to-mustaches'", "confidence:entry.skillId==='cascade-of-winter'&&cascadeWinterEvidence(clean)?1.13:entry.skillId==='glory-to-mustaches'")
+s+='''
+export function cascadeWinterReferenceStrokes(){return [[[10,10],[125,10],[125,135],[10,135],[10,10]],[[75,65],[190,65],[190,190],[75,190],[75,65]]].map(s=>s.map(([x,y])=>({x,y})));}
+function cascadeWinterEvidence(strokes){const raw=normalizeSkillStrokes(strokes);if(raw.length!==2)return false;for(let deg=-15;deg<=15;deg+=3){const a=deg*Math.PI/180,c=Math.cos(a),t=Math.sin(a),lines=normalizeSkillStrokes(raw.map(s=>s.map(p=>({x:p.x*c+p.y*t,y:-p.x*t+p.y*c}))));const boxes=lines.map(s=>{const b=drawingBounds([s]),w=b.right-b.left,h=b.bottom-b.top;if(w<85||w>160||h<85||h>170||Math.hypot(s[0].x-s.at(-1).x,s[0].y-s.at(-1).y)>55)return null;const pts=sampleBufferedInk([s],64),error=pts.reduce((n,p)=>n+Math.min(Math.abs(p.x-b.left),Math.abs(p.x-b.right),Math.abs(p.y-b.top),Math.abs(p.y-b.bottom)),0)/pts.length;return error<12?{...b,w,h,cx:(b.left+b.right)/2,cy:(b.top+b.bottom)/2}:null;});if(boxes.some(b=>!b))continue;boxes.sort((a,b)=>a.cx-b.cx);const [l,r]=boxes,dx=r.cx-l.cx,dy=r.cy-l.cy;if(dx>35&&dx<105&&dy>30&&dy<105&&l.right>r.left+15&&l.bottom>r.top+15)return true;}return false;}
+export function recognizeCascadeWinterPattern(strokes,isCurrent=()=>true){if(!isCurrent())return {valid:false,cancelled:true};const result=analyzeSkillDrawing(strokes);return result.skillId==='cascade-of-winter'?result:{valid:false,reason:'Draw two diagonally overlapping rectangles.'};}
+''';p.write_text(s)
+entry='''<details class="pause-weapon-divider" data-weapon="winter-season"><summary><h2 data-thin-text>Winter Season</h2><span class="pause-divider-marker" aria-hidden="true">+</span></summary><article class="pause-skill-entry"><div><svg class="pause-cast-pattern" viewBox="0 0 200 200" aria-label="Two diagonally overlapping rectangles" style="fill:none;stroke:url(#cast-ink-winter);stroke-width:7;stroke-linejoin:round"><defs><linearGradient id="cast-ink-winter" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#7aeaff"/><stop offset="1" stop-color="#b7a6ff"/></linearGradient></defs><path d="M10 10H125V135H10Z M75 65H190V190H75Z"/></svg></div><div><h3 data-thin-text>Cascade of Winter</h3><p data-thin-text>Add a second ring of five books for 15 seconds. Each outer book fires twice as many icicles. Icicles slow targets by 30%; this does not stack with Destroyer of Taste.</p></div></article></details>'''
+for name in ['movement.html','movement-optimized.html']:
+ p=root/name;s=p.read_text();start=s.index('<details class="pause-weapon-divider" data-weapon="flattening-mustache"');end=s.index('</details>',start)+len('</details>');s=s[:end]+entry+s[end:];p.write_text(s)
+p=root/'tests/golden-crafter.test.cjs';p.write_text(p.read_text().replace("synergyRecipes.length'),11","synergyRecipes.length'),12"))

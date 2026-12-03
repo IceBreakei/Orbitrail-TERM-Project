@@ -64,12 +64,16 @@ export function createSaintPredatorAttack({random=Math.random}={}){
   }
  }
  function draw(context,camera){context.save();for(const b of missiles){
+  drawSaintMissile(context,camera,b);
+ }context.restore();for(const effect of explosions)drawArtilleryExplosion(context,camera,effect,effect.age);}
+ return {getAuraSources(){return missiles;},ready:artilleryExplosionReady,cast,update,draw,reset,setAutoattackEnabled(value){enabled=Boolean(value);},get shotsFired(){return shots;},get projectileCount(){return missiles.length;},get barrageRemaining(){return burst?.remaining||0;},get explosionCount(){return explosions.length;}};
+}
+
+export function drawSaintMissile(context,camera,b){const s=saintPredatorSettings;
   context.save();context.translate(b.x-camera.x,b.y-camera.y);context.rotate(b.angle);context.scale(b.size,b.size);
   const length=s.length,flame=8+3*Math.sin(b.age*55);
   context.fillStyle='rgba(255,135,49,.35)';context.beginPath();context.moveTo(-length/2,-4);context.lineTo(-length/2-flame,0);context.lineTo(-length/2,4);context.fill();
   context.fillStyle='#ffd66c';context.beginPath();context.moveTo(-length/2,-2);context.lineTo(-length/2-flame*.7,0);context.lineTo(-length/2,2);context.fill();
   context.fillStyle='#d7e5e9';context.beginPath();context.moveTo(length/2,0);context.lineTo(length/2-6,-4);context.lineTo(-length/2,-4);context.lineTo(-length/2,4);context.lineTo(length/2-6,4);context.closePath();context.fill();
   context.fillStyle='#54636e';context.fillRect(-8,-5,5,10);context.fillStyle='#d5675c';context.fillRect(3,-3,3,6);context.restore();
- }context.restore();for(const effect of explosions)drawArtilleryExplosion(context,camera,effect,effect.age);}
- return {getAuraSources(){return missiles;},ready:artilleryExplosionReady,cast,update,draw,reset,setAutoattackEnabled(value){enabled=Boolean(value);},get shotsFired(){return shots;},get projectileCount(){return missiles.length;},get barrageRemaining(){return burst?.remaining||0;},get explosionCount(){return explosions.length;}};
 }

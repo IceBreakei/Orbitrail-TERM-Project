@@ -17,22 +17,22 @@ export function molotovThrowDistance(random=Math.random){
 }
 
 /** Prefer the nearest enemy in the middle 30-80% of directional screen reach. */
-export function molotovLandingPoint(body,view,enemies,random=Math.random){
+export function molotovLandingPoint(body,view,enemies,random=Math.random,reservations=[],spacing=60){
  const pad=Math.max(view.width,view.height)*.15;
  function reach(angle){const dx=Math.cos(angle),dy=Math.sin(angle);
   const edgeX=Math.abs(dx)>1e-8?((dx>0?view.x+view.width+pad:view.x-pad)-body.x)/dx:Infinity;
   const edgeY=Math.abs(dy)>1e-8?((dy>0?view.y+view.height+pad:view.y-pad)-body.y)/dy:Infinity;
   return Math.max(20,Math.min(edgeX,edgeY));
  }
- let nearest=null,nearestDistance=Infinity;
+ let nearest=null,nearestDistance=Infinity,fallback=null,fallbackDistance=Infinity;const clear=p=>reservations.every(r=>Math.hypot(p.x-r.x,p.y-r.y)>=spacing);
  for(const enemy of enemies){
   const target=getEnemyHurtbox(enemy),dx=target.x-body.x,dy=target.y-body.y,distance=Math.hypot(dx,dy);
   const fraction=distance/reach(Math.atan2(dy,dx));
-  if(fraction>=.3&&fraction<=.8&&distance<nearestDistance){nearest=target;nearestDistance=distance;}
+  if(fraction>=.3&&fraction<=.8){if(distance<fallbackDistance){fallback=target;fallbackDistance=distance;}if(distance<nearestDistance&&clear(target)){nearest=target;nearestDistance=distance;}}
  }
  if(nearest)return {x:nearest.x,y:nearest.y};
- const angle=random()*Math.PI*2,distance=reach(angle)*molotovThrowDistance(random);
- return {x:body.x+Math.cos(angle)*distance,y:body.y+Math.sin(angle)*distance};
+ if(fallback)for(let ring=1;ring<=3;ring++)for(let i=0;i<12;i++){const a=i*Math.PI/6,p={x:fallback.x+Math.cos(a)*spacing*ring,y:fallback.y+Math.sin(a)*spacing*ring},d=Math.hypot(p.x-body.x,p.y-body.y);if(clear(p)&&d<=reach(Math.atan2(p.y-body.y,p.x-body.x)))return p;}
+ let point=null;const angle=random()*Math.PI*2,fraction=molotovThrowDistance(random);for(let i=0;i<16;i++){const a=angle+i*2.3999632297,d=reach(a)*fraction;point={x:body.x+Math.cos(a)*d,y:body.y+Math.sin(a)*d};if(clear(point))return point;}return point;
 }
 
 /** Greedy pack coverage with spacing against both airborne throws and existing fires. */
@@ -59,12 +59,13 @@ export function createMolotovAttack({random=Math.random}={}){
  function reset(){owner=null;cooldown=0;time=0;throws=[];fires=[];shots=0;burst=null;}
  function launch(player,stats,viewport){
   const body=getCombatHitbox(player,false),view=viewport||{x:body.x-640,y:body.y-360,width:1280,height:720};
-  const enemies=getAllEnemies();
+  const enemies=getAllEnemies(),volleyLandings=[];
   for(let i=0;i<stats.count;i++){
    const reservations=[...fires.map(f=>({x:f.x,y:f.y,radius:f.radius})),...throws.map(t=>({x:t.toX,y:t.toY,radius:t.radius}))];
-   const landing=stats.exSkill?molotovExLandingPoint(body,view,enemies,reservations,stats.radius*weaponSizeMultiplier(player),random):molotovLandingPoint(body,view,enemies,random);
+   const landing=stats.exSkill?molotovExLandingPoint(body,view,enemies,reservations,stats.radius*weaponSizeMultiplier(player),random):molotovLandingPoint(body,view,enemies,random,volleyLandings,Math.max(32,stats.radius*weaponSizeMultiplier(player)*.8));
+   volleyLandings.push(landing);
    const x=landing.x,y=landing.y;
-   throws.push({x:body.x,y:body.y,fromX:body.x,fromY:body.y,toX:x,toY:y,age:0,
+   throws.push({x:body.x,y:body.y,fromX:body.x,fromY:body.y,toX:x,toY:y,age:0,spread:!stats.exSkill&&stats.count>1?(i-(stats.count-1)/2)*24:0,
     flight:Math.max(.12,Math.hypot(x-body.x,y-body.y)/molotovSettings.speed),
     radius:stats.radius*weaponSizeMultiplier(player),duration:stats.duration,damageBonuses:stats.damageBonuses,count:stats.splitCount??stats.count,damageMultiplier:stats.damageMultiplier??1,exSkill:Boolean(stats.exSkill),visualScale:stats.exSkill?molotovSkillSettings.sizeMultiplier:1});shots++;
   }
@@ -82,7 +83,7 @@ export function createMolotovAttack({random=Math.random}={}){
    if(burst&&burst.timer<=1e-8){launch(player,burst.stats,burst.viewport||viewport);burst.remaining--;burst.timer=molotovSkillSettings.throwInterval;if(!burst.remaining)burst=null;}
    if(enabled&&cooldown<=1e-8){launch(player,molotovLevelStats(weapon.level),viewport);cooldown=attackTimeFormula(molotovSettings.interval*(player.tuningParts?stationaryWeaponIntervalScale(player):1),totalHastePercent(player));}
    const step=Math.min(left,1/60,enabled&&cooldown>1e-8?cooldown:1/60,burst&&burst.timer>1e-8?burst.timer:Infinity);left-=step;time+=step;cooldown=Math.max(0,cooldown-step);if(burst)burst.timer=Math.max(0,burst.timer-step);
-   for(let i=throws.length-1;i>=0;i--){const b=throws[i];b.age+=step;const progress=Math.min(1,b.age/b.flight);b.x=b.fromX+(b.toX-b.fromX)*progress;b.y=b.fromY+(b.toY-b.fromY)*progress;
+   for(let i=throws.length-1;i>=0;i--){const b=throws[i];b.age+=step;const progress=Math.min(1,b.age/b.flight);const angle=Math.atan2(b.toY-b.fromY,b.toX-b.fromX),sway=(b.spread||0)*Math.sin(Math.PI*progress);b.x=b.fromX+(b.toX-b.fromX)*progress-Math.sin(angle)*sway;b.y=b.fromY+(b.toY-b.fromY)*progress+Math.cos(angle)*sway;
     if(progress>=1){fires.push({...b,x:b.toX,y:b.toY,age:0,hits:new Map()});throws.splice(i,1);}}
    const enemies=getAllEnemies(),living=new Set(enemies.map(e=>e.id));
    for(let i=fires.length-1;i>=0;i--){const zone=fires[i];zone.age+=step;

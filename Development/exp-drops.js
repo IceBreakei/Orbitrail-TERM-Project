@@ -120,10 +120,13 @@ export function getGroundLoot() {
   return [...drops.values()];
 }
 
-/** Discard uncollected loot on a map change; collected inventory remains intact. */
+/** Clear uncollected loot on a fresh run or explicit admin clear. */
 export function clearGroundLoot() {
   drops.clear();
 }
+
+/** Carry EXP between maps; relocate only invalid landings to playable ground. */
+export function preserveMapExp(){const player=getActivePlayer();for(const [id,drop]of drops){if(drop.kind!=='exp'){drops.delete(id);continue;}const intended=drop.scatter?{x:drop.scatter.x+drop.scatter.dx,y:drop.scatter.y+drop.scatter.dy}:drop,point=(isLandingClear(intended.x,intended.y,lootLandingRadius)?intended:Math.hypot(intended.x-player.x,intended.y-player.y)<=2048?safeDropLanding(intended.x,intended.y):null)||safeDropLanding(player.x,player.y);drop.attracted=false;drop.walkOverPickup=false;drop.pickupSpeed=0;delete drop.pickupTarget;if(point){drop.x=point.x;drop.y=point.y;drop.lift=0;drop.pendingLanding=false;delete drop.scatter;}else{drop.scatter={elapsed:0,x:player.x,y:player.y,dx:0,dy:0,rotation:drop.rotation||0,spin:0};drop.pendingLanding=true;drop.landingRetry=0;}}}
 
 /** Spawn a specific ground pickup for repeatable admin testing. */
 export function spawnTestDrop(kind, value, x, y, random=Math.random) {
@@ -423,7 +426,7 @@ export function createExpPickups(getPlayer, options = {}) {
       context.restore();
     }
   }
-  return { ready: Promise.all([ready, creditReady, noteReady, foodReady]), update, draw, clear: clearGroundLoot };
+  return { ready: Promise.all([ready, creditReady, noteReady, foodReady]), update, draw, clear: clearGroundLoot, preserveMapExp };
 }
 
 /** End-of-run penalties touch earned Credits only, never produce debt or repeat settlement. */

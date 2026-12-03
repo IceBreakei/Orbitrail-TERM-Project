@@ -7,6 +7,8 @@ export function applySlowdown(enemy,percent,seconds=5){
   enemy.slowdownPercent=percent;return true;
 }
 export function updateSlowdown(enemy,delta){
+  enemy.areaSlowRemaining=Math.max(0,(enemy.areaSlowRemaining||0)-Math.max(0,delta));
+  if(enemy.areaSlowRemaining<1e-6){enemy.areaSlowRemaining=0;enemy.areaSlowPercent=0;}
   enemy.ridingWaveSlowRemaining=Math.max(0,(enemy.ridingWaveSlowRemaining||0)-Math.max(0,delta));
   enemy.knockbackMovementRemaining=Math.max(0,(enemy.knockbackMovementRemaining||0)-Math.max(0,delta));
   enemy.flattenedRemaining=Math.max(0,(enemy.flattenedRemaining||0)-Math.max(0,delta));
@@ -18,7 +20,7 @@ export function updateSlowdown(enemy,delta){
   enemy.slowdownRemaining=Math.max(0,(enemy.slowdownRemaining||0)-Math.max(0,delta));
   if(enemy.slowdownRemaining<1e-6){enemy.slowdownRemaining=0;enemy.slowdownPercent=0;}
 }
-export function slowdownMultiplier(enemy){if(enemy.knockbackMovementRemaining>0||enemy.flattenedRemaining>0||enemy.waterRootDelay>0||enemy.waterRootRemaining>0)return 0;return Math.min(enemy.ridingWaveSlowRemaining>0?.5:1,enemy.slowdownRemaining>0?1-Math.min(100,Math.max(0,enemy.slowdownPercent||0))/100:1,enemy.splashSlowRemaining>0?1-Math.min(100,Math.max(0,enemy.splashSlowPercent||0))/100:1);}
+export function slowdownMultiplier(enemy){if(enemy.knockbackMovementRemaining>0||enemy.flattenedRemaining>0||enemy.waterRootDelay>0||enemy.waterRootRemaining>0)return 0;return Math.min(enemy.areaSlowRemaining>0?1-Math.min(100,Math.max(0,enemy.areaSlowPercent||0))/100:1,enemy.ridingWaveSlowRemaining>0?.5:1,enemy.slowdownRemaining>0?1-Math.min(100,Math.max(0,enemy.slowdownPercent||0))/100:1,enemy.splashSlowRemaining>0?1-Math.min(100,Math.max(0,enemy.splashSlowPercent||0))/100:1);}
 
 /** Single bonus hit; does not recursively trigger itself or repeatedly tick. */
 export function trySlowdownTuningHit({player,enemy,rollDamage,random=Math.random}){

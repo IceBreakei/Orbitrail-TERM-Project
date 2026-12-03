@@ -1,5 +1,5 @@
 import { skillCastSettings } from './game-config.js';
-import {activateBandanaDevilHat,updateBandanaDevilHat,mintChocoParfaitStats,prophetCoreStats,recordPersonalEXUse} from './item-catalog.js';
+import {activateShellCoreBuff,updateShellCoreBuff,activateBandanaDevilHat,updateBandanaDevilHat,mintChocoParfaitStats,prophetCoreStats,recordPersonalEXUse} from './item-catalog.js';
 
 /** List equipped weapon skills and an optional future ultimate, each with its own timer. */
 export function equippedSkills(character) {
@@ -39,6 +39,7 @@ export function applySuccessfulSkillCooldown(owner,weapon){
     weapon.mintCooldownMultiplier=mintChocoParfaitStats(owner).cooldownMultiplier;
     weapon.prophetExtraReady=stats.extraUse;
   }
+  activateShellCoreBuff(owner);
   activateBandanaDevilHat(owner);
   recordPersonalEXUse(owner,weapon);
 }
@@ -53,6 +54,7 @@ export function setSkillCooldown(weapon, seconds) {
 export function advanceSkillCooldowns(characters, delta) {
   const visited = new Set();
   for (const character of characters) {
+   updateShellCoreBuff(character,delta);
    updateBandanaDevilHat(character,delta);
    for (const weapon of equippedSkills(character)) {
     if (!weapon || visited.has(weapon)) continue;

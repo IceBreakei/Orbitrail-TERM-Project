@@ -1303,3 +1303,5 @@ body.game-only::before{background:linear-gradient(125deg,transparent 28%,#58cfff
 
 .hud-buff-timer{position:absolute;top:48px;left:50%;transform:translateX(-50%);height:14px;width:auto;max-width:60px;background:transparent;image-rendering:pixelated;}
 .hud-buff-timer[hidden]{display:none!important;}
+
+.development-access-shade{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#071729bf}.development-access-dialog{display:grid;gap:16px;padding:28px;background:#164764;border:2px solid #7aeaff;color:white;min-width:280px}.development-access-dialog label{display:grid;gap:12px}.development-access-dialog input{font-size:20px;padding:8px}.development-access-dialog button{padding:10px}

@@ -1,5 +1,5 @@
 /** Center the reference 1280x720 game area in a dark surround, preserving the session. */
-export function setupFullscreenPreview(canvas, releaseControls, {onSimulate=()=>{}}={}) {
+export function setupFullscreenPreview(canvas, releaseControls, {onSimulate=()=>{},onExit=()=>{}}={}) {
   const enter = document.querySelector('#enter-fullscreen-preview');
   const exit = document.querySelector('#exit-fullscreen-preview');
   const layout = document.querySelector('.playtest-layout');
@@ -30,6 +30,6 @@ export function setupFullscreenPreview(canvas, releaseControls, {onSimulate=()=>
   }
 
   enter.addEventListener('click', () => setFullscreen(true));
-  exit.addEventListener('click', () => setFullscreen(false));
+  exit.addEventListener('click', () => {setFullscreen(false);onExit();});
   document.querySelector('#simulate-game')?.addEventListener('click', () => {setFullscreen(true);onSimulate();});
 }

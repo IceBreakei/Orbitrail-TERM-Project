@@ -1,0 +1,5 @@
+/** Keep pristine EX articles before the pause browser moves/renders their contents. */
+const exReferences=new Map();
+export function registerEXReference(id,article){if(id&&article?.cloneNode)exReferences.set(id,article.cloneNode(true));}
+export function cloneEXReference(id){const source=exReferences.get(id);if(!source)return null;const copy=source.cloneNode(true);copy.hidden=false;for(const node of copy.querySelectorAll('[id]')){if(node.id==='pause-skill-effect')node.textContent='Launch an umbrella forward, knocking enemies aside and applying Flattened and stun.';if(node.id==='pause-skill-equipped'){node.remove();continue;}if(node.tagName==='CANVAS'){node.remove();continue;}if(node.tagName!=='linearGradient'&&node.tagName!=='LINEARGRADIENT')node.removeAttribute('id');}return copy;}
+export function equippedEXIds(player){const ids=new Set((player.attackSlots||[]).filter(w=>w&&w.exSkill!==false).map(w=>w.id));if(ids.has('decagrammaton')){ids.add('princess-key');ids.add('decagrammaton-ultimate');}return ids;}

@@ -1,5 +1,6 @@
 /** MAX weapons use their own energy color; awakening remains a separate upgrade. */
 export function enhancedWeaponGlow(weapon) {
+  if(weapon?.isSynergy&&!weapon.isSuperSynergy&&weapon.id!=='princess-key')return '#dd78ff';
   if(weapon?.isSuper)return '#ffd45a';
   if(!weapon||!(weapon.level>=7))return '';
   // Plana's awakened outline/sparkles are handled by the existing CSS treatment.

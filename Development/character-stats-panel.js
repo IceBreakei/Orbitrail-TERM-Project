@@ -10,10 +10,10 @@ function signedStatPercent(value){const rounded=Number(value.toFixed(2));return 
 export const characterStatRows = [
   ['HP','Bond.png',p=>`${Math.ceil(p.hp)}/${p.maxHp}`],
   ['ATK','Tournament Water Gun.png',p=>signedStatPercent((p.baseATK??100)-100+(Number(p.combatStats?.atkPercent)||0)+(p.levelUpStats?.atkPercent||0)+overclockingStats(p).atk+analyzedDataAttackBonus(p)+(p.usbSuperRevives||0)*20+subscriptionsStats(p).atk+redPacketsAttackBonus(p)+Object.values(p.combatBuffs||{}).reduce((sum,buff)=>sum+(Number(buff?.atkPercent)||0),0))],
-  ['SPD','Crew Whistle.png',p=>signedStatPercent(attacheCaseStats(p).spd+sugarCubesStats(p).spd+yuukaHeadbandStats(p).spd-jtfArmbandStats(p).spdPenalty+(p.usbSuperRevives||0)*10+(p.baseSPD??100)-100+(Number(p.combatStats?.spdPercent)||0)+(p.levelUpStats?.spdPercent||0)+(p.tuningParts?tuningPerk(p.tuningParts,'characterSpeedPercent'):0))],
+  ['SPD','Crew Whistle.png',p=>signedStatPercent(Object.values(p.combatBuffs||{}).reduce((sum,b)=>sum+(Number(b?.spdPercent)||0),0)+attacheCaseStats(p).spd+sugarCubesStats(p).spd+yuukaHeadbandStats(p).spd-jtfArmbandStats(p).spdPenalty+(p.usbSuperRevives||0)*10+(p.baseSPD??100)-100+(Number(p.combatStats?.spdPercent)||0)+(p.levelUpStats?.spdPercent||0)+(p.tuningParts?tuningPerk(p.tuningParts,'characterSpeedPercent'):0))],
   ['CRT','Event 27 - 10 Sided Dice.png',p=>`${Number(Math.max(0,Math.min(100,Object.values(p.combatBuffs||{}).reduce((sum,buff)=>sum+(Number(buff?.critPercent)||0),(Number(p.combatStats?.critPercent)||0)+(p.levelUpStats?.critPercent||0)+certificateScrapsCritBonus(p)+sportsDrinkCritBonus(p)+ninjaEarringsStats(p).crit-itemCritPenalty(p)))).toFixed(2))}%`],
   ['Pickup','Event 06 - Buff 14.png',p=>signedStatPercent(totalPickupBonus(p))],
-  ['Haste','Skill Book Node.png',p=>`+${(Number(p.combatStats?.hastePercent)||0)+(p.levelUpHastePercent||0)+mooncakesStats(p).haste+coolGlassesBonuses(p).haste+sugarCubesStats(p).haste+ninjaEarringsStats(p).haste}%`]
+  ['Haste','Skill Book Node.png',p=>`+${(Number(p.combatStats?.hastePercent)||0)+(p.levelUpHastePercent||0)+mooncakesStats(p).haste+coolGlassesBonuses(p).haste+sugarCubesStats(p).haste+ninjaEarringsStats(p).haste+Object.values(p.combatBuffs||{}).reduce((sum,b)=>sum+(Number(b?.hastePercent)||0),0)}%`]
 ];
 
 /** Bind existing Pause markup, or build the identical holographic panel for another menu. */

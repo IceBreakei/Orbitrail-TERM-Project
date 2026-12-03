@@ -9,6 +9,7 @@ export function applySkillControl(enemy, dx, dy, stunSeconds, travelSeconds, opt
 
 /** Resolve stun before AI/contact so a stunned enemy cannot move or damage the player. */
 export function updateEnemyControl(enemy, delta, move) {
+  if(enemy.foxWraithControl){enemy.moving=false;return true;}
   if(enemy.frozenRemaining>0){
     enemy.frozenRemaining=Math.max(0,enemy.frozenRemaining-delta);
     if(enemy.frozenRemaining<1e-6)enemy.frozenRemaining=0;

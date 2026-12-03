@@ -13,7 +13,7 @@ run('clock.update(330,spawn)');assert.equal(run('clock.seconds'),720);assert.equ
 run("clock.recordDefeat({campaignRowId:'s2-arisu'})");assert.equal(run('clock.cleared'),true);assert.equal(run('clock.readyToAdvance'),true);
 run("clock.setStage('third');clock.update(400,spawn)");assert.equal(run('clock.seconds'),1050);assert.equal(run('clock.frozen'),true);
 run("clock.setStage('fourth');clock.update(120,spawn)");assert.equal(run('clock.seconds'),1200);assert.equal(run('clock.frozen'),false);
-run('clock.update(300,spawn)');assert.equal(run('clock.seconds'),1500);assert(run('clock.pickSpawn(()=>.6)'));
+run('clock.update(300,spawn)');assert.equal(run('clock.seconds'),1500);assert.equal(run('clock.pickSpawn(()=>.6)'),null);
 run("var pedroRow=campaignEnemyRows.find(r=>r.id==='s4-mega-pedro');var pedro=campaignEnemyOverrides({row:pedroRow,scheduled:false,mega:false},{spriteSize:89.6,miniBoss:true})");assert.equal(run('pedro.hp'),1000);assert.equal(run('pedro.contactDamage'),12);
 run("var shiroko=campaignEnemyOverrides({row:campaignEnemyRows.find(r=>r.id==='s1-shiroko'),scheduled:true},{spriteSize:268.8})");assert.equal(run('shiroko.maxHp'),25000);assert.equal(run('shiroko.expReward'),5000);
 assert.equal(run('shiroko.campaignRowId'),'s1-shiroko');

@@ -4,3 +4,5 @@ const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');let
 menu.show();assert(menu.active);assert(!root.hidden);assert(settings.hidden);play.listeners.click();assert(menu.active);kitOptions.onChoose('arona');assert(!menu.active);console.log('PASS simulated entry reopens home and Play resumes');
 
 menu.show();assert(menu.active);menu.startTesting();assert(!menu.active);assert(root.hidden);console.log('PASS instant testing bypasses all menu phases');
+
+const hpPlayer={hp:1,maxHp:98};c.options.getPlayer=()=>hpPlayer;const hpMenu=vm.runInContext('createTitleMenu(options)',c);kitOptions.onChoose('plana');assert.equal(hpPlayer.hp,98);hpPlayer.hp=0;hpMenu.startTesting();assert.equal(hpPlayer.hp,98);console.log('PASS chosen-kit and instant/retry starts fill final Max HP');

@@ -1,3 +1,24 @@
+import {createSpikedServeAttack} from './spiked-serve.js';
+import {createAceOfSpadesAttack} from './ace-of-spades.js';
+import {createSuperchargedBayonetAttack} from './supercharged-bayonet.js';
+import {createArmedSupernovaAttack} from './armed-supernova.js';
+import {createBrokenRegulationsAttack} from './broken-regulations.js';
+import {createPipeBombAttack} from './pipe-bomb.js';
+import {createShellCoreAttack} from './shell-core.js';
+import {createSeaShellsAttack} from './sea-shells.js';
+import {createWinterSeasonAttack} from './winter-season.js';
+import {createFlatteningMustacheAttack} from './flattening-mustache.js';
+import {createActuallyGoodCookingAttack} from './actually-good-cooking.js';
+import {createEliteCookingAttack} from './elite-cooking.js';
+import {createGhostTalesAttack} from './one-hundred-ghost-tales.js';
+import {createKoyukiBallAttack} from './koyuki-ball.js';
+import {createSeasideChaosAttack} from './seaside-chaos.js';
+import {createDestroyerTasteAttack} from './destroyer-of-taste.js';
+import {createActuallyBombAttack} from './actually-a-bomb.js';
+import {createRedWinterMaidsAttack} from './red-winter-maids.js';
+import {createInfiniteHandbookAttack} from './true-infinite-handbooks.js';
+import {createFullHouseAttack} from './full-house.js';
+import {createMustacheWallAttack} from './mustache-wall.js';
 import {createAttacheCaseSystem} from './attache-case.js';
 import {unlockAttacheCaseReward} from './item-catalog.js';
 import {createSupplyBoxes} from './supply-boxes.js';
@@ -17,7 +38,7 @@ import {createMasteryCertificateSystem} from './mastery-certificate.js';
 import {createSenseiUmbrellaAttack} from './sensei-umbrella.js';
 import {createSenseiUmbrellaWeapon} from './game-config.js';
 import './button-audio.js';
-import {createGameOverMenu,readGameOverDestination,navigateAfterRun,prepareWarmRetry,retryGameUrl} from './game-over-menu.js';
+import {createGameOverMenu,readGameOverDestination,navigateAfterRun,prepareWarmRetry,retryGameUrl,runExitUrl} from './game-over-menu.js';
 import {getLootTotals,getRunCreditsGained} from './exp-drops.js';
 import {updateShopEffects} from './shop-effects.js';
 import {initializeProgress,bindAccountProgress} from './progress-runtime.js';
@@ -96,7 +117,7 @@ import { createLuminousNovaAttack, createLuminousNovaWeapon, getLuminousNova } f
 import { createCrafterSystem } from './crafter-system.js';
 import { arisuBossSizeMultiplier, bossMinimumSpriteSize } from './game-config.js';
 import { bossActionFrames } from './boss-action-frames.js';
-import { campaignSettings, pickEndlessEnemy } from './campaign-config.js';
+import { campaignSettings, pickEndlessEnemy, pickCampaignEnemy, campaignArrivalRate } from './campaign-config.js';
 import { createCampaignSchedule } from './campaign-schedule.js';
 import { arisuFrames } from './arisu-animation.js';
 import { neruFrames } from './neru-animation.js';
@@ -151,6 +172,7 @@ import { createNpcTools } from './npc-tools.js';
 import { createMapTransition } from './map-transition.js';
 
 const authorized = await requireAdmin();
+if(authorized)window.pageLoading?.showWarmHome();
 let developerAccount=false,developmentLogin=false;
 let accountSave=null;if(authorized){accountSave=await initializeProgress();if(!isGuestSession()){const {auth}=await getFirebaseAuth();developerAccount=isAdmin(auth.currentUser);developmentLogin=hasAllContent(auth.currentUser)&&!developerAccount;}}
 document.querySelector('#admin-simulate-account')?.addEventListener('click',event=>{
@@ -187,6 +209,27 @@ const arisAttack = authorized ? createArisAttack() : null;
 const princessSkill = authorized ? createPrincessKeySkill() : null;
 const decagrammatonAttack=authorized?createDecagrammatonAttack():null;
 const decagrammatonUltimate=authorized?createDecagrammatonUltimate():null;
+const infiniteHandbookAttack = authorized ? createInfiniteHandbookAttack() : null;
+const spikedServeAttack = authorized ? createSpikedServeAttack() : null;
+const aceOfSpadesAttack = authorized ? createAceOfSpadesAttack() : null;
+const superchargedBayonetAttack = authorized ? createSuperchargedBayonetAttack() : null;
+const armedSupernovaAttack = authorized ? createArmedSupernovaAttack() : null;
+const brokenRegulationsAttack = authorized ? createBrokenRegulationsAttack() : null;
+const pipeBombAttack = authorized ? createPipeBombAttack() : null;
+const shellCoreAttack = authorized ? createShellCoreAttack() : null;
+const seaShellsAttack = authorized ? createSeaShellsAttack() : null;
+const winterSeasonAttack = authorized ? createWinterSeasonAttack() : null;
+const flatteningMustacheAttack = authorized ? createFlatteningMustacheAttack() : null;
+const goodCookingAttack = authorized ? createActuallyGoodCookingAttack() : null;
+const eliteCookingAttack = authorized ? createEliteCookingAttack() : null;
+const ghostTalesAttack = authorized ? createGhostTalesAttack() : null;
+const koyukiBallAttack = authorized ? createKoyukiBallAttack() : null;
+const seasideChaosAttack = authorized ? createSeasideChaosAttack() : null;
+const destroyerTasteAttack = authorized ? createDestroyerTasteAttack() : null;
+const actuallyBombAttack = authorized ? createActuallyBombAttack() : null;
+const redWinterMaidsAttack = authorized ? createRedWinterMaidsAttack() : null;
+const fullHouseAttack = authorized ? createFullHouseAttack() : null;
+const mustacheWallAttack = authorized ? createMustacheWallAttack() : null;
 const princessAttack = authorized ? createPrincessKeyAttack() : null;
 const safetyHelmetEffects=authorized?createSafetyHelmetEffects({getViewport:()=>({x:camera.x,y:camera.y,width:canvas.width,height:canvas.height})}):null;
 const saintPredatorAttack = authorized ? createSaintPredatorAttack() : null;
@@ -381,7 +424,7 @@ const characters = {
   yuuka: {
     label: 'Yuuka (Credit Drop)', special: true, animationSpeed: specialEnemyAnimationSettings.yuuka,
     source: '../sprites/enemies/special/100kg thighs.gif', gifFrames: yuukaFrames,
-    referenceSize: 160, spriteSize: bossSpriteSize * yuukaSettings.sizeRatio, // Yuuka is 90% of boss display height.
+    referenceSize: 160, spriteSize: bossSpriteSize * yuukaSettings.sizeRatio, // Requested 2x special-enemy display size.
     contactDamage: yuukaSettings.contactDamage,
     horizontalFacingOnly: true, defaultDirection: 'right', facing: 'right', nativeFacing: 'right',
     contactRecoveryDelay: false,
@@ -478,6 +521,27 @@ function switchMap(targetMap = null) {
   beanBagBombAttack?.reset();
   throwingCardsAttack?.reset();
   studentHandbookAttack?.reset();
+  infiniteHandbookAttack?.resetVisuals();
+  fullHouseAttack?.reset();
+  redWinterMaidsAttack?.reset();
+  actuallyBombAttack?.reset();
+  destroyerTasteAttack?.reset();
+  seasideChaosAttack?.reset();
+  koyukiBallAttack?.reset();
+  ghostTalesAttack?.reset();
+  eliteCookingAttack?.reset();
+  goodCookingAttack?.reset();
+  spikedServeAttack?.reset();
+  aceOfSpadesAttack?.reset();
+  superchargedBayonetAttack?.reset();
+  armedSupernovaAttack?.reset();
+  brokenRegulationsAttack?.reset();
+  pipeBombAttack?.reset();
+  shellCoreAttack?.reset();
+  seaShellsAttack?.reset();
+  winterSeasonAttack?.reset();
+  flatteningMustacheAttack?.reset();
+  mustacheWallAttack?.reset();
   moustacheMedalAttack?.reset();
   senseiUmbrellaAttack?.reset();wakamoBayonetAttack?.reset();bayonetCharge?.reset();
   cheeringBalloonsAttack?.reset();
@@ -494,7 +558,13 @@ function switchMap(targetMap = null) {
   // Snapshot BACKGROUND ONLY. Characters, NPCs, and aim graphics are drawn later.
   context.clearRect(0, 0, canvas.width, canvas.height);
   drawPlayarea();
+  spikedServeAttack?.drawGround(context,camera);
+  aceOfSpadesAttack?.drawGround(context,camera);
   molotovAttack?.drawGround(context,camera);
+  actuallyBombAttack?.drawGround(context,camera);
+  ghostTalesAttack?.drawGround(context,camera);
+  eliteCookingAttack?.drawGround(context,camera);
+  goodCookingAttack?.drawGround(context,camera);
   const outgoingMap = currentMap;
   mapTransition.begin(layer => drawPlayarea(layer, outgoingMap));
   const player = characters[selected];
@@ -519,7 +589,7 @@ function switchMap(targetMap = null) {
   else if (maps[currentMap].axis === 'horizontal') maps[currentMap].originY = camera.y;
   updateCamera();
   npcTools?.cleanup();
-  expPickups?.clear();
+  expPickups?.preserveMapExp();
   crafters?.clear();
   tuningParts?.clear();
   superSynergy?.relocate();
@@ -538,6 +608,7 @@ document.querySelector('#switch-map').addEventListener('click', switchMap);
 
 /** Reset character positions and horizontal camera without changing sprite settings. */
 function resetScene() {
+  expPickups?.clear();
   pendingStageTransition=null;stageTransitionDelay=0;
   planaSkill?.reset();
   arisAttack?.reset();
@@ -548,6 +619,27 @@ function resetScene() {
   beanBagBombAttack?.reset();
   throwingCardsAttack?.reset();
   studentHandbookAttack?.reset();
+  infiniteHandbookAttack?.reset();
+  fullHouseAttack?.reset();
+  redWinterMaidsAttack?.reset();
+  actuallyBombAttack?.reset();
+  destroyerTasteAttack?.reset();
+  seasideChaosAttack?.reset();
+  koyukiBallAttack?.reset();
+  ghostTalesAttack?.reset();
+  eliteCookingAttack?.reset();
+  goodCookingAttack?.reset();
+  spikedServeAttack?.reset();
+  aceOfSpadesAttack?.reset();
+  superchargedBayonetAttack?.reset();
+  armedSupernovaAttack?.reset();
+  brokenRegulationsAttack?.reset();
+  pipeBombAttack?.reset();
+  shellCoreAttack?.reset();
+  seaShellsAttack?.reset();
+  winterSeasonAttack?.reset();
+  flatteningMustacheAttack?.reset();
+  mustacheWallAttack?.reset();
   moustacheMedalAttack?.reset();
   senseiUmbrellaAttack?.reset();wakamoBayonetAttack?.reset();bayonetCharge?.reset();
   cheeringBalloonsAttack?.reset();
@@ -1128,7 +1220,7 @@ async function leaveActiveRun(action,run={kit:selected}){
  masteryCertificate?.settle(characters[selected]);
  analyzedData.settle(characters[selected]);
  abandoningRun=true;releaseControls();skillCasting?.cancel('pause');
- try{await navigateAfterRun({storage:sessionStorage,action,run,save:accountSave,reload:()=>{prepareWarmRetry(sessionStorage,canvas);window.location.replace(retryGameUrl(document));}});}
+ try{await navigateAfterRun({storage:sessionStorage,action,run,save:accountSave,reload:()=>{prepareWarmRetry(sessionStorage,canvas,Date.now(),action);window.location.replace(runExitUrl(document,action,run));}});}
  catch(error){abandoningRun=false;console.error('Unable to leave run:',error);}
 }
 
@@ -1252,6 +1344,27 @@ function animate(time) {
     timeToSurfAttack?.update(delta,activeCharacter);
     serveAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     orbitalCompassAttack?.update(delta,activeCharacter,aimAngle);
+    infiniteHandbookAttack?.update(delta,activeCharacter);
+    fullHouseAttack?.update(delta,activeCharacter);
+    redWinterMaidsAttack?.update(delta,activeCharacter,aimAngle,npcTools?.eraseProjectiles);
+    actuallyBombAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    destroyerTasteAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    seasideChaosAttack?.update(delta,activeCharacter,aimAngle);
+    ghostTalesAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    eliteCookingAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    goodCookingAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    spikedServeAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    aceOfSpadesAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    superchargedBayonetAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+    armedSupernovaAttack?.update(delta,activeCharacter);
+    brokenRegulationsAttack?.update(delta,activeCharacter);
+    pipeBombAttack?.update(delta,activeCharacter,aimAngle);
+    shellCoreAttack?.update(delta,activeCharacter);
+    seaShellsAttack?.update(delta,activeCharacter);
+    winterSeasonAttack?.update(delta,activeCharacter);
+    flatteningMustacheAttack?.update(delta,activeCharacter);
+    koyukiBallAttack?.update(delta,activeCharacter,aimAngle,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height},(x,y)=>{if(currentMap==='fourth')return canPlaceIslandLoot(x,y,0,maps[currentMap]);const b=stripMapBounds(maps[currentMap],canvas.width,canvas.height,topMovementPadding,bottomMovementPadding);return x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom;});
+    mustacheWallAttack?.update(delta,activeCharacter,aimAngle,npcTools?.eraseProjectiles,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     moustacheMedalAttack?.update(delta,activeCharacter,directionVectors[getMovementDirection()||activeCharacter.direction||'down']);
     beanBagBombAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     molotovAttack?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
@@ -1262,7 +1375,7 @@ function animate(time) {
     decagrammatonAttack?.update(delta,activeCharacter,aimAngle,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     decagrammatonUltimate?.update(delta,activeCharacter,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
     planaSkill?.update(delta,npcTools?.eraseProjectiles);
-    if(badCookingAttack?.exRemaining>0)badCookingAttack.updateAuras(delta,activeCharacter,[umbrellaAttack,arisAttack,luminousAttack,princessAttack,decagrammatonAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,moustacheMedalAttack,senseiUmbrellaAttack,wakamoBayonetAttack,cheeringBalloonsAttack,maidForceAttack,timeToSurfAttack,serveAttack,orbitalCompassAttack,molotovAttack,saintPredatorAttack].flatMap(attack=>attack?.getAuraSources?.()||[]));
+    if(badCookingAttack?.exRemaining>0)badCookingAttack.updateAuras(delta,activeCharacter,[umbrellaAttack,arisAttack,luminousAttack,princessAttack,decagrammatonAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,infiniteHandbookAttack,spikedServeAttack,aceOfSpadesAttack,superchargedBayonetAttack,armedSupernovaAttack,brokenRegulationsAttack,pipeBombAttack,shellCoreAttack,seaShellsAttack,winterSeasonAttack,flatteningMustacheAttack,goodCookingAttack,eliteCookingAttack,ghostTalesAttack,koyukiBallAttack,seasideChaosAttack,destroyerTasteAttack,actuallyBombAttack,redWinterMaidsAttack,fullHouseAttack,mustacheWallAttack,moustacheMedalAttack,senseiUmbrellaAttack,wakamoBayonetAttack,cheeringBalloonsAttack,maidForceAttack,timeToSurfAttack,serveAttack,orbitalCompassAttack,molotovAttack,saintPredatorAttack].flatMap(attack=>attack?.getAuraSources?.()||[]));
     updateTuningExplosions(delta);
     superSynergy?.update(activeCharacter,playerBefore);
     expPickups?.update(activeCharacter, playerBefore, delta);
@@ -1281,9 +1394,15 @@ function animate(time) {
   frozenCanvasFrame=frozenKey;
   context.clearRect(0, 0, canvas.width, canvas.height);
   context.save();
-  const shake=npcTools?.screenShake||{x:0,y:0};context.translate(shake.x,shake.y);
+  const shake=npcTools?.screenShake||{x:0,y:0},bombShake=pipeBombAttack?.screenShake||{x:0,y:0};context.translate(shake.x+bombShake.x,shake.y+bombShake.y);
   drawPlayarea();
+  spikedServeAttack?.drawGround(context,camera);
+  aceOfSpadesAttack?.drawGround(context,camera);
   molotovAttack?.drawGround(context,camera);
+  actuallyBombAttack?.drawGround(context,camera);
+  ghostTalesAttack?.drawGround(context,camera);
+  eliteCookingAttack?.drawGround(context,camera);
+  goodCookingAttack?.drawGround(context,camera);
   mapTransition?.draw(context, isGameplayPaused() ? 0 : delta);
   if (currentMap === 'fourth' && showSpriteBounds) drawIsland(context, maps.fourth, camera, true);
   if (currentMap === 'third' && showSpriteBounds) {
@@ -1328,6 +1447,27 @@ function animate(time) {
   beanBagBombAttack?.draw(context,camera);
   throwingCardsAttack?.draw(context,camera);
   studentHandbookAttack?.draw(context,camera);
+  infiniteHandbookAttack?.draw(context,camera);
+  fullHouseAttack?.draw(context,camera);
+  redWinterMaidsAttack?.draw(context,camera);
+  actuallyBombAttack?.draw(context,camera);
+  destroyerTasteAttack?.draw(context,camera);
+  seasideChaosAttack?.draw(context,camera);
+  koyukiBallAttack?.draw(context,camera);
+  eliteCookingAttack?.draw(context,camera);
+  goodCookingAttack?.draw(context,camera);
+  spikedServeAttack?.draw(context,camera);
+  aceOfSpadesAttack?.draw(context,camera);
+  superchargedBayonetAttack?.draw(context,camera);
+  armedSupernovaAttack?.draw(context,camera);
+  brokenRegulationsAttack?.draw(context,camera);
+  pipeBombAttack?.draw(context,camera);
+  shellCoreAttack?.draw(context,camera);
+  seaShellsAttack?.draw(context,camera);
+  winterSeasonAttack?.draw(context,camera);
+  flatteningMustacheAttack?.draw(context,camera);
+  destroyerTasteAttack?.drawBubble(context,camera,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+  mustacheWallAttack?.draw(context,camera);
   moustacheMedalAttack?.draw(context,camera);
   senseiUmbrellaAttack?.draw(context,camera);
   wakamoBayonetAttack?.draw(context,camera);
@@ -1454,16 +1594,16 @@ if (authorized) {
   document.querySelector('#spawn-crafter').addEventListener('click',()=>{
     const player=characters[selected];crafters.spawn(player.x+80,player.y);
   });
-  Promise.all([...Object.values(characters), ...Object.values(maps).filter(map => map.source && !map.disabled), ...maps.first.tiles, ...maps.second.tiles, ...maps.third.tiles].map(loadSheet).concat(superSynergy.ready,stunnedReady,frozenReady,artilleryExplosionReady,swipeSkill.ready,gachaFiles.ready,goldenCrafters.ready,crafters.ready, bayonetCharge.ready, senseiUmbrellaAttack.ready,wakamoBayonetAttack.ready, cheeringBalloonsAttack.ready, maidForceAttack.ready, ridingWaves.ready, timeToSurfAttack.ready, serveAttack.ready, orbitalCompassAttack.ready, moustacheMedalAttack.ready, studentHandbookAttack.ready, throwingCardsAttack.ready, beanBagBombAttack.ready, molotovAttack.ready, aiming.ready, expPickups.ready, loadEnemyDeathGraphics(), umbrellaAttack.ready, arisAttack.ready,luminousAttack.ready,luminousSkill.ready,princessSkill.ready, planaSkill.ready, loadDamageNumberGraphics()).map(task => window.pageLoading?.track(task) || task))
+  Promise.all([...Object.values(characters), ...Object.values(maps).filter(map => map.source && !map.disabled), ...maps.first.tiles, ...maps.second.tiles, ...maps.third.tiles].map(loadSheet).concat(superSynergy.ready,stunnedReady,frozenReady,artilleryExplosionReady,swipeSkill.ready,gachaFiles.ready,goldenCrafters.ready,crafters.ready, infiniteHandbookAttack.ready, fullHouseAttack.ready, redWinterMaidsAttack.ready, actuallyBombAttack.ready, destroyerTasteAttack.ready, seasideChaosAttack.ready, koyukiBallAttack.ready, ghostTalesAttack.ready, eliteCookingAttack.ready, goodCookingAttack.ready, spikedServeAttack.ready,aceOfSpadesAttack.ready, superchargedBayonetAttack.ready, armedSupernovaAttack.ready, brokenRegulationsAttack.ready, pipeBombAttack.ready, shellCoreAttack.ready, seaShellsAttack.ready, winterSeasonAttack.ready, flatteningMustacheAttack.ready, bayonetCharge.ready, senseiUmbrellaAttack.ready,wakamoBayonetAttack.ready, cheeringBalloonsAttack.ready, maidForceAttack.ready, ridingWaves.ready, timeToSurfAttack.ready, serveAttack.ready, orbitalCompassAttack.ready, moustacheMedalAttack.ready, studentHandbookAttack.ready, throwingCardsAttack.ready, beanBagBombAttack.ready, molotovAttack.ready, aiming.ready, expPickups.ready, loadEnemyDeathGraphics(), umbrellaAttack.ready, arisAttack.ready,luminousAttack.ready,luminousSkill.ready,princessSkill.ready, planaSkill.ready, loadDamageNumberGraphics()).map(task => window.pageLoading?.track(task) || task))
     .then(async () => {
-      setupGameWindow({releaseControls,developer:developerAccount,developmentLogin,onPopupClosed:()=>leaveActiveRun('home'),onDetachedChange:detached=>{gameDetached=detached;mapAudio?.setSuspended(detached);}});
+      setupGameWindow({releaseControls,developer:developerAccount,developmentLogin,onReturnToGame:()=>leaveActiveRun('home',{kit:selected,normalScreen:true}),onPopupClosed:()=>leaveActiveRun('home'),onDetachedChange:detached=>{gameDetached=detached;mapAudio?.setSuspended(detached);}});
       observeViewport(canvas, () => {
         mapTransition?.cancel();
         // Resize the view, never entity coordinates, sprite sizes, or map 3/4 scale.
         updateCamera();
       });
       resetScene();
-      setupFullscreenPreview(canvas, releaseControls, {onSimulate:()=>{if(pauseMenu?.paused)document.querySelector('#pause-resume').click();skillCasting?.cancel('pause');titleMenu?.show();}});
+      setupFullscreenPreview(canvas, releaseControls, {onSimulate:()=>{if(pauseMenu?.paused)document.querySelector('#pause-resume').click();skillCasting?.cancel('pause');titleMenu?.show();},onExit:()=>{if(pauseMenu?.paused)document.querySelector('#pause-resume').click();skillCasting?.cancel('pause');titleMenu?.show();}});
       updateAttackControls();
       setupSpriteTester(characters, switchCharacter);
       mapAudio = createMapAudio(currentMap,{menu:true});
@@ -1481,6 +1621,26 @@ if (authorized) {
         onRecognized: detail => {
           if(detail.skillId==='squeeky-clean')maidForceAttack.cast(detail.player);
           if(detail.skillId==='bad-cooking-ex')badCookingAttack.cast(detail.player);
+          if(detail.skillId==='follow-school-rules')infiniteHandbookAttack.cast(detail.player);
+          if(detail.skillId==='critical-hit-ex')spikedServeAttack.cast(detail.player);
+          if(detail.skillId==='slight-of-hand')aceOfSpadesAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+          if(detail.skillId==='thunder-spell-ex')superchargedBayonetAttack.cast(detail.player);
+          if(detail.skillId==='abi-eshuh-ex')armedSupernovaAttack.cast(detail.player);
+          if(detail.skillId==='criminal-regulations')brokenRegulationsAttack.cast(detail.player);
+          if(detail.skillId==='pipe-bomb-ex')pipeBombAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+          if(detail.skillId==='shell-core-ex')shellCoreAttack.cast(detail.player);
+          if(detail.skillId==='sea-shells-ex')seaShellsAttack.cast(detail.player);
+          if(detail.skillId==='cascade-of-winter')winterSeasonAttack.cast(detail.player);
+          if(detail.skillId==='glory-to-mustaches')flatteningMustacheAttack.cast(detail.player);
+          if(detail.skillId==='curry-for-all')goodCookingAttack.cast(detail.player);
+          if(detail.skillId==='taste-my-cooking')eliteCookingAttack.cast(detail.player);
+          if(detail.skillId==='fox-wraith')ghostTalesAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+          if(detail.skillId==='koyuki-ex')koyukiBallAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+          if(detail.skillId==='whats-surfing')seasideChaosAttack.cast(detail.player);
+          if(detail.skillId==='taste-ex')destroyerTasteAttack.cast(detail.player);
+          if(detail.skillId==='nuclear-armageddon')actuallyBombAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
+          if(detail.skillId==='soviet-cleanliness')redWinterMaidsAttack.cast(detail.player);
+          if(detail.skillId==='mustache-wall-ex')mustacheWallAttack.cast(detail.player,detail.angle);
           if(detail.skillId==='prst-honars')moustacheMedalAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
           if(detail.skillId==='boundy-bloons')cheeringBalloonsAttack.cast(detail.player,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
           if(detail.skillId==='holy-resonance')saintPredatorAttack.cast(detail.player,detail.angle,{x:camera.x,y:camera.y,width:canvas.width,height:canvas.height});
@@ -1534,6 +1694,27 @@ if (authorized) {
         orbitalCompassAttack.setAutoattackEnabled(enabled);
         molotovAttack.setAutoattackEnabled(enabled);
         saintPredatorAttack.setAutoattackEnabled(enabled);
+        infiniteHandbookAttack.setAutoattackEnabled(enabled);
+        fullHouseAttack.setAutoattackEnabled(enabled);
+        redWinterMaidsAttack.setAutoattackEnabled(enabled);
+        actuallyBombAttack.setAutoattackEnabled(enabled);
+        destroyerTasteAttack.setAutoattackEnabled(enabled);
+        seasideChaosAttack.setAutoattackEnabled(enabled);
+        koyukiBallAttack.setAutoattackEnabled(enabled);
+        ghostTalesAttack.setAutoattackEnabled(enabled);
+        eliteCookingAttack.setAutoattackEnabled(enabled);
+        goodCookingAttack.setAutoattackEnabled(enabled);
+        spikedServeAttack.setAutoattackEnabled(enabled);
+        aceOfSpadesAttack.setAutoattackEnabled(enabled);
+        superchargedBayonetAttack.setAutoattackEnabled(enabled);
+        armedSupernovaAttack.setAutoattackEnabled(enabled);
+        brokenRegulationsAttack.setAutoattackEnabled(enabled);
+        pipeBombAttack.setAutoattackEnabled(enabled);
+        shellCoreAttack.setAutoattackEnabled(enabled);
+        seaShellsAttack.setAutoattackEnabled(enabled);
+        winterSeasonAttack.setAutoattackEnabled(enabled);
+        flatteningMustacheAttack.setAutoattackEnabled(enabled);
+        mustacheWallAttack.setAutoattackEnabled(enabled);
         princessAttack.setAutoattackEnabled(enabled);
         decagrammatonAttack.setAutoattackEnabled(enabled);
       });
@@ -1569,7 +1750,7 @@ if (authorized) {
       document.querySelector('#admin-clear-loadout').addEventListener('click',()=>{
         skillCasting?.cancel('admin-clear-loadout');
         clearAdminLoadout(characters[selected]);
-        for(const effect of [ridingWaves,bayonetCharge,umbrellaAttack,arisAttack,luminousAttack,badCookingAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,moustacheMedalAttack,orbitalCompassAttack,serveAttack,timeToSurfAttack,maidForceAttack,cheeringBalloonsAttack,senseiUmbrellaAttack,wakamoBayonetAttack,molotovAttack,saintPredatorAttack,princessAttack,decagrammatonAttack,decagrammatonUltimate,princessSkill,luminousSkill,planaSkill,safetyHelmetEffects])effect?.reset();
+        for(const effect of [ridingWaves,bayonetCharge,umbrellaAttack,arisAttack,luminousAttack,badCookingAttack,waterDousingAttack,beanBagBombAttack,throwingCardsAttack,studentHandbookAttack,infiniteHandbookAttack,spikedServeAttack,aceOfSpadesAttack,superchargedBayonetAttack,armedSupernovaAttack,brokenRegulationsAttack,pipeBombAttack,shellCoreAttack,seaShellsAttack,winterSeasonAttack,flatteningMustacheAttack,goodCookingAttack,eliteCookingAttack,ghostTalesAttack,koyukiBallAttack,seasideChaosAttack,destroyerTasteAttack,actuallyBombAttack,redWinterMaidsAttack,fullHouseAttack,mustacheWallAttack,moustacheMedalAttack,orbitalCompassAttack,serveAttack,timeToSurfAttack,maidForceAttack,cheeringBalloonsAttack,senseiUmbrellaAttack,wakamoBayonetAttack,molotovAttack,saintPredatorAttack,princessAttack,decagrammatonAttack,decagrammatonUltimate,princessSkill,luminousSkill,planaSkill,safetyHelmetEffects])effect?.reset();
         hud.update(characters[selected]);playerStatsTools?.update();
         status.textContent='Removed all equipped weapons and items.';window.saveDevSession?.();
       });
@@ -1587,7 +1768,7 @@ if (authorized) {
         getEliteChance: () => endlessMode || endlessBuildup.active ? endlessBuildup.eliteChance : undefined,
         getSurvivalSeconds: () => survivalClock.seconds,
         getInternalSeconds: () => campaignSchedule.seconds + (endlessMode ? Math.max(0, survivalClock.seconds - endlessStartedAt) : 0), getEventStage: () => campaignSchedule.stage,
-        getCampaignSpawn: () => campaignSettings.enabled ? (pickEndlessEnemy(campaignSchedule.seconds + (endlessMode ? Math.max(0, survivalClock.seconds - endlessStartedAt) : 0)) || campaignSchedule.pickSpawn()) : null,
+        getCampaignSpawn: () => campaignSettings.enabled ? pickCampaignEnemy(campaignSchedule,campaignSchedule.seconds + (endlessMode ? Math.max(0, survivalClock.seconds - endlessStartedAt) : 0)) : null,
         campaignActive: () => campaignSettings.enabled,
         getCampaignProfile: type => campaignSettings.enabled && !endlessMode ? campaignSchedule.profileFor(type) : null,
         getStageId: () => currentMap, getStageSeconds: () => survivalClock.seconds-stageEnteredAt,
@@ -1612,7 +1793,7 @@ if (authorized) {
       };
       playtestSpawner = createPlaytestSpawner({ canvas, camera,
         getStage: getSpawnStage,
-        getSpawnRate: rate => endlessMode || endlessBuildup.active ? endlessBuildup.spawnRate(rate) : rate,
+        getSpawnRate: rate => {const base=endlessMode||endlessBuildup.active?endlessBuildup.spawnRate(rate):rate;return endlessBuildup.spawnType==='midori'?base:campaignArrivalRate(campaignSchedule.seconds+(endlessMode?Math.max(0,survivalClock.seconds-endlessStartedAt):0),base);},
         spawnEnemy: (x, y) => npcTools.spawnEnemy(x, y, endlessBuildup.spawnType, endlessBuildup.spawnEventKey), slotsRemaining: npcTools.slotsRemaining,
         onBatch: npcTools.refresh, getEnemies: npcTools.getEnemies, getPlayer: () => characters[selected] });
       // Event shortcuts start the stream immediately; stop returns to ordinary arrivals.
@@ -1685,6 +1866,7 @@ if (authorized) {
       window.restoreDevSession?.();
       // Refresh the default loadout after restoring admin controls.
       if(accountSave)bindAccountProgress(accountSave,{players:Object.values(characters),runScore,getPlayer:()=>characters[selected]});
+      for(const player of Object.values(characters))player.hp=player.maxHp;
       hud.update(characters[selected]);playerStatsTools?.update();
       titleMenu = createTitleMenu({canvas,releaseControls,onChooseKit:(id,run)=>{switchCharacter(id);characters[id].selectedRunMode=run?.mode||'endless';characters[id].selectedStageId=run?.stage||'mixed';characters[id].supportItemId=run?.supportItemId||'none';delete characters[id].supportState;},getPlayer:()=>characters[selected],getScores:()=>runScore.results,clearScores:()=>runScore.clearResults(),onActiveChange:active=>mapAudio?.setMenu(active),onShopChange:active=>mapAudio?.setShop(active)});
       gameOver=createGameOverMenu({canvas,releaseControls,onAction:leaveActiveRun});

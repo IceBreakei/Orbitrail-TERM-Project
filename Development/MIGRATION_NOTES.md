@@ -623,3 +623,262 @@ Alpha1.21.0 - Opera Glass: added five EXP ranks and40% Super, post-acquisition l
 - Weapon size bonus = floor(max(0, displayed Pick Up Range bonus) / 40) * 2/2.5/3 percent. Additive with Racer Pass and the existing size bonus family; preserves other multiplicative area scaling.
 - Centralized pickup bonuses so weapon size, real pickup attraction and the stat panel agree, including Thread Spool, Racer Pass, shop/run stats and Attache Case/Pharmaceuticals penalties.
 - Big Hoarder unlocks permanently during an active run upon reaching +500% pickup range, regardless of eventual win/loss. Super Thread Spool can satisfy it immediately.
+
+## Alpha 2.2.0 - Mustache Wall
+- Added MAX Mustache Medal + MAX Cheering Balloons Golden Crafter recipe, LV 1 enhancement-only Melee Synnergy, armory entry and automatically generated admin equip button. Ingredients stay excluded from level-up rewards while fused.
+- Four permanent inflatable mustache walls form an aim-rotated box: 200% damage/area, 0.5s per-target cooldown per wall, 0.25s knockback at speed 16, 1.2x Flat size/damage. Haste cannot create gaps or duplicate walls.
+- Each wall has 10% projectile erasure with a one-second cooldown after success or failure. All four boss owner types and explicitly protected attacks are immune. Added a procedural gold mustache icon, both runtime hooks, cleanup and Bad Cooking aura support.
+
+## Alpha 2.3.0 - Mustache Wall EX and Synnergy glow
+- Replaced procedural inventory icon with mustache wall.png. All regular Synnergy icons except legacy Princess and Key now use pink-purple glow; Super Synnergy behavior remains unchanged.
+- Added mustache-outline EX recognition with scaled, reversed and rough drawing tolerance, routing/admin casting, shared cooldown and pause-menu pattern/description.
+- EX launches 12 mustaches for 12 seconds, bouncing off viewport edges, using normal Mustache Wall damage on all targets (user confirmed), inherited knockback/Flat bonuses and EX damage modifiers. Four normal walls remain; reset/removal clears the effect and bottom-left timer.
+
+## Alpha 2.3.1 - Nora Development entry
+- Nora Development link now prompts for the requested local tools password, opens Development directly and retains a tab-session grant bound to the authenticated Nora UID. No account switching.
+- Development guard accepts the primary developer or a valid Nora session grant; other accounts and guests stay excluded. Firebase roles and data permissions unchanged.
+
+## Alpha 2.3.2 - Development workspace landing fix
+- Fixed blank /Development directory page: explicit /Development/ base keeps scripts/CSS in the correct directory when Firebase removes the trailing slash.
+- Development buttons for both primary and password-unlocked Nora now open the full movement preview/admin workspace directly. Legacy directory/hub URLs check access and redirect to that same workspace.
+
+## Alpha 2.3.3 - Cherino mustache colors
+- Changed normal and EX in-game mustaches to white with soft gray shading. Removed purple glow from the in-game rendering; pink-purple glow remains on the weapon icon only.
+
+## Alpha 2.4.0 - Full House
+- Added MAX Student Handbook + MAX Throwing Cards Golden Crafter Synnergy, Shop Card.png icon and pink-purple icon glow. LV1 enhancement-only weapon; ingredients leave reward pools while owned. Armory/admin equip supported.
+- Permanent inner ring of six books (50% damage, 40-frame hit cooldown, 150% size, speed 8) and outer ring of two cards (125% damage, 20-frame hit cooldown, 200% size, speed 10). Circular sprite hitboxes, inherited sprite rendering/afterimages, eight-way flat bonus splitting and Haste immunity.
+- Racer Pass/shared area scales sprite size and orbit radii. Card tags enable Phrenapates kill healing for the entire Synnergy. Both runtimes include pause/reset/load/autoattack/aura integration. No EX Skill invented.
+
+## Alpha 2.4.1 - Full House handbook rings
+- Split the six handbooks into two three-book rings, both spinning in the same direction. Inner orbit is 15% smaller than the second; cards remain farther out. Preserved eight-projectile bonus splitting and existing damage/cooldowns.
+
+## Alpha 2.4.2 - Full House reference spacing
+- Reverted two handbook rings per user correction: restored one ring of six books and one outer ring of two cards.
+- Matched the supplied positioning reference with wider orbits: handbooks 180px, cards 300px before area modifiers. Preserved sprite sizes, clockwise direction, world projectile speeds and damage rules.
+
+## Alpha 2.4.3 - Longer Full House afterimages
+- Handbook afterimages now last one second. Card trail lifetime scales with orbital radius and speed to cover 225 degrees, leaving visible fading afterimages past the requested half orbit even with area modifiers.
+- Denser bounded trail histories retain the 0.05s sample cadence. Cards shrink less sharply and fade gradually; projectile art, hitboxes and damage unchanged.
+
+## Pending - True Infinite Student Handbooks
+- Recorded Full House + MAX/Super Mint Choco Parfait concept, Book Band.png icon, Arius/Millennium/Abydos rings with alternating directions, retained max Mint Crit Damage and +20% weapon-only Crit Rate.
+- User will provide combat stats and sprite filenames. Kept outside active crafting/armory/admin catalogs; no placeholder stats, gameplay change or release.
+
+## Alpha 2.5.0 - True Infinite Student Handbooks
+- Activated Full House + MAX/Super Mint Choco Parfait Super Synnergy with Book Band.png icon, Golden Hammer/one-per-run rules and automatic armory/admin listing. Consumed equipment stays out of upgrade pools.
+- Eighteen permanent handbooks: six grey Arius books clockwise, six recolored blue Millennium books counterclockwise and six maroon Abydos books clockwise. One-time luminance/alpha-preserving recolor caches; inherited circular hitboxes and fading trails.
+- All books use115% damage,40-frame hit cooldown,150% area,speed8; minimum cycle110frames/Haste immunity and custom eight-way enhancement/Growth splitting. Racer/shared size scales rings.
+- Retains +50% global Crit Damage without the cooldown penalty; +20% weapon-only Crit Rate. Super Mint ingredient records and preserves every tenth eligible hit as a guaranteed crit. Normal Mint does not grant that extra effect.
+
+## Alpha 2.5.1 - Development return and Exit behavior
+- Added Development-only Return to normal game button, flushing account state and returning through warm navigation to the normal home screen.
+- Quit/home from Development also opens the normal game shell. Retry remains in the current Development runtime.
+- Exit game preview now restores the developer layout and shows its home menu immediately instead of leaving an active resized game view requiring Esc. Both movement runtimes updated.
+
+## Alpha 2.5.2 - Remove stretched Quit handoff frame
+- User screenshot identified the canvas-only warm-navigation image covering the normal home page at viewport scale. Quit/home now writes no captured arena frame; Retry retains its original handoff.
+- After account access is confirmed, warm home reveals the real home DOM in the normal shell before arena assets finish, removes the blocking handoff screen and enables menu interaction on readiness automatically. No Esc required to dismiss an arena snapshot. Failure messages remain visible if startup fails.
+- Added regression proving no canvas capture/image for home, account gating, early real-menu visibility, automatic readiness and both runtime hooks. Browser inspection host was unavailable; validation used deterministic handoff/DOM tests and live file checks.
+
+## Alpha 2.6.0 - Follow the School Rules!
+- Outer Infinite Handbook rings grow progressively larger. Added vertical rectangle with centered circle casting pattern and EX menu/admin integration.
+- EX quadruples book damage, prevents misses without forcing critical hits, and adds a larger fourth counter-rotating ring until 200 enemies are defeated by the player. Remaining defeats appear as buff stacks; stage transitions preserve the counter.
+- Drawing recognition checks rectangular corners and central circle to distinguish this pattern from Orbital Compass while allowing rough mouse strokes.
+
+## Alpha 2.6.1 - School Rules defeat cutoff
+- Reduced Follow the School Rules! from 200 to 100 player defeats. Updated buff starting count, both EX descriptions and cutoff/stage-transition tests.
+
+## Alpha 2.7.0 - Red Winter Maids
+- Added Mustache Medal + Maid Force MAX-pair Synnergy, Red_Winter_Icon.png, existing pink-purple icon glow, armory/save/admin registration and both runtime integrations.
+- Forward three-slash fans every 5 frames and rear plasma shots every 3 frames during half-second volleys. Volley interval 60 frames, minimum 20 at 200% Haste; per-shot gaps unaffected. Damage 130%/110%, hit limits 10/5, half-second hit cooldown/lifetime, area 150%/125%, speed 15, six-way enhancement/Growth split.
+- Soviet Cleanliness lasts 10 seconds: rear plasma can spread to nearby enemies, slashes erase non-boss projectiles through the existing exclusion/cooldown system and knock back non-boss targets. Uses the shared luminous plasma renderer.
+- Added circle + overlapping triangles EX pattern with structural validation, rough-drawing tolerance, pause description and admin test casting. Existing catalog order retained.
+
+## Alpha 2.7.1 - Red Winter plasma color
+- Red Winter Maids rear bullets and EX spreading descendants now use red plasma, including bloom and tail through the shared renderer.
+
+## Alpha 2.8.0 - Its actually a bomb!
+- Added Luminous Nova + Bean Bag Bomb MAX-pair Synnergy, Event 06 - Buff 6.png icon with existing purple Synergy glow, save/armory/admin integration and both movement runtimes.
+- Five random arcing bombs per 45-frame volley, staggered every 5 frames. Minimum 20 frames at 125% Haste, one-second impact travel, 240% damage, infinite AoE targets, 20-frame hit-cooldown metadata, 200% area and five-way damage bonus splitting.
+- Nuclear Armageddon casts five giant nukes distributed around the visible map. Impacts deal 10x weapon damage, expanding shockwaves 5x. EX kills leave ground radiation dealing 2x every second for 15 seconds, confirmed by user. Radiation renders beneath actors.
+- Extracted existing Bean Bag bomb/shockwave drawing into shared helpers, preserving its original effects. Added radiation trefoil drawing recognition, EX menu and admin test casting.
+- Validation: exact salvo timing/Haste floor, direct/wave/radiation damage, fifteen radiation ticks and cleanup, actual ingredient fusion, shared drawing execution and existing Nuclear Bean Bag tests. All 92 drawing safety cases across 23 skills passed.
+
+## Alpha 2.9.0 - Destroyer of Taste
+- Added Bad Cooking + Saint Predator MAX-pair Synnergy, Rocket Firework.png, purple Synergy icon glow, armory/save/admin integration and both runtimes.
+- Independent two-second bubbles deal 100% damage every 40 frames. Each bubble fires six missiles every 8 frames, unaffected by Haste. Bubble casts have a 120-frame base interval, minimum 10 at 1100% Haste. Rain deals 120%, pierces five targets with a 30-frame hit cooldown, lasts 40 frames and travels at speed 30. Shared area 130%, six-way bonus splitting.
+- Bubbles slow enemies by 30% while inside, confirmed by user; missiles do not slow. Added strongest-only area slow group for this and the future Handbook/Splash Synnergy, composing by minimum speed multiplier rather than stacking.
+- Its... something alright... uses the provided simple skull outline/two eyes. The EX covers the current visible play area and rains missiles for ten seconds, with EX bubble/missile damage multiplied by four. Buff timer and EX menu/admin casting included.
+- Extracted Saint Predator missile drawing into a shared helper without changing its appearance. Bubble visuals draw once for overlapping fields to avoid excessive overdraw.
+- Validation: timing and overlap, Haste floor, separate damage/hit limits, area slow expiry/nonstacking, EX coverage/fourfold damage/ten-second cutoff, fusion, shared rendering and both runtime hooks; all 96 drawing safety cases across 24 skills passed.
+
+## Alpha 2.10.0 - Seaside Chaos
+- Added Throwing Cards + Time to Surf MAX-pair Synnergy, Shell.png icon and falling artwork, existing purple Synergy glow, save/armory/admin integration and both runtimes.
+- Aimed 250% board sweep every 90 frames; lasts 40 frames with 30-frame hit cooldown, no target limit, 150% area. Board crit damage gets an additive 150 percentage points (3x total without other bonuses). Accepted board hits have a 40% chance to drop one shell: 75% damage, speed 15, lifetime 60 frames, five-target limit and 30-frame hit cooldown. Shells use the standard crit modifier and do not increase bonus splitting.
+- Whats Surfing lasts 13 seconds. Shell procs become falling surfboards dealing 2x main board damage and retaining the board crit bonus. Buff timer, EX menu and admin casting included.
+- User chose three nested circles plus a vertical line to avoid the existing Boundy Bloons pattern. Recognition requires the line and rejects partial two-circle/line drawings as Orbital Compass. Three circles alone remain the existing Boundy Bloons symbol.
+- Validation: damage/crit stacking, exact 40% proc threshold, aim/cadence/Haste, sprite radius/piercing, no recursive procs or extra split count, 13-second EX and cleanup, actual fusion, shared artwork and both runtime hooks.
+
+## Alpha 2.10.1 - Seaside Chaos icon
+- Replaced the Seaside Chaos icon with Event 58 - Seashell.png across recipe-driven inventory/armory/admin views and EX menu. Removed the old shell-specific crop. Falling shells retain Shell.png.
+
+## Alpha 2.11.0 - Koyuki Ball
+- Added Maid Force + Cheering Balloons MAX-pair Synnergy, Koyuki Ball.png, purple icon glow, shared circular icon cutout, save/armory/admin/EX menu and both runtimes.
+- Stationary ten-second balls spawn every 11 seconds, minimum 5 seconds with Haste. Fixed one-second Maid Force pulses expand over 35 frames, deal 300% damage, and have independent hit records. Rolling balls deal 400% every 30 frames with unlimited targets. Both use seven-frame/speed-five knockback.
+- Contact kicks at speed 5, with gradual deceleration and screen-edge bouncing; each ball's half-second kick cooldown limits +1-second duration extensions. Invalid map positions queue replacements after half a second. Character size grades add 0-80% to ball area without affecting pulses.
+- KOYUKI! happy-face pattern summons six balls: triple size, triple ball/pulse damage and 100-second base duration (10x normal), still extendable by kicking. Rendering clips the sprite circle to remove its white outside corners.
+- Validation: pulse/rolling damage and knockback, kick physics/cooldown/extensions, character size/pulse independence, Haste floor, replacement, six EX balls/100-second duration/triple damage, rendering, fusion/runtime hooks, existing icons/HUD and all 104 drawing cases across 26 skills.
+
+## Alpha 2.12.0 - One Hundred Ghost Tales
+- Added Maid Force + Bad Cooking MAX-pair Synnergy, Kurokage_Trophy_C1.png, existing purple icon glow, armory/save/admin equip and both movement runtimes. No EX defined yet.
+- World-anchored vortices spawn beneath the closest target within 180px (clamped to range for farther targets), last four seconds, deal 280% damage every 20 frames to unlimited targets, and use 350% area. Base interval 390 frames, minimum 120 at 225% Haste.
+- Vortices refresh a 30% strongest-only area slow, confirmed by user. Player-owned kills from any weapon inside an active vortex roll a 30% chance to heal a random integer up to 5% Max HP through the shared healing API. Overlapping vortices roll once per defeat.
+- Ground rendering uses a soft purple vortex with rotating spectral arms beneath actors. Racer Pass scales its area. Removal/reset stops healing; dispose removes the defeat listener.
+- Validation: damage/tick timing/lifetime, Haste floor, nonstacking slow/expiry, target range/area, heal chance/max/cap/source/overlap/cleanup, actual fusion, ground drawing and both runtime hooks.
+
+## Alpha 2.13.0 - Fox's wraith
+- Added One Hundred Ghost Tales EX skill Fox's wraith, using the supplied three-petal motif. Supports separate petals or one continuous joined drawing, reverse direction/order and rough mouse input. EX menu and admin casting added to both runtimes.
+- Cast grants damage immunity, captures visible enemies including bosses and new arrivals, and pulls their sprite hurtbox centers to the player's center over three seconds. EX control holds enemy AI/contact while existing animation updates continue.
+- After three seconds, captured targets receive one unavoidable 10x weapon-damage blast. Survivors are thrown in randomized directions to visible field edges over 0.6 seconds, then Flattened for ten seconds. The final slam fully heals the player and removes immunity/control flags.
+- A screen-wide vortex and outward shock ring accompany the effect. Reset, removal and recast release control/protection without granting the completion heal. Other immunity sources remain independent.
+- Validation: actual player damage immunity, body-center pull/new arrivals/boss immunity bypass, exact blast timing/damage, random edge positions, flatten/full-heal order, pause/removal/cancel cleanup, rendering, base vortex/support/deferred-damage regressions and all 108 drawing cases across 27 skills.
+
+## Alpha 2.14.0 - Elite Cooking
+- Added Molotov Cocktail + Bad Cooking MAX-pair Synnergy, Event 52 - Garlic Oil Ramen.png icon/projectile per user, purple icon glow, save/armory/admin/pause/EX and both runtimes.
+- Throws to random screen locations at speed10, up to70-frame flight, every35 frames with a10-frame minimum at250% Haste. Pools last five seconds, deal65% damage every30 frames to unlimited targets, and stack with independent pool-age hit clocks. No Molotov fire, slowing or Bad Cooking knockback.
+- Projectile area90%, pool area200%; Racer/shared area affects both. Per-weapon Size enchantments affect airborne artwork/radius only. Damage bonus splitting fixed at six.
+- TASTE MY COOKING! multiplies throwing rate by10 for five seconds, after applying the normal Haste floor; preserves fractional cooldown progress and restores normal timing at expiry. Cast pattern is a cross inside a bucket outline.
+- Cached the miasma texture once; ground rendering uses the existing purple field look with rising particles and offscreen culling.
+- Validation: pool timing/damage/overlap/expiry, no knockback, base/Haste/EX timing, enchant/Racer isolation, six-way split, cached rendering, supplied artwork, actual fusion and both runtime integrations.
+
+## Alpha 2.14.1 - Koyuki smile line eyes
+- KOYUKI! casting reference and both EX menu previews use two short vertical lines for the eyes instead of circles. Recognition retains rough-drawing tolerance.
+
+## Alpha 2.15.0 - Actually Good Cooking and Curry for All
+- Added the third Super Synnergy: Elite Cooking + MAX/Super Food Delivery at a Golden Crafter with the run's Golden Hammer. Consumes the item, frees its slot and blocks ingredient/item reacquisition. Uses Event 31 - Curry 3.png; admin equip/EX and armory/save/runtime integration included.
+- Green fields deal80% damage every25 frames, last five seconds, use175% area and independently heal3 HP every second while the player is inside. Healing stacks across fields, uses shared healing amplification (Soul Food), and triggers Sports Drink food consumption each tick, even at full HP. Haste never changes the per-field healing clock.
+- Airborne food deals80%, unlimited targets with30-frame cooldown,90% area, speed9 and400px landing range. Pools retain six-way enhancement splitting; airborne damage uses one. Food art has the same cached solid green silhouette as roll-cake pickups.
+- Flat Max HP bonus uses100 per the main description/notes (one supplied description line listed50). Tracked separately from base/shop HP; tested with removal, Hardcore and Sugar Cubes pickup order.
+- Curry for All: circle with a squiggly line touching both sides. Creates one screen-wide field for ten seconds with doubled damage and healing (6 HP/sec before bonuses). Normal throws/fields remain independent. This replaces the inherited EX after the user's clarification.
+- Extended the cooking engine without changing Elite Cooking behavior. Cached green field rendering and outlined food art. Validation covers combat/food healing/stacking/HP modifiers/fusion/one-Super limit and all116 drawing cases across29 skills.
+
+## Alpha 2.15.1 - Stronger Fresh Aroma visibility and EX throws
+- Darkened Actually Good Cooking's green field and slightly increased its opacity/rim contrast for ground visibility.
+- Curry for All now multiplies normal food throwing rate by4 for its ten-second duration. Fractional cooldown progress is preserved when entering/leaving the EX. Existing double EX field damage/healing remains.
+- Updated both EX descriptions and verified exact throw counts, ten-second cutoff, restored normal timing and the original Elite Cooking rate.
+
+## Alpha 2.16.0 - Flattening Mustache
+- Added Mustache Medal + Bean Bag Bomb Synnergy, falling medal impacts and explosions, Flat-character bonus and Racer Pass scaling.
+- Glory to Mustaches doubles medals for 10 seconds; Flatten lasts 2 seconds normally and 6 seconds during EX.
+- Added medal/explosion composite icon and rectangle-enclosed mushroom drawing recognition, admin casting and both runtime integrations.
+- Validated attack damage, target cap, fusion, timing, icon composition and existing menu/casting behavior.
+
+## Alpha 2.17.0 - Winter Season
+- Added Student Handbook + Splash! fusion, Winter Season.png icon, five permanent orbiting handbooks and independent fixed 8-frame icicle firing; Haste affects neither orbit nor cadence.
+- Book damage 25%, icicles 70%; book hit cooldown 40 frames, shards 15 frames, seven shard hits, 25-frame shard lifetime, 1200px/s shards. Enhancement/Growth split uses five books. Racer Pass scales books, orbit and shards.
+- Cascade of Winter adds five outer books for 15 seconds; outer books fire two icicles per shot. Buff timer uses existing lower-left HUD.
+- Assumed 30% slow lasting one second, refreshed by icicle hits; shares strongest-only area slow with Destroyer of Taste rather than multiplying slows.
+- Drawing uses two tall, diagonally overlapping rectangles to distinguish it from the Princess and Key's three squares. Full 124-case/31-skill drawing safety suite passed.
+- Focused combat/fusion/admin/menu tests passed. Shared enemy spatial index is built once per update, with swept circular projectile hitboxes.
+
+## Alpha 2.18.0 - sea shells by the sea shore
+- Added Time to Surf + Orbital Compass Synnergy with Shell.png icon; eight directions staggered five frames apart, 2-second interval/minimum 40 frames at 200% Haste.
+- Shell damage 175%, waves 393.75% (2.25x shell damage). Unlimited shell piercing, 20-frame per-target lock, 1-second/480px travel then 0.25-second wave burst. Waves hit a target once (90-frame cooldown exceeds lifetime). Size areas 200%/400%, shared Racer Pass size scaling, circular swept shell hitboxes, eight-way enhancement/Growth split.
+- Small 7-frame/180px-per-second knockback uses the existing resistance/immunity controller and Racer Pass strength.
+- She sells seashells by the seashore. EX lasts eight seconds. Each qualifying volley has two generations of two-child shell splits before final waves (8 roots, 16 children, 32 final shells). Descendants complete their bounded sequence after buff expiry.
+- Opposing vertical arrows support separate shafts/heads and joined arrows. Added guide, admin casting, runtime lifecycle/autoattack/aura/ready hooks, save ID and fusion recipe.
+- Focused combat, recursion, lifetime, Haste floor, hit, fusion, menus and drawing tests passed.
+- Drawing validation also covers noisy mouse strokes, reversed stroke order, joined arrows, missing/unavailable/cooling skills and the complete 32-skill rival pool. Widened shaft tolerance after a rough-stroke rejection; opposing-half geometry remains mandatory.
+- Full regression completed: all 128 canonical/rough mouse patterns passed against 32 skills, including rival/cooldown/missing-component safety.
+
+## Alpha 2.19.0 - Shell Core
+- Added fourth Super Synnergy: sea shells by the sea shore + MAX/Super Prophet Core, using Event 58 - Turtle Shell.png. Normal one-Super/Golden-Hammer requirements and item-slot consumption apply.
+- Four-second staged attack: turtle logo (80%,10-hit budget) and eight boomerang conches (80%); after one second, 50 seashells (120%) plus three waves per frame for 30 frames (53.3%,7-hit budget). Shared ten-way enhancement/Growth splitting, size and knockback scaling, circular swept projectile hitboxes.
+- All EX cooldowns reduced by 30%. Successful EX use grants +50% to Max HP, ATK, SPD, CRT, pickup range and Haste for 10 seconds, gated by a 30-second trigger cooldown. Temporary Max HP adds no free healing and cannot contaminate permanent shop/level-up/Sugar Cubes HP; Hardcore remains one HP.
+- EX: The shells she sells are seashells, I'm sure. lasts ten seconds. Assumed double conch/seashell counts (16/100), with triple damage for all Shell Core attack components. Waves retain three-per-frame cadence.
+- Horizontal opposing-arrow drawing is distinct from the base weapon's vertical arrows. Added guide, buff timers, admin cast, save ID and both runtimes' reset/autoattack/aura/ready hooks.
+- Focused tests cover staged counts/return movement, damage, EX, cooldowns, six-stat effects, HP cleanup/shop/Sugar/Hardcore interaction and real MAX Prophet fusion.
+- Full drawing safety regression passed: 132 canonical/rough patterns against all 33 skills, with unavailable/cooling skill protection, incomplete-symbol rejection and mixed/blank ink checks.
+
+## Alpha 2.20.0 - Pipe Bomb
+- Added Serve! + Bean Bag Bomb Synnergy using Dimensional Machine Parts.png. One 100% damage projectile, 900px/s, five-second flight lifetime, three-second interval/minimum one second at 200% Haste.
+- Accepted contact attaches the bomb before resolving damage, so a lethal contact still triggers it. Attached bombs follow their carrier and wait for its death; kills by any source detonate carried bombs. Missed hits do not attach. Multiple attached bombs detonate independently.
+- Carrier death creates a fixed 240px blast radius, unaffected by size buffs; damage 300% at 0/0.5/1/1.5 seconds over 95 frames. Small knockback and a short additive screen shake. Existing artillery animation stretches through the blast once without looping.
+- I mailed you a pipe bomb EX attaches one bomb to each visible non-boss/non-crate target without dealing initial damage. Explosions can damage bosses normally.
+- Cast with a square enclosing TNT. Recognizes separately drawn or joined T strokes. Rejects boxless TNT; restricted Riding Waves to at most two flowing strokes to prevent its previous false match on disconnected lettering.
+- Added guide, admin cast, fusion/save registry, icon and both runtimes' lifecycle/autoattack/aura/ready/shake hooks. Projectile alone inherits Racer Pass size; explosion radius stays fixed.
+- Focused combat, timing, carrier death, size/miss, fusion, EX filter, lifecycle and pattern tests passed.
+- Full drawing regression passed136 canonical/rough patterns against34 skills. Alpha2.20.0 deployed; live weapon, recipe, recognition, runtime and icon verified against source. Superseded Hosting version removed after release.
+
+## Alpha 2.21.0 - Broken Regulations
+- Added Student Handbook + Wakamo's Bayonet Synnergy. Uses bayonet artwork as a held longsword and an original-asset canvas icon with split handbook halves behind a bayonet/slash frame. Regular Synnergy icon glow stays pink-purple.
+- Damage300%, four-second sword,400-frame interval/minimum240frames, ten-frame per-target cooldown, infinite hit limit,200% area and180 base reach. Moving adds0.25 degrees/frame of spin speed per frame, capped30; idle subtracts0.2 per frame down to0. Actual displacement also detects movement during animation-locked skills.
+- Swept melee blade collision covers the angular arc without tunneling, with small4-frame/240px/s knockback and shared Racer size/knockback effects. Brief blade afterimages show rotation.
+- Criminal Regulations holds the sword for10seconds at30 degrees/frame times5, and5x weapon size. Damage stays the weapon's normal300% before existing skill modifiers. EX is available under the admin autoattack toggle; normal timing resumes afterward.
+- Added sword silhouette reference/recognition/guide, fusion/save/admin registration and both runtime lifecycle/ready/autoattack/aura integrations.
+- Focused movement, lifetime, Haste floor, damage/hit lock, collision, knockback, size, EX expiry, fusion and composed-icon tests passed. Four canonical/rough sword patterns pass against35 rivals.
+- Full safety suite passed140 canonical/rough patterns against35 skills. Release isolation/default/login/pop-out checks passed.
+
+## Alpha 2.22.0 - Armed Supernova
+- Added Orbital Compass + Supernova Synnergy with Alice_Armed_UE.png icon/projectile. Four radial armed weapons per50-frame volley, minimum10frames at400% Haste.100% projectile damage/15-frame per-target cooldown,300% beam damage/60-frame cooldown, shared four-way damage-bonus splitting.
+- Defaulted unspecified discharge delay to1second and beam lifetime to1second. Deployed weapons travel up to400px at480px/s, then aim at the nearest live target when firing. Projectile area200%, beam area300%, shared Racer size effects and swept hitboxes.
+- Uses Supernova beam width/length and the same bloom/colors/pulse/rounded-shoulder settings, shared firing rings, and an expanding discharge shockwave. Shockwave is visual only because no separate damage value was supplied.
+- Supernova for Abi-Eshuh:12seconds. Confirmed beam kills immediately spawn one armed needle without waiting for autoattack cooldown. Every original weapon has a shared budget of5 bonus needles across its descendants, preventing unlimited multi-kill branching. Projectile kills and kills after EX expiry do not trigger it.
+- Octagon pattern requires eight distinct flat sides/corners, with rough drawing tolerance and rotation support. Circles, squares, hexagons and decagons are rejected.
+- Added guide, admin casting, recipe/save registry and both runtime lifecycle/ready/autoattack/aura hooks. Focused combat, timing, Haste, damage, chain-budget/expiry, size, fusion/reset/disposal and polygon safety tests passed.
+- Full drawing safety suite passed144 canonical/rough cases against36 skills; missing/cooling skill routing, incomplete symbols and mixed/blank ink remain protected. Release isolation/default/login/pop-out tests passed.
+
+## Alpha 2.23.0 - Supercharged Bayonet
+- Added Wakamo's Bayonet + Luminous Nova Synnergy. Used table count4 over opening prose's three. Reuses bayonet artwork with electric glow, plus an original-asset/inline-lightning icon and regular purple Synnergy icon glow.
+- Four homing bayonets acquire targets within250px; life4s, attack5s/minimum4s,80% damage,0.5s per-bayonet hit lock. Defaulted unspecified movement speed to360px/s and turn speed8rad/s; without targets they orbit near the player.
+- Accepted bayonet impacts cause176% lightning damage to up to10 nearby enemies, base radius150px (300% area); size modifiers scale bayonet and lightning area. All four bayonets in a volley share a fixed20-frame lightning trigger cooldown. Lightning has a0.5s per-target hit lock per volley. Lightning uses four-way damage-bonus splitting and adds no extra split.
+- I cast Thunder Spell! lasts16seconds: each permitted trigger strikes every visible enemy once, including bosses, without a global10-target cap; off-screen targets stay excluded. Existing per-target hit lock still applies.
+- Single-line lightning zigzag pattern, EX guide/admin/save/fusion registration and both runtimes' lifecycle/ready/autoattack/aura hooks added.
+- Focused tests pass for homing/range/lifetime,80%/176% damage, shared proc cooldown,10-target normal cap versus screen-wide EX filtering, hit lock/expiry, Haste4s floor, Racer/split4, fusion/reset/runtime and composed icon. Four rough/canonical bolt patterns pass against37 rivals.
+- Full drawing regression passed148 canonical/rough patterns against37 skills, including missing/cooling skills, mixed/blank ink and missing-component protection. Alpha isolation/default/login/pop-out checks passed.
+
+## Alpha 2.23.1 - Supercharged Bayonet icon
+- Replaced the single large lightning symbol behind the bayonet with six blue electric arcs surrounding the original Wakamo bayonet artwork. Preserved its pose/size, transparent background and shared icon integration.
+- Existing charged-icon and other composed-icon checks passed. Combat behavior is unchanged.
+
+## Alpha 2.24.0 - Ace of Spades
+- Added Molotov Cocktail + Throwing Cards Synnergy, card tags for Phrenapates kill healing, save/admin/fusion/guide integration and both runtime lifecycle/autoattack/aura/ready/ground-layer hooks.
+- Shop Card.png is already used by Full House; created inline fanned A/K/Q/J spade faces using Throwing Cards' original silhouette/border as the reverse-side template. Existing Full House icon stays unchanged. EX uses all52 suited ranks plus4 labeled Jokers to match the requested56-card count.
+- Normal volleys throw3ace cards per description, despite table attack count1. Damage-bonus splitting retains the table's1 attack.300% impact damage and175% lava pool damage; impact radius100, pool radius150, pool life2s with0.5s ticks. Haste affects1s interval down to5frames at1100%, never pool hit rate. Racer/general size modifiers affect impact and pool area.
+- Slight of Hand throws56 cards over one second. Each EX pool doubles radius, duration to4s and pool damage to350%; card impact remains300%. Existing napalm animation draws below actors/loot and above play-area background.
+- Spade reference/guide/recognition includes pointed crown and narrow stem; heart/circle rejects and rough/reversed drawing tolerance verified.
+- Focused combat/EX/deck counts/timing/Racer/Haste/split/actual Phrenapates heal/MAX fusion/reset/runtime and custom fan icon tests passed. Existing composed icons and menus/casting checks passed.
+- Full drawing safety regression passed152 canonical/rough cases against38 skills, including unavailable/cooling skill routing, missing components, mixed/blank ink and cancellation checks. Release validation passed.
+
+## Alpha 2.24.1 - Molotov, map EXP and late endless fixes
+- Molotov counts were already1/2/3/4, but nearest-midrange targeting placed every extra bottle on the same point with overlapping flight paths. Added per-volley landing reservations, nearby alternatives and lateral flight spread. Normal targeting/range distribution and ARSON behavior remain intact.
+- Map switching now preserves EXP IDs/values, retains playable world positions and moves invalid landings to safe ground; unplaceable reports remain pending and retry. Credits/other map pickups retain prior map-clear behavior. Fresh-run/reset clears all ground loot. Far invalid EXP falls back near the player without searching thousands of distant positions.
+- Doubled Midori, Yuuka and Sensei sprite size through their shared size ratio0.9->1.8, affecting both runtime templates consistently.
+- All13 listed endless regular types end25:00: mobs1-3, Pedrozilla, Arius1-3, Highlander1-3 and sweeper variants. Midori-only regular arrivals start25:00 at0.5/s, smoothly ramp to the existing invasion/adaptive rate by30:00 and stay Midori-only afterward.
+- Removed the legacy25-minute mixed-pool resurrection and bypassed campaign fallback for late arrivals. Explicit Midori Invasion events also start sparse and ramp to their existing full rate over120seconds.
+- New regressions verify visibly separate bottles/fires atLv1/3/6/MAX with one target, EXP persistence/relocation/retry/reset, exact25/30-minute pool/rate boundaries, event ramp and2x special templates. Existing Molotov/ARSON, campaign, Midori, spawn routing/crowding, food/admin EXP and warm retry/home tests passed.
+
+## Alpha 2.24.2 - Corrected Midori handoff
+User correction: Midori begins at internal 30:00, with all other ordinary endless enemies stopping at 30:00. Retained gradual ramp: Midori reaches full arrival rate at 32:00. Existing enemies are not removed. Boundary and campaign regression checks passed.
+
+
+## Alpha 2.24.3 - Eliminate and fresh-run handoff fixes
+Eliminate removes its chosen option without rerolling remaining offers or consuming the pending level. Fresh chosen-kit and retry/testing starts fill final Max HP after account/admin effects. Removed stale retry arena capture; warm reveal waits two animation frames and viewport resizes on page restore/window resize/first frame. Targeted menu, HP, retry/home and abandonment checks passed. Intermittent visual zoom behavior requires in-play confirmation.
+
+
+## Alpha 2.24.4 - One slot per enemy
+The visible spawn limiter still weighted elites as three slots. Seventeen elites reached 51 slots and forced the 2/s crowd rate. All enemies now count once; offscreen exclusions and actual 50-enemy crowd slowdown remain. Running spawn, elite threshold, Customer Service and Midori handoff regressions passed.
+
+
+## Alpha 2.25.0 - Spiked Serve
+Added MAX Serve! + MAX Molotov Cocktail Synnergy: five flaming beach balls staggered by 7 frames every 150 frames, 30-frame minimum; projectile200%, initial pool50%, trailing pools130%. Initial pool hits every15frames, trailing every10frames; pools last4seconds and new trails every45frames unaffected by Haste. Targets remain ignited until death per user clarification. Critical Hit! lasts10seconds, doubles napalm damage/radius/lifetime and halves damage/creation intervals. Added composed flaming Serve icon, three-vertical-slice circle drawing, pause reference, admin cast, save ID, recipe and both runtimes. Spatial index reused per update. Tests: weapon/fusion/Haste/EX/ignition, pattern, existing Ace/pause/icon;156 drawing safety cases against39 skills passed.
+
+
+## Alpha 2.25.1 - Limited elite/boss ignition
+Spiked Serve normal targets remain ignited until death. Boss/elite/Mega ignition ends after losing a randomly selected10-25% Max HP from the HP at ignition (including impact). Repeated hits do not extend active ignition threshold. Existing pools expire normally; later fresh ignition may apply again. Weapon and threshold regressions passed.
+
+
+## Alpha 2.25.2 - Equipped EX browser and Armory reference
+Pause EX skills now show only currently equipped weapon skills; Protocol SUPERNOVA includes inherited Princess/Key EX and ultimate. Keyboard navigation skips hidden entries, empty loadouts have a message. Pristine EX articles are registered before pause formatting and independently cloned for Armory hover/focus preview on Sora's left side. Preview includes weapon description, EX descriptions and casting patterns; locked content stays unknown. Added Plana umbrella as a Character Weapons section after existing sections, preserving order and using dynamic85-slot count. Armory, pause, reference, title and shop tests passed.
+

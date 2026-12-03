@@ -93,6 +93,8 @@ export function createLevelUpMenu({ canvas, getPlayer, isPauseMenuOpen, releaseC
       if(actionMode==='eliminate'){
         player.eliminatedUpgradeIds??=[];player.eliminatedUpgradeIds.push(choice.weapon?.id||choice.id);
         if(player.heldUpgradeId===choice.id)delete player.heldUpgradeId;
+        choices=choices.filter(option=>(option.weapon?.id||option.id)!==(choice.weapon?.id||choice.id));
+        actionMode=null;render(true);return;
       }else{
         player.heldUpgradeId=choice.id;player.pendingUpgrades--;onChoose(player);
       }
@@ -106,7 +108,7 @@ export function createLevelUpMenu({ canvas, getPlayer, isPauseMenuOpen, releaseC
   }
 
   /** Render character stats and a fresh choice set for one earned level. */
-  function render() {
+  function render(preserveChoices = false) {
     for (const observer of observers.values()) observer.disconnect();
     observers.clear();
     text(document.querySelector('#level-up-title'), 'LEVEL UP!', 2);
@@ -130,7 +132,7 @@ export function createLevelUpMenu({ canvas, getPlayer, isPauseMenuOpen, releaseC
       row.append(image, nameElement, valueElement); stats.append(row);
       text(nameElement, name, 1); text(valueElement, value(player), 1);
     }
-    choices = levelActionChoices(player,rollLevelUpgrades(player,{all:true})).slice(0,levelUpgradeSettings.choices);
+    if (!preserveChoices) choices = levelActionChoices(player,rollLevelUpgrades(player,{all:true})).slice(0,levelUpgradeSettings.choices);
     choicesElement.replaceChildren();
     continueButton.hidden = choices.length > 0;
     if (!choices.length) text(document.querySelector('#level-up-help'), 'No upgrades available. Continue to resume.', .9);

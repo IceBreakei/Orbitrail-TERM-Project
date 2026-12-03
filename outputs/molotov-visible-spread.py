@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path('Development/molotov-cocktail.js');s=p.read_text();s=s.replace('age:0,\n    flight:', 'age:0,spread:!stats.exSkill&&stats.count>1?(i-(stats.count-1)/2)*24:0,\n    flight:',1);s=s.replace('b.x=b.fromX+(b.toX-b.fromX)*p;b.y=b.fromY+(b.toY-b.fromY)*p;', 'const angle=Math.atan2(b.toY-b.fromY,b.toX-b.fromX),spread=(b.spread||0)*Math.sin(Math.PI*p);b.x=b.fromX+(b.toX-b.fromX)*p-Math.sin(angle)*spread;b.y=b.fromY+(b.toY-b.fromY)*p+Math.cos(angle)*spread;');p.write_text(s)

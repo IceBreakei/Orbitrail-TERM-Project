@@ -13,7 +13,7 @@ export function visibleEnemyCount(enemies, camera, width, height) {
   return visibleEnemies(enemies, camera, width, height).length;
 }
 
-/** Share visibility checks between the displayed headcount and weighted cap usage. */
+/** Share visibility checks between the displayed headcount and cap usage. */
 function visibleEnemies(enemies, camera, width, height) {
   return enemies.filter(enemy => {
     const radius = (enemy.spriteSize || 112) / 2;
@@ -22,10 +22,9 @@ function visibleEnemies(enemies, camera, width, height) {
   });
 }
 
-/** Elites consume three on-screen slots; ordinary actors consume one. */
+/** Every visible enemy consumes one slot, including Mega and elite variants. */
 export function visibleEnemySlots(enemies, camera, width, height) {
-  return visibleEnemies(enemies, camera, width, height).reduce((total, enemy) =>
-    total + (enemy.elite ? playtestSpawnSettings.eliteVisibleSlots : 1), 0);
+  return visibleEnemyCount(enemies, camera, width, height);
 }
 
 /** Increase arrivals from 5 to 8/s as the crowd within 400px becomes sparse. */
@@ -169,7 +168,7 @@ export function createPlaytestSpawner({ canvas, camera, getStage, spawnEnemy, sl
     const enemies = getEnemies();
     const visible = visibleEnemySlots(enemies, camera, canvas.width, canvas.height);
     const count = visibleEnemyCount(enemies, camera, canvas.width, canvas.height);
-    // The weighted cap also applies during event spawn-rate boosts.
+    // The headcount cap also applies during event spawn-rate boosts.
     const rate = visible >= playtestSpawnSettings.visibleLimit ? playtestSpawnSettings.crowdedPerSecond
       : getSpawnRate(adaptiveSpawnRate(enemies, getPlayer(), visible))+masteryCertificateBonuses(getPlayer()).spawnRate;
     return { visible, count, rate };

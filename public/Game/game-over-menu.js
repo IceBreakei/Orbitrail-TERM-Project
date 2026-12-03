@@ -2,14 +2,17 @@ import {createBitmapText} from './bitmap-font.js';
 
 const destinationKey='orbitrail.game-over.destination';
 export const warmRetryKey='orbitrail.warm-retry';
-export function prepareWarmRetry(storage,canvas,now=Date.now()){
- let frame='';try{frame=canvas.toDataURL('image/jpeg',.8);}catch{}
- try{storage.setItem(warmRetryKey,JSON.stringify({at:now,frame}));}catch{}
+export function prepareWarmRetry(storage,canvas,now=Date.now(),action='retry'){
+ let frame=''; // Never present a stale arena bitmap during a fresh-run handoff.
+ try{storage.setItem(warmRetryKey,JSON.stringify({at:now,frame,action}));}catch{}
 }
 export function retryGameUrl(document){
  if(document.documentElement?.dataset?.runtime==='live')return '/play'+(document.documentElement.dataset.seedZero==='true'?'?seed=0':'');
  const url=new URL(document.location?.pathname?.includes('movement-optimized')?'movement-optimized.html':'movement.html',document.baseURI);url.search=document.location?.search||'';return url.href;
 }
+
+/** Home exits from Development return to the normal game shell, not another test arena. */
+export function runExitUrl(document,action,run={}){return run.normalScreen||(action==='home'&&document.documentElement?.dataset?.runtime!=='live')?'/play':retryGameUrl(document);}
 
 export function readGameOverDestination(storage){
  try{const request=JSON.parse(storage.getItem(destinationKey)||'null');storage.removeItem(destinationKey);return request&&['retry','characters','home','scores'].includes(request.action)?request:null;}catch{return null;}

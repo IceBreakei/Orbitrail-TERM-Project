@@ -12,6 +12,9 @@ export function observeViewport(canvas, onResize = () => {}) {
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   resize();
+  window.addEventListener('pageshow', resize);
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(resize);
   window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
   return observer;
 }

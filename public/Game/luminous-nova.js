@@ -134,6 +134,11 @@ export function drawLuminousPlasma(context,camera,bullet,diameter=luminousNovaSe
   // Preserve gradient opacity and pale hot highlights while tinting the full plasma effect.
   const tint=value=>{
     if(bullet.rainbow)return rainbowPlasmaColor(value,bullet.age*160+(bullet.rainbowPhase||0)*360);
+    if(bullet.color==='red') {
+      const red=(r,g,b)=>[Number(r),Math.round(Number(g)*.48),Math.round(Number(g)*.44)];
+      if(value.startsWith('#'))return '#'+red(parseInt(value.slice(1,3),16),parseInt(value.slice(3,5),16),parseInt(value.slice(5,7),16)).map(n=>n.toString(16).padStart(2,'0')).join('');
+      return value.replace(/(rgba?\()(\d+),(\d+),(\d+)/,(_,prefix,r,g,b)=>prefix+red(r,g,b).join(','));
+    }
     if(bullet.color==='orange') {
       const orange=(r,g,b)=>[Number(r),Math.round(80+Number(g)*.60),Math.round(Number(g)*.20)];
       if(value.startsWith('#'))return '#'+orange(parseInt(value.slice(1,3),16),parseInt(value.slice(3,5),16),parseInt(value.slice(5,7),16)).map(n=>n.toString(16).padStart(2,'0')).join('');

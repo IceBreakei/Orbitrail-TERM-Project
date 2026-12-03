@@ -27,13 +27,15 @@ assert.deepEqual(Array.from(run("strip.rank(['left','right'],{x:4,y:0})")),['lef
 assert.deepEqual(Array.from(run("strip.rank(['right'],{x:4,y:0})")),[]);
 console.log('PASS: moving-direction arrivals cap at3/s, perpendicular overflow, vertical routing, stationary balance and bounded-map fallback.');
 
-// Elites consume three visible slots, while offscreen actors consume none.
+// Elites consume one visible slot, while offscreen actors consume none.
 run("var crowd=[{x:100,y:100},{x:200,y:100,elite:true},{x:5000,y:5000,elite:true}];");
 assert.equal(run('visibleEnemyCount(crowd,{x:0,y:0},1280,720)'),2);
-assert.equal(run('visibleEnemySlots(crowd,{x:0,y:0},1280,720)'),4);
+assert.equal(run('visibleEnemySlots(crowd,{x:0,y:0},1280,720)'),2);
 run('var elites=Array.from({length:17},()=>({x:100,y:100,elite:true}));');
-assert.equal(run('visibleEnemySlots(elites,{x:0,y:0},1280,720)'),51);
-assert.equal(run('adaptiveSpawnRate(elites,{x:100,y:100},51)'),2);
-console.log('PASS: elite visible-slot weighting, offscreen exclusion and crowded slowdown.');
+assert.equal(run('visibleEnemySlots(elites,{x:0,y:0},1280,720)'),17);
+assert.equal(run('adaptiveSpawnRate(elites,{x:100,y:100},17)'),7);
+console.log('PASS: one-slot elite headcount, offscreen exclusion and crowded slowdown.');
 
 c.document={querySelector:()=>({addEventListener(){},setAttribute(){}})};run('offscreenSpawnSides=()=>["left"];offscreenSpawnPoint=()=>({x:-100,y:0})');for(const [rank,cap,expected]of [[0,99,1],[2,99,3],[5,2,2]]){let count=0;c.spawnOptions={canvas:{width:800,height:600},camera:{x:0,y:0},getStage:()=>({axis:'horizontal',availableSides:['left']}),spawnEnemy:()=>{count++;return true},slotsRemaining:()=>cap-count,onBatch(){},getEnemies:()=>[],getPlayer:()=>({x:0,y:0,customerServiceSpawns:rank}),getSpawnRate:()=>100};const spawner=run('createPlaytestSpawner(spawnOptions)');spawner.setRunning(true);spawner.update(.1,{x:0,y:0});assert.equal(count,expected);}console.log('PASS Customer Service adds mobs to actual arrivals and respects crowd capacity');
+
+run('var fiftyElites=Array.from({length:50},()=>({x:100,y:100,elite:true,mega:true}));');assert.equal(run('visibleEnemySlots(fiftyElites,{x:0,y:0},1280,720)'),50);assert.equal(run('adaptiveSpawnRate(fiftyElites,{x:100,y:100},50)'),2);console.log('PASS only 50 actual visible enemies trigger crowd slowdown, regardless of elite/Mega flags');

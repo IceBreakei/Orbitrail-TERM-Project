@@ -28,11 +28,11 @@ export function applyShopEffects(player){
  if(!player.shopUnlocks.tuning)player.tuningParts=null;
  if(Number.isFinite(player.maxHp)){
   if(player.hardcore){
-   if(!applied.hardcore){applied.normalMaxHp=player.maxHp;applied.normalRacerHp=player.racerPassHpApplied||0;applied.normalLemonadeHp=player.lemonadeHpApplied||0;applied.normalOintmentHp=player.mustacheOintmentHpApplied||0;applied.normalLevelUpHp=player.levelUpHpApplied||0;applied.normalSugarHp=player.sugarCubesHpApplied||0;}
+   if(!applied.hardcore){applied.normalMaxHp=player.maxHp-(player.shellCoreHpApplied||0);player.temporaryMaxHpBonus=Math.max(0,(player.temporaryMaxHpBonus||0)-(player.shellCoreHpApplied||0));player.shellCoreHpApplied=0;applied.normalGoodCookingHp=player.goodCookingHpApplied||0;applied.normalRacerHp=player.racerPassHpApplied||0;applied.normalLemonadeHp=player.lemonadeHpApplied||0;applied.normalOintmentHp=player.mustacheOintmentHpApplied||0;applied.normalLevelUpHp=player.levelUpHpApplied||0;applied.normalSugarHp=player.sugarCubesHpApplied||0;}
    player.maxHp=1;player.hp=Math.min(player.hp??1,1);applied.hardcore=true;
   }else{
-   if(applied.hardcore){player.maxHp=applied.normalMaxHp+(player.racerPassHpApplied||0)-applied.normalRacerHp+(player.lemonadeHpApplied||0)-(applied.normalLemonadeHp||0)+(player.mustacheOintmentHpApplied||0)-(applied.normalOintmentHp||0)+(player.levelUpHpApplied||0)-(applied.normalLevelUpHp||0)+(applied.normalSugarHp||0)-(player.sugarCubesHpApplied||0);applied.hardcore=false;}
-   const base=player.maxHp-applied.hp-(player.racerPassHpApplied||0)-(player.lemonadeHpApplied||0)-(player.mustacheOintmentHpApplied||0)-(player.levelUpHpApplied||0)+(player.sugarCubesHpApplied||0),bonus=Math.round(base*.04*rank('max-hp-up')*sugarCubesHealthFactor(player));
+   if(applied.hardcore){player.maxHp=applied.normalMaxHp+(player.goodCookingHpApplied||0)-(applied.normalGoodCookingHp||0)+(player.racerPassHpApplied||0)-applied.normalRacerHp+(player.lemonadeHpApplied||0)-(applied.normalLemonadeHp||0)+(player.mustacheOintmentHpApplied||0)-(applied.normalOintmentHp||0)+(player.levelUpHpApplied||0)-(applied.normalLevelUpHp||0)+(applied.normalSugarHp||0)-(player.sugarCubesHpApplied||0);applied.hardcore=false;}
+   const base=player.maxHp-(player.temporaryMaxHpBonus||0)-applied.hp-(player.goodCookingHpApplied||0)-(player.racerPassHpApplied||0)-(player.lemonadeHpApplied||0)-(player.mustacheOintmentHpApplied||0)-(player.levelUpHpApplied||0)+(player.sugarCubesHpApplied||0),bonus=Math.round(base*.04*rank('max-hp-up')*sugarCubesHealthFactor(player));
    player.maxHp+=bonus-applied.hp;player.hp=Math.min(player.hp??player.maxHp,player.maxHp);applied.hp=bonus;
   }
  }

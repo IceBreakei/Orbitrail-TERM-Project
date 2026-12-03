@@ -1,0 +1,4 @@
+from pathlib import Path
+p=Path('Development/tests/pipe-bomb.test.cjs');s=p.read_text();marker='// Constant explosion radius despite projectile size buffs.';s=s.replace(marker,"""// Carrier deaths caused by another bomb chain once, without re-entering old attachments.
+enemies.clear();enemies.set('chainA',{id:'chainA',hp:20,x:0,y:0});enemies.set('chainB',{id:'chainB',hp:20,x:50,y:0});run('a.reset();a.setAutoattackEnabled(false);a.cast(p,{x:-20,y:-20,width:100,height:100})');enemies.set('survivor',{id:'survivor',hp:10000,x:100,y:0});defeat('chainA');hits.length=0;run('a.update(.03,p)');assert.equal(run('a.bursts'),2);assert.equal(run('a.attached.length'),0);assert.equal(hits.filter(h=>h.id==='survivor').length,2);run('a.update(1.6,p)');assert.equal(hits.filter(h=>h.id==='survivor').length,8);
+"""+marker);p.write_text(s)

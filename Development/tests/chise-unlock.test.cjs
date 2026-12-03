@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');const store=new Map();
 const c=vm.createContext({storage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}});
-for(const name of ['item-catalog','character-survival-unlocks'])vm.runInContext(fs.readFileSync(`Development/${name}.js`,'utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ',''),c);const run=s=>vm.runInContext(s,c);
+for(const name of ['game-config','item-catalog','character-survival-unlocks'])vm.runInContext(fs.readFileSync(`Development/${name}.js`,'utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ',''),c);const run=s=>vm.runInContext(s,c);
 run("configureItemUnlocks(storage,'chise-test');var tracker=createCharacterSurvivalUnlocks();var arona={label:'Arona'},plana={label:'Plana'}");
 assert(!run("itemUpgradeChoices({equipmentSlots:[]}).some(c=>c.id==='chise-new')"));
 run('tracker.update(600,plana);tracker.update(599,arona);tracker.update(100,arona,{paused:true})');assert.equal(run("isContentUnlocked('chise-plushie')"),false);

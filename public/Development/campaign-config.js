@@ -1,3 +1,4 @@
+import {midoriSpawnRate} from './game-config.js';
 // Table SPD is a ratio of playerSettings.speed (unmodified player base speed).
 // Example: 0.35 means 35% of 240 px/s = 84 px/s, independent of player SPD upgrades.
 // Internal campaign time is independent of the continuously running survival timer.
@@ -50,20 +51,25 @@ export const campaignEnemyRows = [
 
 /** Endless arrivals use these exact base values, without reapplying Mega HP/ATK bonuses. */
 export const endlessEnemySettings = {
-  startSeconds: 23 * 60, midoriStartSeconds: 30 * 60,
+  startSeconds: 23 * 60, endSeconds:30*60, midoriStartSeconds:30*60, midoriFullSeconds:32*60,
   mega: { hp: 5000, atk: 15, spd: 1, exp: 25 },
   midori: { hp: 9000, atk: 5, spd: 1.5, exp: 25 },
   enemies: [...mobs, 'pedrozilla', ...arius, ...highlanders, ...sweepers]
 };
 
-/** Return an ordinary arrival profile; Midori joins the evenly mixed pool at 30:00. */
+/** Ordinary endless groups end at30:00; Midori alone takes over and ramps through32:00. */
 export function pickEndlessEnemy(seconds, random = Math.random) {
   const settings = endlessEnemySettings;
   if (seconds < settings.startSeconds) return null;
-  const pool = seconds >= settings.midoriStartSeconds ? [...settings.enemies, 'midori'] : settings.enemies;
+  const pool = seconds >= settings.midoriStartSeconds ? ['midori'] : seconds<settings.endSeconds?settings.enemies:[];
+  if(!pool.length)return null;
   const type = pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
   const mega = type !== 'midori';
   return {type, mega:false, scheduled:false,
     row:{id:`endless-${type}`, stage:'endless', kind:'regular', enemies:[type],
       ...(mega ? settings.mega : settings.midori), mega, endless:true, start:settings.startSeconds}};
 }
+
+/** A late empty pool must never resurrect an expired campaign row. */
+export function pickCampaignEnemy(schedule,seconds,random=Math.random){return seconds>=endlessEnemySettings.startSeconds?pickEndlessEnemy(seconds,random):schedule.pickSpawn(random);}
+export function campaignArrivalRate(seconds,normalRate){return seconds<endlessEnemySettings.midoriStartSeconds?normalRate:midoriSpawnRate(normalRate,seconds-endlessEnemySettings.midoriStartSeconds,endlessEnemySettings.midoriFullSeconds-endlessEnemySettings.midoriStartSeconds);}

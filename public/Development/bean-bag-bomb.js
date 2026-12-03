@@ -55,7 +55,15 @@ export function createBeanBagBombAttack({random=Math.random}={}){
   }
  }
  function draw(context,camera){
-  for(const b of bombs){const flight=Math.min(1,b.age/b.flight),arc=Math.sin(Math.PI*flight)*48,x=b.x-camera.x,y=b.y-camera.y,urgency=Math.max(0,(b.age-(s.duration-2))/2);
+  for(const b of bombs)drawBeanBagProjectile(context,camera,b,sprite);
+  for(const effect of explosions)drawArtilleryExplosion(context,camera,effect,effect.age);
+  for(const wave of shockwaves)drawNuclearShockwave(context,camera,wave);
+
+ }
+ return {getAuraSources(){return bombs;},ready:Promise.all([imageReady,artilleryExplosionReady]),cast,update,draw,reset,setAutoattackEnabled(value){enabled=Boolean(value);},get shotsFired(){return shots;},get bombCount(){return bombs.length;},get explosionCount(){return explosions.length;}};
+}
+
+export function drawBeanBagProjectile(context,camera,b,sprite,duration=beanBagBombSettings.duration){const flight=Math.min(1,b.age/b.flight),arc=Math.sin(Math.PI*flight)*48,x=b.x-camera.x,y=b.y-camera.y,urgency=Math.max(0,(b.age-(duration-2))/2);
    context.save();context.fillStyle='rgba(15,30,50,.2)';context.beginPath();context.ellipse(x,y+6,10,4,0,0,Math.PI*2);context.fill();
    context.translate(x,y-arc);if(b.exSkill)context.scale(2,2);context.rotate(flight<1?b.age*6:Math.sin(b.age*12)*urgency*.08);
    if(sprite?.complete&&sprite.naturalWidth)context.drawImage(sprite,72,20,171,202,-12,-17,24,28);
@@ -63,13 +71,9 @@ export function createBeanBagBombAttack({random=Math.random}={}){
    context.strokeStyle='#ffc569';context.lineWidth=1.5;context.beginPath();context.moveTo(0,-12);context.quadraticCurveTo(8,-20,3,-24);context.stroke();
    context.fillStyle=`rgba(255,${Math.round(200-100*urgency)},65,${.6+.4*Math.sin(b.age*(12+urgency*14))**2})`;context.beginPath();context.arc(3,-24,2+urgency*2,0,Math.PI*2);context.fill();context.restore();
   }
-  for(const effect of explosions)drawArtilleryExplosion(context,camera,effect,effect.age);
-  for(const wave of shockwaves){const p=Math.min(1,wave.age/1.2),radius=wave.maxRadius*p;context.save();context.translate(wave.x-camera.x,wave.y-camera.y);context.globalAlpha=p<.8 ? .95 : .95*(1-p)/.2;
+
+export function drawNuclearShockwave(context,camera,wave){const p=Math.min(1,wave.age/1.2),radius=wave.maxRadius*p;context.save();context.translate(wave.x-camera.x,wave.y-camera.y);context.globalAlpha=p<.8 ? .95 : .95*(1-p)/.2;
    const glow=context.createRadialGradient(0,0,Math.max(0,radius-70),0,0,radius+18);glow.addColorStop(0,'rgba(123,255,153,0)');glow.addColorStop(.55,'rgba(134,255,161,.3)');glow.addColorStop(.8,'rgba(224,255,205,.85)');glow.addColorStop(1,'rgba(125,242,156,0)');context.fillStyle=glow;context.beginPath();context.arc(0,0,radius+18,0,Math.PI*2);context.fill();
    context.strokeStyle='rgba(126,255,167,.48)';context.lineWidth=14;context.beginPath();context.arc(0,0,radius,0,Math.PI*2);context.stroke();
    context.strokeStyle='#f3ffe2';context.lineWidth=4.5;context.beginPath();context.arc(0,0,radius,0,Math.PI*2);context.stroke();
    context.strokeStyle='rgba(190,255,203,.75)';context.lineWidth=2;context.beginPath();context.arc(0,0,Math.max(0,radius-14),0,Math.PI*2);context.stroke();context.restore();}
-
- }
- return {getAuraSources(){return bombs;},ready:Promise.all([imageReady,artilleryExplosionReady]),cast,update,draw,reset,setAutoattackEnabled(value){enabled=Boolean(value);},get shotsFired(){return shots;},get bombCount(){return bombs.length;},get explosionCount(){return explosions.length;}};
-}

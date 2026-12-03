@@ -37,11 +37,7 @@ export function createCampaignSchedule() {
   /** Ordinary selection keeps running while the internal chart clock is frozen. */
   pickSpawn(random=Math.random){
    let pool=rows().filter(row=>row.kind==='regular'&&seconds>=row.start&&seconds<row.end);
-   if(stage==='fourth'&&seconds>=campaignSettings.endlessRandomFrom) {
-    const latest=new Map();
-    for(const row of campaignEnemyRows.filter(r=>r.kind==='regular')) for(const type of row.enemies)latest.set(type,{...row,enemies:[type]});
-    pool=[...latest.values()];
-   }
+   if(stage==='fourth'&&seconds>=campaignSettings.endlessRandomFrom)return null;
    if(!pool.length) pool=rows().filter(row=>row.kind==='regular'&&seconds>=row.start).slice(-1);
    if(!pool.length)return null;
    let row=pool[Math.min(pool.length-1,Math.floor(random()*pool.length))];

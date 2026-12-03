@@ -1,0 +1,6 @@
+from pathlib import Path
+p=Path('outputs/add-winter.py');s=p.read_text();tail=s[s.index("entry='''"):];tail=tail.replace('p.read_text()','p.read_text(encoding="utf-8")').replace('p.write_text(s)','p.write_text(s,encoding="utf-8")').replace("synergyRecipes.length'),11","synergyRecipes.length'),11")
+exec('from pathlib import Path\nroot=Path("Development")\n'+tail)
+p=Path('Development/skill-pattern-recognition.js');s=p.read_text(encoding='utf-8');s=s.replace('[[[10,10],[125,10],[125,135],[10,135],[10,10]],[[75,65],[190,65],[190,190],[75,190],[75,65]]]','[[[10,10],[100,10],[100,155],[10,155],[10,10]],[[100,45],[190,45],[190,190],[100,190],[100,45]]]');s=s.replace('if(w<85||w>160||h<85||h>170||','if(w<65||w>125||h<125||h>185||w/h>.78||');s=s.replace('dx>35&&dx<105&&dy>30&&dy<105&&l.right>r.left+15','dx>35&&dx<110&&dy>20&&dy<100&&l.right>r.left-5');s=s.replace('[100,45],[190,45],[190,190],[100,190],[100,45]','[80,45],[170,45],[170,190],[80,190],[80,45]');p.write_text(s,encoding='utf-8')
+for name in ['movement.html','movement-optimized.html']:
+ p=Path('Development')/name;s=p.read_text(encoding='utf-8').replace('M10 10H125V135H10Z M75 65H190V190H75Z','M10 10H100V155H10Z M80 45H170V190H80Z');p.write_text(s,encoding='utf-8')

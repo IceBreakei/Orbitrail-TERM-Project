@@ -18,7 +18,7 @@ export function ensureCombatStats(character) {
 export function statMultiplier(character, key) {
   const value = Number(ensureCombatStats(character)[key])+(character.levelUpStats?.[key]||0);
   if (key === 'atkPercent') return totalCharacterATK(character) / 100;
-  const bonus=value+(key==='spdPercent'?attacheCaseStats(character).spd+sugarCubesStats(character).spd+yuukaHeadbandStats(character).spd-jtfArmbandStats(character).spdPenalty:0)+(key==='spdPercent'?(character.usbSuperRevives||0)*10:0)+(key==='spdPercent'?(character.baseSPD??100)-100:0)+(key==='spdPercent'&&character.tuningParts?tuningPerk(character.tuningParts,'characterSpeedPercent'):0);
+  const bonus=value+Object.values(character.combatBuffs||{}).reduce((sum,b)=>sum+(Number(b?.[key])||0),0)+(key==='spdPercent'?attacheCaseStats(character).spd+sugarCubesStats(character).spd+yuukaHeadbandStats(character).spd-jtfArmbandStats(character).spdPenalty:0)+(key==='spdPercent'?(character.usbSuperRevives||0)*10:0)+(key==='spdPercent'?(character.baseSPD??100)-100:0)+(key==='spdPercent'&&character.tuningParts?tuningPerk(character.tuningParts,'characterSpeedPercent'):0);
   return key==='spdPercent'?Math.max(0,1+bonus/100):percentBonusFormula(bonus);
 }
 
@@ -28,7 +28,7 @@ export function rollAttackDamage(character, totalWeaponDamage, random = Math.ran
   const stats = ensureCombatStats(character);
   const buffs=Object.values(character.combatBuffs||{}).filter(Boolean);
   const bonusCrit=buffs.reduce((sum,buff)=>sum+(Number(buff.critPercent)||0),0);
-  const critical = forceCritical || random() < Math.max(0, Math.min(100, stats.critPercent + (character.levelUpStats?.critPercent||0) + summerSunglassesCritBonus(character,weaponId) + bonusCrit + targetCritBonus + certificateScrapsCritBonus(character) + sportsDrinkCritBonus(character) + ninjaEarringsStats(character).crit - itemCritPenalty(character) + startingWeaponTuning(character,weaponId,'critChancePercent'))) / 100;
+  const critical = forceCritical || random() < Math.max(0, Math.min(100, stats.critPercent + (Number(character.attackSlots?.find(w=>w?.id===weaponId)?.critChancePercent)||0) + (character.levelUpStats?.critPercent||0) + summerSunglassesCritBonus(character,weaponId) + bonusCrit + targetCritBonus + certificateScrapsCritBonus(character) + sportsDrinkCritBonus(character) + ninjaEarringsStats(character).crit - itemCritPenalty(character) + startingWeaponTuning(character,weaponId,'critChancePercent'))) / 100;
   const critMultiplier=critical?characterCriticalMultiplier(character,criticalMultiplier,weaponCritDamagePercent+startingWeaponTuning(character,weaponId,'critDamagePercent')):1;
   const combinedModifier = damageModifiersFormula({
     criticalMultiplier:critMultiplier,
@@ -90,4 +90,4 @@ export function characterHaloMultiplier(character, target) {
 }
 
 /** Derived item Haste never contaminates saved/admin base stat settings. */
-export function totalHastePercent(character){return ensureCombatStats(character).hastePercent+(character.levelUpHastePercent||0)+mooncakesStats(character).haste+coolGlassesBonuses(character).haste+sugarCubesStats(character).haste+ninjaEarringsStats(character).haste;}
+export function totalHastePercent(character){return ensureCombatStats(character).hastePercent+(character.levelUpHastePercent||0)+mooncakesStats(character).haste+coolGlassesBonuses(character).haste+sugarCubesStats(character).haste+ninjaEarringsStats(character).haste+Object.values(character.combatBuffs||{}).reduce((sum,b)=>sum+(Number(b?.hastePercent)||0),0);}

@@ -221,7 +221,7 @@ export function foodDropChance(player){return Math.min(1,1/(200*Math.max(.005,1-
 
 
 export function createProphetCore(superItem=false){return {id:'prophet-core',name:'Prophet Core',icon:'../sprites/items/Prophet Core.png',iconFit:true,iconCrop:{x:60,y:20,width:189,height:210},level:1,maxLevel:superItem?1:5,isSuper:superItem,awakened:superItem,itemType:'Stat',weight:2,defaultUnlocked:false,unlockObjective:'Power of Skills: Unlock and use a character personal EX Skill'};}
-export function prophetCoreStats(player){const item=player.equipmentSlots?.find(i=>i?.id==='prophet-core');const superItem=Boolean(item&&(item.isSuper||item.awakened));return {reduction:item?(superItem?45:[20,25,30,35,40][Math.max(0,Math.min(4,(item.level||1)-1))]):0,extraUse:superItem};}
+export function prophetCoreStats(player){const item=player.equipmentSlots?.find(i=>i?.id==='prophet-core');const superItem=Boolean(item&&(item.isSuper||item.awakened));return {reduction:player.attackSlots?.some(w=>w?.id==='shell-core')?30:item?(superItem?45:[20,25,30,35,40][Math.max(0,Math.min(4,(item.level||1)-1))]):0,extraUse:superItem};}
 export function prophetCoreDescription(item){const s=prophetCoreStats({equipmentSlots:[item]});return `Reduce all EX Skill cooldowns by ${s.reduction}%.`+(s.extraUse?' Each recharge grants one extra use while its cooldown runs; the extra use does not restart the cooldown.':'');}
 export function recordPersonalEXUse(player,weapon){const main=player.mainWeaponId??(player.label==='Plana'?'plana-umbrella':null);if(!player.shopUnlocks?.['special-attack']||!main||weapon?.id!==main)return false;unlockContent('achievement:power-of-skills');unlockContent('prophet-core');return true;}
 
@@ -235,7 +235,7 @@ export function syncSugarCubesHealth(player){
  if(!Number.isFinite(player.maxHp))return;
  const item=player.equipmentSlots?.find(i=>i?.id==='sugar-cubes'),applied=player.shopApplied,old=player.sugarCubesHpApplied||0;
  if(item&&!item.isSuper&&!item.awakened&&!player.sugarCubesState){
-  const normal=player.hardcore&&applied?.hardcore?applied.normalMaxHp+(player.racerPassHpApplied||0)-(applied.normalRacerHp||0)+(player.lemonadeHpApplied||0)-(applied.normalLemonadeHp||0)+(player.mustacheOintmentHpApplied||0)-(applied.normalOintmentHp||0)+(player.levelUpHpApplied||0)-(applied.normalLevelUpHp||0)+(applied.normalSugarHp||0)-old:player.maxHp;
+  const normal=player.hardcore&&applied?.hardcore?applied.normalMaxHp+(player.goodCookingHpApplied||0)-(applied.normalGoodCookingHp||0)+(player.racerPassHpApplied||0)-(applied.normalRacerHp||0)+(player.lemonadeHpApplied||0)-(applied.normalLemonadeHp||0)+(player.mustacheOintmentHpApplied||0)-(applied.normalOintmentHp||0)+(player.levelUpHpApplied||0)-(applied.normalLevelUpHp||0)+(applied.normalSugarHp||0)-old:player.maxHp;
   player.sugarCubesState={rawPickupHp:Math.max(1,normal+old-(applied?.hp||0)-(player.temporaryMaxHpBonus||0))};
  }
  const penalty=item?Math.round((player.sugarCubesState?.rawPickupHp||0)*sugarCubesStats(player).penalty):0;
@@ -243,7 +243,7 @@ export function syncSugarCubesHealth(player){
  if(!player.hardcore){
   player.maxHp=Math.max(1,player.maxHp+old-penalty);
   if(applied){
-   const base=player.maxHp-(applied.hp||0)-(player.racerPassHpApplied||0)-(player.lemonadeHpApplied||0)-(player.mustacheOintmentHpApplied||0)-(player.levelUpHpApplied||0)+penalty;
+   const base=player.maxHp-(player.temporaryMaxHpBonus||0)-(applied.hp||0)-(player.goodCookingHpApplied||0)-(player.racerPassHpApplied||0)-(player.lemonadeHpApplied||0)-(player.mustacheOintmentHpApplied||0)-(player.levelUpHpApplied||0)+penalty;
    const rank=Math.max(0,Math.min(10,Math.trunc(Number(player.abilityUpgradeRanks?.['max-hp-up'])||0)));
    const bonus=Math.round(base*.04*rank*sugarCubesHealthFactor(player));
    player.maxHp+=bonus-(applied.hp||0);applied.hp=bonus;
@@ -279,7 +279,7 @@ export function jtfArmbandStats(player){const item=player.equipmentSlots?.find(i
 export function jtfArmbandDescription(item){const s=jtfArmbandStats({equipmentSlots:[item]});return `Reduce damage taken by ${s.reduction}%.`+(s.spdPenalty?' Reduce SPD by 10%.':'')+` When attacked, there is a ${Math.round(s.chance*100)}% chance the attacker`+(s.radius?' and all targets within 60px':'')+` take ${s.damage*100}% of player ATK as counter damage.`;}
 
 export function createMintChocoParfait(superItem=false){return {id:'mint-choco-parfait',name:'Mint Choco Parfait',icon:'../sprites/items/Mint Choco Parfait.png',iconFit:true,iconCrop:{x:83,y:24,width:163,height:201},level:1,maxLevel:superItem?1:5,isSuper:superItem,awakened:superItem,itemType:'Stat',weight:2,defaultUnlocked:false,unlockObjective:'Very Minty: Clear a stage with Plana'};}
-export function mintChocoParfaitStats(player){const item=player.equipmentSlots?.find(i=>i?.id==='mint-choco-parfait');if(!item)return {critDamage:0,cooldownMultiplier:1,super:false};const superItem=Boolean(item.isSuper||item.awakened),i=Math.max(0,Math.min(4,(item.level||1)-1));return {critDamage:superItem?50:[10,20,30,40,50][i],cooldownMultiplier:superItem?1:1+.25*itemPenaltyMultiplier(player),super:superItem};}
+export function mintChocoParfaitStats(player){const inherited=player.attackSlots?.find(w=>w?.id==='true-infinite-student-handbooks'),item=player.equipmentSlots?.find(i=>i?.id==='mint-choco-parfait');if(!item)return {critDamage:inherited?50:0,cooldownMultiplier:1,super:Boolean(inherited?.inheritedSuperMint)};const superItem=Boolean(item.isSuper||item.awakened),i=Math.max(0,Math.min(4,(item.level||1)-1));return {critDamage:inherited?50:(superItem?50:[10,20,30,40,50][i]),cooldownMultiplier:superItem?1:1+.25*itemPenaltyMultiplier(player),super:superItem||Boolean(inherited?.inheritedSuperMint)};}
 export function mintChocoParfaitDescription(item){const s=mintChocoParfaitStats({equipmentSlots:[item]});return `Increase critical hit damage by ${s.critDamage}%.`+(s.super?' Every 10th hit is guaranteed to be a Critical Hit.':' Increase all EX Skill cooldowns by 25%.');}
 
 export function createBandanaDevilHat(){return {id:'bandana-devil-hat',name:'Bandana',icon:'../sprites/items/Event 46 - Bandana.png',iconFit:true,iconCrop:{x:23,y:24,width:275,height:272},level:1,maxLevel:3,itemType:'Stat',weight:2,defaultUnlocked:false,unlockObjective:'Deal at least 1,000 damage to one enemy in a single hit'};}
@@ -330,7 +330,7 @@ export function levelStatChoices(){return levelStatUpgradeCatalog.map(stat=>({id
 export function applyLevelStatUpgrade(player,id){
  const stat=levelStatUpgradeCatalog.find(s=>s.id===id);if(!stat)return false;
  if(id==='stat-hp'){
-  player.baseMaxHp??=Math.max(1,(player.shopApplied?.normalMaxHp??player.maxHp??100)-(player.shopApplied?.hp||0)-(player.racerPassHpApplied||0)-(player.lemonadeHpApplied||0)-(player.mustacheOintmentHpApplied||0)-(player.levelUpHpApplied||0)+(player.sugarCubesHpApplied||0));
+  player.baseMaxHp??=Math.max(1,(player.shopApplied?.normalMaxHp??player.maxHp??100)-(player.temporaryMaxHpBonus||0)-(player.shopApplied?.hp||0)-(player.goodCookingHpApplied||0)-(player.racerPassHpApplied||0)-(player.lemonadeHpApplied||0)-(player.mustacheOintmentHpApplied||0)-(player.levelUpHpApplied||0)+(player.sugarCubesHpApplied||0));
   player.levelUpHpPicks=(player.levelUpHpPicks||0)+1;
   if(sugarCubesStats(player).penalty>0)player.levelUpHpAfterSugarPicks=(player.levelUpHpAfterSugarPicks||0)+1;
   syncLevelStatHealth(player);
@@ -364,3 +364,11 @@ export function recordTuningPartSale(run){run.soldCount=(run.soldCount||0)+1;if(
 
 export function createCorporationPin(){return {id:'corporation-pin',name:'Corporation Pin',icon:'../sprites/items/Hot Spring Towel.png',iconFit:true,level:1,maxLevel:3,itemType:'Stat',weight:3,defaultUnlocked:false,unlockObjective:'Big Hoarder: Reach 500% Pick Up Range during a run.'};}
 export function corporationPinDescription(item){return `Every 40% of Pick Up Range increases the attack size of all weapons by ${[2,2.5,3][Math.max(0,Math.min(2,(item.level||1)-1))]}%.`;}
+
+/** Flat Super Synnergy HP stays separate from base/shop HP and cannot bypass Hardcore. */
+export function syncGoodCookingHealth(player){if(!Number.isFinite(player.maxHp))return;const bonus=player.attackSlots?.some(w=>w?.id==='actually-good-cooking')?100:0,difference=bonus-(player.goodCookingHpApplied||0);player.goodCookingHpApplied=bonus;if(player.hardcore)return;if(difference){player.maxHp=Math.max(1,player.maxHp+difference);player.hp=Math.min(player.maxHp,Math.max(0,(player.hp??player.maxHp)+(player.hp>0?Math.max(0,difference):0)));}}
+
+/** Shell Core's six-stat buff is transient; permanent base/shop values stay untouched. */
+export function syncShellCoreHealth(player){if(!Number.isFinite(player.maxHp))return;const old=player.shellCoreHpApplied||0,active=player.attackSlots?.some(w=>w?.id==='shell-core')&&player.combatBuffs?.['shell-core']?.remaining>0&&!player.hardcore,bonus=active?Math.round(Math.max(1,player.maxHp-old)*.5):0;player.shellCoreHpApplied=bonus;player.temporaryMaxHpBonus=Math.max(0,(player.temporaryMaxHpBonus||0)+bonus-old);if(!player.hardcore)player.maxHp=Math.max(1,player.maxHp+bonus-old);player.hp=Math.min(player.hp??player.maxHp,player.maxHp);}
+export function activateShellCoreBuff(player){if(!player.attackSlots?.some(w=>w?.id==='shell-core')||player.shellCoreBuffCooldown>0)return false;player.combatBuffs??={};player.combatBuffs['shell-core']={name:'Shell Core - All Stats',remaining:10,atkPercent:50,spdPercent:50,critPercent:50,pickupPercent:50,hastePercent:50};player.shellCoreBuffCooldown=30;syncShellCoreHealth(player);return true;}
+export function updateShellCoreBuff(player,delta){player.shellCoreBuffCooldown=Math.max(0,(player.shellCoreBuffCooldown||0)-Math.max(0,delta));const buff=player.combatBuffs?.['shell-core'];if(buff){buff.remaining=Math.max(0,buff.remaining-Math.max(0,delta));if(buff.remaining<1e-8||!player.attackSlots?.some(w=>w?.id==='shell-core'))delete player.combatBuffs['shell-core'];}syncShellCoreHealth(player);}

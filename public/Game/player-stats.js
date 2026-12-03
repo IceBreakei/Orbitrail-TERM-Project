@@ -1,5 +1,5 @@
 import { chiseDelayConfigured } from './game-config.js';
-import {syncLevelStatHealth,jtfArmbandStats,syncMustacheOintmentHealth,operaGlassStats,recordOperaGlassLevel,syncSugarCubesHealth,syncLemonadeHealth,subscriptionsStats,healingMultiplier,coolGlassesBonuses,threadSpoolBonuses, syncRacerPassHealth, syncLifeJacketShield, lifeJacketStats, totalPlayerShield, chiseImmediateFraction } from './item-catalog.js';
+import {syncShellCoreHealth,syncGoodCookingHealth,syncLevelStatHealth,jtfArmbandStats,syncMustacheOintmentHealth,operaGlassStats,recordOperaGlassLevel,syncSugarCubesHealth,syncLemonadeHealth,subscriptionsStats,healingMultiplier,coolGlassesBonuses,threadSpoolBonuses, syncRacerPassHealth, syncLifeJacketShield, lifeJacketStats, totalPlayerShield, chiseImmediateFraction } from './item-catalog.js';
 import { developmentSettings, damageReductionFormula } from './game-config.js';
 import { levelExpFormula } from './game-config.js';
 import { startingLevelExp, expIncreasePerLevel } from './game-config.js';
@@ -24,11 +24,13 @@ export function ensurePlayerStats(character) {
   character.maxExp = experienceForLevel(character.level);
   character.maxHp ??= 100;
   character.hp ??= character.maxHp;
+  syncGoodCookingHealth(character);
   syncRacerPassHealth(character);
   syncLemonadeHealth(character);
   syncMustacheOintmentHealth(character);
   syncSugarCubesHealth(character);
   syncLevelStatHealth(character);
+  syncShellCoreHealth(character);
   syncLifeJacketShield(character);
   character.shield = Math.max(0, Math.min(character.maxHp, character.shield ?? 0));
   character.invincible ??= developmentSettings.invincible;
@@ -76,7 +78,7 @@ export function setPlayerDamageGuard(guard){playerDamageGuard=guard;}
 /** Absorb damage with shield first; spill excess into HP and show one hit number. */
 export function damagePlayer(character, amount, {projectile=false,enemyHit=true,attacker=null}={}) {
   ensurePlayerStats(character);
-  if(character.bayonetChargeActive||character.supportState?.invulnerableRemaining>0||(projectile&&character.supportState?.shieldRemaining>0)){character.lastDamageResult={negated:true,healthDamage:0,shieldDamage:0};return false;}
+  if(character.foxWraithActive||character.bayonetChargeActive||character.supportState?.invulnerableRemaining>0||(projectile&&character.supportState?.shieldRemaining>0)){character.lastDamageResult={negated:true,healthDamage:0,shieldDamage:0};return false;}
   if (!Number.isFinite(amount) || amount <= 0) return false;
   if(character.hp<=0&&!character.invincible)return false;
   const damage = Math.round(amount * coolGlassesBonuses(character).damageTaken * damageReductionFormula([].concat(character.damageReductionPercent??[],lifeJacketStats(character)?.reduction??0,character.shopDefensePercent||0,subscriptionsStats(character).reduction,jtfArmbandStats(character).reduction)));

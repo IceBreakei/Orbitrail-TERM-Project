@@ -1,4 +1,4 @@
 import { requireAdmin } from './admin-guard.js';
 
-// Keep this hub hidden until the Firebase admin check completes.
-await requireAdmin();
+// Legacy directory entry opens the full testing workspace after the account check.
+if(await requireAdmin())window.location.replace(new URL('movement.html',document.baseURI).href);

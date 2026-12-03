@@ -1,5 +1,5 @@
 ﻿const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const c=vm.createContext({});
-for(const name of ['decagrammaton','super-synergy-recipes','super-synergy-rules'])vm.runInContext(fs.readFileSync(`Development/${name}.js`,'utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ',''),c);const run=s=>vm.runInContext(s,c);
+for(const name of ['decagrammaton','true-infinite-handbooks','super-synergy-recipes','super-synergy-rules'])vm.runInContext(fs.readFileSync(`Development/${name}.js`,'utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ','').replaceAll('import.meta.url',"'file:///Development/true-infinite-handbooks.js'"),c);const run=s=>vm.runInContext(s,c);
 run('var recipes=[{id:"test",synergyId:"syn",itemId:"item",result:{id:"super",name:"Test Super"}}];var state=createSuperSynergyRun();var p={level:49,attackSlots:[{id:"syn",isSynergy:true}],equipmentSlots:[{id:"item",level:2,maxLevel:3}]};');
 assert.equal(run('advanceSuperSynergyProgress(p,state,recipes).frame'),0);assert.equal(run('state.hammer'),'none');
 run('p.attackSlots.push({id:"syn2",isSynergy:true})');assert.equal(run('advanceSuperSynergyProgress(p,state,recipes).frame'),1);
@@ -9,7 +9,7 @@ run('p.attackSlots[0]={id:"syn",isSynergy:true};p.equipmentSlots[0]={id:"item",l
 run('var ground=createSuperSynergyRun();p.level=50;p.attackSlots=[{id:"syn",isSynergy:true}];advanceSuperSynergyProgress(p,ground,recipes)');assert.equal(run('ground.hammer'),'ground');assert.equal(run('superSynergyChoices(p,ground,recipes).length'),0);assert(run('collectGoldenHammer(ground)'));assert.equal(run('collectGoldenHammer(ground)'),false);
 run('p.equipmentSlots[0]={id:"super-item",baseItemId:"item",isSuper:true,level:1}');assert.equal(run('superSynergyChoices(p,ground,recipes).length'),1);
 run('recipes[0].createWeapon=()=>{throw Error("fail")}');assert.equal(run('applySuperSynergyChoice(p,superSynergyChoices(p,ground,recipes)[0].id,ground,recipes).consumed'),false);assert.equal(run('ground.hammer'),'held');assert.equal(run('p.equipmentSlots[0].id'),'super-item');
-assert.equal(run('superSynergyRecipes.length'),1);assert.equal(run('superSynergyProgress(p,createSuperSynergyRun(),[]).frame'),null);
+assert.equal(run('superSynergyRecipes.length'),4);assert.equal(run('superSynergyProgress(p,createSuperSynergyRun(),[]).frame'),null);
 for(let i=0;i<3;i++)assert(fs.existsSync(`Development/generated/golden-hammer/piece-${i}.png`));
 console.log('PASS: half/fullshaft,3synergy instant hammer,LV50ground/pickup,MAX/Super item,atomic fusion,one perrun,no placeholder recipes.');
 

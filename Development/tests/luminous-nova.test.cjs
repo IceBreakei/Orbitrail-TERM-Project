@@ -67,3 +67,5 @@ c.previewContext.createRadialGradient=c.previewContext.createLinearGradient=()=>
 run('drawLuminousPlasma(previewContext,{x:0,y:0},{x:200,y:200,age:.2,angle:0,color:"blue"})');
 assert(blueStops.includes('#f5ffff'));assert(blueStops.includes('rgba(125,229,255,.75)'));
 console.log('PASS: blue plasma palette recolors both bloom and tail while retaining transparency.');
+blueStops.length=0;run('drawLuminousPlasma(previewContext,{x:0,y:0},{x:200,y:200,age:.2,angle:0,color:"red"})');assert(blueStops.includes('rgba(255,60,55,.75)'));assert(blueStops.includes('#ff766c'));assert(blueStops.includes('rgba(239,29,27,0)'));console.log('PASS red plasma bloom/tail palette preserves alpha');
+

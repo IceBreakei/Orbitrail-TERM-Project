@@ -1,0 +1,3 @@
+from pathlib import Path
+p=Path('Development/skill-pattern-recognition.js');s=p.read_text(encoding='utf-8').replace("if(zones.size===8)best=Math.min(best,error/rot.length);", "const corner=[],edge=[];for(const p of rot){const angle=(Math.atan2(p.y-100,p.x-100)+Math.PI*4)%(Math.PI/4),radius=Math.hypot(p.x-100,p.y-100);if(Math.abs(angle-Math.PI/8)<.10)corner.push(radius);if(Math.min(angle,Math.PI/4-angle)<.10)edge.push(radius);}const avg=a=>a.reduce((n,v)=>n+v,0)/a.length;if(zones.size===8&&corner.length>=12&&edge.length>=12&&avg(corner)>avg(edge)*1.04)best=Math.min(best,error/rot.length);")
+p.write_text(s,encoding='utf-8')

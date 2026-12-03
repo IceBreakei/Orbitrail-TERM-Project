@@ -1,5 +1,5 @@
 import { createEndlessBuildup } from './endless-buildup.js';
-import { endlessEventSettings, eliteChance, midoriSettings } from './game-config.js';
+import { endlessEventSettings, eliteChance, midoriSettings, midoriSpawnRate } from './game-config.js';
 
 export const endlessEventRegistry = {
   eliteSurge: { name: 'Elite Surge', create: onComplete => createEndlessBuildup(onComplete) },
@@ -49,7 +49,7 @@ export function createEndlessEvents(onBossReady, random = Math.random, onMidoriS
     get spawnEventKey() { return midoriRemaining > 0 || ['ramp', 'elites'].includes(event?.phase) ? eventKey : null; },
     get spawnType() { return midoriRemaining > 0 ? 'midori' : null; },
     get allowsBossWave() { return midoriRemaining <= 0 && (!event || event.phase === 'ready'); },
-    spawnRate(normalRate) { return midoriRemaining > 0 ? normalRate : event ? event.spawnRate(normalRate) : normalRate; },
+    spawnRate(normalRate) { return midoriRemaining > 0 ? midoriSpawnRate(normalRate,midoriSettings.eventSeconds-midoriRemaining) : event ? event.spawnRate(normalRate) : normalRate; },
     /** Start either event immediately for testing without enabling endless progression. */
     trigger(id) {
       if (!['midori', 'eliteSurge'].includes(id)) return false;

@@ -11,6 +11,7 @@ vm.runInContext(fs.readFileSync('Development/item-catalog.js','utf8').replaceAll
 vm.runInContext(fs.readFileSync('Development/character-stats-panel.js','utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ',''),context);
 const source=fs.readFileSync('Development/pause-menu.js','utf8').replace(/^import .*;\r?\n/gm,'').replaceAll('export ','').replaceAll('import.meta.url',"'file:///Development/pause-menu.js'");
 context.quitCount=0;
+vm.runInContext(fs.readFileSync('Development/ex-skill-reference.js','utf8').replaceAll('export ',''),context);
 vm.runInContext(source+";var menu=createPauseMenu({canvas:document.querySelector('canvas'),getPlayer:()=>({label:'Plana',hp:110,maxHp:110,combatStats:{},attackSlots:[]}),releaseControls(){},onQuit(){quitCount++}})",context);
 const click=id=>el(id).listeners.click({currentTarget:el(id)});
 const right=()=>el('#pause-menu').listeners.pointerdown({button:2,preventDefault(){},stopPropagation(){}});

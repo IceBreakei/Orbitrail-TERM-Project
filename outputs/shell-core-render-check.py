@@ -1,0 +1,3 @@
+from pathlib import Path
+p=Path('Development/tests/shell-core-pattern.test.cjs');s=Path('Development/tests/sea-shells-pattern.test.cjs').read_text().replace('seaShellsReferenceStrokes','shellCoreReferenceStrokes').replace("'sea-shells-ex'","'shell-core-ex'").replace('PASS opposing arrows','PASS horizontal opposing arrows');p.write_text(s)
+p=Path('Development/shell-core.js');s=p.read_text(encoding='utf-8').replace('const radius=s.logoSize*c.size/2;', 'const radius=Math.hypot(s.logoSize,s.logoSize*452/420)*c.size/2;').replace('420,452,-d/2,-d/2,d,d)', '420,452,-d/2,-d*452/420/2,d,d*452/420)');p.write_text(s,encoding='utf-8')

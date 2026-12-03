@@ -1,8 +1,8 @@
 import { getFirebaseAuth } from '../firebase-client.js';
-import { isAdmin } from '../admin-access.js';
+import {hasDevelopmentAccess} from './development-access.js';
 import { isGuestSession } from '../guest-session.js';
 
-/** Reveal development content only after Firebase confirms the admin session. */
+/** Reveal the tools only after the primary account or a verified Nora session is allowed. */
 export async function requireAdmin() {
   if(document.documentElement?.dataset.runtime==='live')return (await import('./game-access.js')).requireGameAccess();
   const content = document.querySelector('#development-content');
@@ -17,7 +17,7 @@ export async function requireAdmin() {
 
     return await new Promise(resolve => {
       sdk.onAuthStateChanged(auth, user => {
-        const allowed = isAdmin(user);
+        const allowed = hasDevelopmentAccess(user);
         content.hidden = !allowed;
 
         if (!allowed) {

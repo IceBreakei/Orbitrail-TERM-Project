@@ -1,6 +1,6 @@
 import {syncMustacheOintmentHealth,syncLemonadeHealth, syncRacerPassHealth, syncLifeJacketShield, updateSportsDrink } from './item-catalog.js';
 import { recordWeaponMax } from './weapon-max-order.js';
-import {createNinjaEarrings,createMagusaFiguring,createMooncakes,createGoldenWristband,createYuukaHeadband,createSummerSunglasses,createCrafterGlassPanels,createBandanaDevilHat,createMintChocoParfait,createJTFArmband,createMustacheOintment,createOperaGlass,operaGlassDescription,createAttacheCase,attacheCaseDescription,createSugarCubes,sugarCubesDescription,syncSugarCubesHealth,createProphetCore,prophetCoreDescription,createFoodDelivery,foodDeliveryDescription,createAnalyzedData,analyzedDataDescription,createUSB,usbDescription,createLemonade,createRedPackets,createSubscriptions,createSoulFoodOfAll,createMysteriousHealthGoods,createCoolGlasses,createMasteryCertificate,createCertificateScraps,createReceiptBundle,createThreadSpool, createSportsDrink, sportsDrinkDescription, createMalkuthHat, createRacerPass, createSafetyHelmet, createLifeJacket, createChisePlushie, createOverheatedOverclocking, createSpecialPharmaceuticals } from './item-catalog.js';
+import {createCorporationPin,createNinjaEarrings,createMagusaFiguring,createMooncakes,createGoldenWristband,createYuukaHeadband,createSummerSunglasses,createCrafterGlassPanels,createBandanaDevilHat,createMintChocoParfait,createJTFArmband,createMustacheOintment,createOperaGlass,operaGlassDescription,createAttacheCase,attacheCaseDescription,createSugarCubes,sugarCubesDescription,syncSugarCubesHealth,createProphetCore,prophetCoreDescription,createFoodDelivery,foodDeliveryDescription,createAnalyzedData,analyzedDataDescription,createUSB,usbDescription,createLemonade,createRedPackets,createSubscriptions,createSoulFoodOfAll,createMysteriousHealthGoods,createCoolGlasses,createMasteryCertificate,createCertificateScraps,createReceiptBundle,createThreadSpool, createSportsDrink, sportsDrinkDescription, createMalkuthHat, createRacerPass, createSafetyHelmet, createLifeJacket, createChisePlushie, createOverheatedOverclocking, createSpecialPharmaceuticals } from './item-catalog.js';
 /** Repeat equip clicks level owned basic weapons; never awaken or enhance them. */
 export function equipAdminWeapon(player,createWeapon){
   const candidate=createWeapon(),slots=player.attackSlots??=[],owned=slots.find(w=>w?.id===candidate.id);
@@ -48,6 +48,7 @@ export function equipAdminItem(player,item){
 export function createItemEquipAdmin({root,getPlayer,onChange=()=>{}}){
   const status=document.createElement('p');status.className='admin-equip-status';status.setAttribute('role','status');
   const options=[
+    {label:"Equip Corporation Pin",create:()=>createCorporationPin()},
     {label:"Equip Ninja Earrings",create:()=>createNinjaEarrings()},
     {label:"Equip Nagusa Figuring",create:()=>createMagusaFiguring()},
     {label:"Equip Mooncakes",create:()=>createMooncakes()},

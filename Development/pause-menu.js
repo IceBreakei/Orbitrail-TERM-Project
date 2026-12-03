@@ -1,3 +1,4 @@
+import {registerEXReference,equippedEXIds} from './ex-skill-reference.js';
 import { createCharacterStatsPanel } from './character-stats-panel.js';
 import { createBitmapText } from './bitmap-font.js';
 import { ensurePlayerStats } from './player-stats.js';
@@ -40,18 +41,27 @@ export function createPauseMenu({ canvas, getPlayer, releaseControls, onPause = 
   const browser=document.createElement('div');browser.className='pause-ex-browser';
   const weaponList=document.createElement('nav');weaponList.className='pause-ex-list';weaponList.setAttribute('aria-label','Weapon EX skills');
   const skillDetail=document.createElement('div');skillDetail.className='pause-ex-detail';
+  const noSkills=document.createElement('p');noSkills.hidden=true;noSkills.textContent='No equipped weapons have an EX Skill.';browser.append(noSkills);
   const weaponButtons=[],skillArticles=[];let selectedSkill=0;
-  const iconSources=['../sprites/attacks/plana umbrella.png','../sprites/attacks/Weapon_Icon_Arisu.png','../sprites/attacks/Weapon_Icon_Kei.png',null,'../sprites/attacks/protocolsupernova.png','../sprites/attacks/Event 41 - Dakimakura.png','../sprites/attacks/Card Set.png','../sprites/attacks/Arius Student Handbook.png','../sprites/attacks/Event 46 - Swimming Tube.png','../sprites/attacks/Event 06 - Buff 3.png','../sprites/attacks/wakamo-bayonet.png','../sprites/attacks/Event 46 - Surfboard.png','../sprites/attacks/Beach Ball.png','../sprites/attacks/Bean Bag.png','../sprites/attacks/Misaki_UE.png','../sprites/attacks/Cheering Balloons.png','../sprites/attacks/Moustache Medal.png','../sprites/attacks/Bad Cooking.png','../sprites/attacks/Pretty Headband.png'];
+  const iconSources=['../sprites/attacks/plana umbrella.png','../sprites/attacks/Weapon_Icon_Arisu.png','../sprites/attacks/Weapon_Icon_Kei.png',null,'../sprites/attacks/protocolsupernova.png','../sprites/attacks/Event 41 - Dakimakura.png','../sprites/attacks/Card Set.png','../sprites/attacks/Arius Student Handbook.png','../sprites/attacks/Event 46 - Swimming Tube.png','../sprites/attacks/Event 06 - Buff 3.png','../sprites/attacks/wakamo-bayonet.png','../sprites/attacks/Event 46 - Surfboard.png','../sprites/attacks/Beach Ball.png','../sprites/attacks/Bean Bag.png','../sprites/attacks/Misaki_UE.png','../sprites/attacks/Cheering Balloons.png','../sprites/attacks/Moustache Medal.png','../sprites/attacks/Bad Cooking.png','../sprites/attacks/Pretty Headband.png','../sprites/attacks/mustache wall.png','../sprites/attacks/Book Band.png','../sprites/attacks/Red_Winter_Icon.png','../sprites/attacks/Event 06 - Buff 6.png','../sprites/attacks/Rocket Firework.png','../sprites/attacks/Event 58 - Seashell.png','../sprites/attacks/Koyuki Ball.png','../sprites/attacks/Kurokage_Trophy_C1.png','../sprites/attacks/Event 52 - Garlic Oil Ramen.png','../sprites/attacks/Event 31 - Curry 3.png','../sprites/attacks/Moustache Medal.png','../sprites/attacks/Winter Season.png','../sprites/attacks/Shell.png','../sprites/attacks/Event 58 - Turtle Shell.png','../sprites/attacks/Dimensional Machine Parts.png','../sprites/attacks/wakamo-bayonet.png','../sprites/attacks/Alice_Armed_UE.png','../sprites/attacks/wakamo-bayonet.png','../sprites/attacks/Card Set.png'];
   function selectSkill(index){selectedSkill=index;weaponButtons.forEach((button,i)=>{button.classList.toggle('selected',i===index);button.setAttribute('aria-pressed',String(i===index));skillArticles[i].hidden=i!==index;});}
   weaponDividers.forEach((divider,index)=>{
+    if(divider.dataset&&!divider.dataset.weapon)divider.dataset.weapon=['plana-umbrella','aris-laser','luminous-nova','princess-key','decagrammaton-ultimate'][index];
     const heading=divider.querySelector('h2'),name=heading.getAttribute?.('aria-label')||heading.textContent.trim(),article=divider.querySelector('article');
+    registerEXReference(divider.dataset?.weapon,article);
     article.querySelector('div > p')?.remove(); // The diagram communicates the pattern without prose instructions.
     for(const title of article.querySelectorAll('h3'))if(title.textContent.trim()===name)title.remove();
     article.prepend(heading);skillArticles.push(article);skillDetail.append(article);
     const button=document.createElement('button');button.type='button';button.className='pause-ex-weapon';button.setAttribute('aria-label',name);
     const icon=document.createElement('canvas');icon.width=icon.height=96;icon.setAttribute('aria-hidden','true');
     const nameText=document.createElement('span');nameText.textContent=name;nameText.setAttribute('data-thin-text','');button.append(icon,nameText);
-    if(index===3)drawSynergyIcon(icon,{id:'princess-key'});
+    if(divider.dataset?.weapon==='spiked-serve')drawSynergyIcon(icon,{id:'spiked-serve'});
+    else if(divider.dataset?.weapon==='ace-of-spades')drawSynergyIcon(icon,{id:'ace-of-spades'});
+    else if(divider.dataset?.weapon==='supercharged-bayonet')drawSynergyIcon(icon,{id:'supercharged-bayonet'});
+    else if(divider.dataset?.weapon==='broken-regulations')drawSynergyIcon(icon,{id:'broken-regulations'});
+    else if(divider.dataset?.weapon==='flattening-mustache')drawSynergyIcon(icon,{id:'flattening-mustache'});
+    else if(divider.dataset?.weapon==='koyuki-ball')drawSynergyIcon(icon,{id:'koyuki-ball'});
+    else if(index===3)drawSynergyIcon(icon,{id:'princess-key'});
     else {
       const image=new Image();image.onload=()=>{
         const crop=index===0?{x:100,y:228,width:68,height:304}:{x:0,y:0,width:image.naturalWidth,height:image.naturalHeight};
@@ -61,7 +71,7 @@ export function createPauseMenu({ canvas, getPlayer, releaseControls, onPause = 
       };image.src=iconSources[index];
     }
     button.addEventListener('click',()=>selectSkill(index));
-    button.addEventListener('keydown',event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();const next=(index+(event.key==='ArrowDown'?1:-1)+weaponDividers.length)%weaponDividers.length;selectSkill(next);weaponButtons[next].focus();}});
+    button.addEventListener('keydown',event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();const visible=weaponButtons.map((button,i)=>button.hidden?-1:i).filter(i=>i>=0);if(!visible.length)return;const next=visible[(visible.indexOf(index)+(event.key==='ArrowDown'?1:-1)+visible.length)%visible.length];selectSkill(next);weaponButtons[next].focus();}});
     weaponButtons.push(button);weaponList.append(button);divider.remove();
   });
   skillsPanel.querySelector('.pause-skill-note')?.remove();browser.append(weaponList,skillDetail);skillsPanel.append(browser);selectSkill(0);
@@ -90,11 +100,12 @@ export function createPauseMenu({ canvas, getPlayer, releaseControls, onPause = 
 
   /** Open the dedicated skill reference without resuming gameplay. */
   function showSkills(visible) {
+    if(visible){const ids=equippedEXIds(getPlayer());weaponButtons.forEach((button,i)=>{button.hidden=!ids.has(weaponDividers[i].dataset?.weapon);});const first=weaponButtons.findIndex(button=>!button.hidden);selectSkill(first);skillDetail.hidden=first<0;noSkills.hidden=first>=0;}
     skillsPanel.hidden = !visible;
     document.querySelector('#pause-character-panel').hidden = visible;
     document.querySelector('.pause-menu-card').hidden = visible;
     skillsButton.setAttribute('aria-expanded', String(visible));
-    (visible ? weaponButtons[selectedSkill] : skillsButton).focus({ preventScroll: true });
+    (visible ? (weaponButtons[selectedSkill]||skillsButton) : skillsButton).focus({ preventScroll: true });
   }
   skillsButton.addEventListener('click', () => showSkills(true));
   document.querySelector('#pause-skills-back').addEventListener('click', () => showSkills(false));
